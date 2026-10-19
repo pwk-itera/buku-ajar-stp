@@ -37,7 +37,7 @@ Berdasarkan data tahun 2023 pertengahan, tercatat sebanyak **18.877** mahasiswa 
 #| out-width: '80%'
 #| fig-align: 'center'
 #| fig-cap: 'Ilustrasi Perbandingan Populasi Mahasiswa ITERA dan Sampel'
-knitr::include_graphics("images/populasi_vs_sampel_itera.png")
+knitr::include_graphics("images/populasi_vs_sampel_itera.jpg")
 ```
 
 Keputusan mengambil 428 sampel ini didasarkan pada pertimbangan **efisiensi** dan **akurasi** yang telah kita bahas sebelumnya. Melakukan sensus terhadap 18.877 mahasiswa tentu membutuhkan biaya dan waktu yang sangat besar. Selain itu, dengan jumlah yang jauh lebih sedikit, peneliti dapat lebih fokus menjamin kualitas data (misalnya meminimalisir kesalahan input atau bias wawancara), sehingga data sampel ini diharapkan memiliki kualitas yang lebih baik daripada sensus yang dilakukan secara terburu-buru.
@@ -157,7 +157,7 @@ Dalam beberapa kasus, populasi terdiri atas kelompok-kelompok, disebut **strata*
 #| out-width: '60%'
 #| fig-align: 'center'
 #| fig-cap: 'Ilustrasi Stratified Random Sampling'
-knitr::include_graphics("images/bab-5-stratified.png")
+knitr::include_graphics("images/bab-5-stratified.jpg")
 ```
 
 ::: {#kasus-stratified-random-sampling-dengan-populasi-kecil .kasus title="*Stratified Random Sampling* dengan Populasi Kecil"}

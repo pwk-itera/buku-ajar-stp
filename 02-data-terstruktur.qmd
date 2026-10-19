@@ -37,7 +37,7 @@ Perhatikan hasil pengumpulan data kuesioner berupa tabulasi data dari mahasiswa-
 #| fig-cap: 'Ilustrasi elemen data terstruktur'
 #| out-width: '60%'
 #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-ilus-data-terstruktur.png")
+knitr::include_graphics("images/bab-2-ilus-data-terstruktur.jpg")
 ```
 
 Kita akan membedah elemen-elemen data terstruktur dari tabulasi data tersebut:
@@ -68,7 +68,7 @@ Berikut adalah beberapa contoh kesalahan umum dalam struktur data dan perbaikann
   #| label: bab-2-kesalahan-1
   #| out-width: '60%'
   #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-1-recreate.png")
+knitr::include_graphics("images/bab-2-kesalahan-1-recreate.jpg")
   ```
 
 - **Data Rapi**
@@ -77,7 +77,7 @@ knitr::include_graphics("images/bab-2-kesalahan-1-recreate.png")
   #| label: bab-2-perbaikan-1
   #| out-width: '60%'
   #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-perbaikan-1-recreate.png")
+knitr::include_graphics("images/bab-2-perbaikan-1-recreate.jpg")
   ```
 
 **Kesalahan-2: Struktur Kompleks**
@@ -88,7 +88,7 @@ knitr::include_graphics("images/bab-2-perbaikan-1-recreate.png")
   #| label: bab-2-kesalahan-2
   #| out-width: '60%'
   #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-2-recreate.png")
+knitr::include_graphics("images/bab-2-kesalahan-2-recreate.jpg")
   ```
 
 - **Data Rapi**
@@ -108,7 +108,7 @@ knitr::include_graphics("images/bab-2-perbaikan-2-recreate.png")
   #| label: bab-2-kesalahan-3
   #| out-width: '60%'
   #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-3-recreate.png")
+knitr::include_graphics("images/bab-2-kesalahan-3-recreate.jpg")
   ```
 
 - **Data Rapi**
@@ -117,7 +117,7 @@ knitr::include_graphics("images/bab-2-kesalahan-3-recreate.png")
   #| label: bab-2-perbaikan-3
   #| out-width: '60%'
   #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-perbaikan-3-recreate.png")
+knitr::include_graphics("images/bab-2-perbaikan-3-recreate.jpg")
   ```
 
 :::
@@ -234,7 +234,11 @@ Langkah-langkah tersebut dapat diilustrasikan dalam diagram alir yang ditampilka
 #| label: fig-menentukan-tingpeng
 #| fig-cap: 'Diagram alir menentukan tingkat pengukuran variabel'
 #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-menentukan-tingpeng.svg")
+# Teks SVG draw.io ada di <foreignObject> yang tidak digambar Typst
+knitr::include_graphics(
+  if (knitr::pandoc_to("typst")) "images/bab-2-menentukan-tingpeng.png"
+  else "images/bab-2-menentukan-tingpeng.svg"
+)
 ```
 
 ::: {#kasus-menentukan-tingkat-pengukuran-variabel .kasus title="Menentukan Tingkat Pengukuran Variabel"}
