@@ -916,10 +916,10 @@ kbl(metadata_soal,
 
 1. Analisislah tiap-tiap variabel berdasarkan tingkat pengukuran variabelnya untuk menentukan jenis grafik apa yang bisa digunakan untuk memvisualkan variabel-variabel tersebut! [STP-3.1]{.capaian}
 
-  ```{r}
-  #| label: bab-4-eval-5-jawaban-1
-  #| out-width: '50%'
-  #| fig-align: 'center'
+   ```{r}
+   #| label: bab-4-eval-5-jawaban-1
+   #| out-width: '50%'
+   #| fig-align: 'center'
 library(knitr)
 library(kableExtra)
 
@@ -939,7 +939,7 @@ kbl(jawaban_tabel,
     latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover"),
     full_width = TRUE
   )
-  ```
+   ```
 
 2. Tentukan jenis grafik yang sesuai untuk beberapa tujuan visualisasi berikut [STP-3.2]{.capaian}:
     a. menampilkan distribusi frekuensi dari variabel `Fakultas`

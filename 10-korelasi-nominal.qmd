@@ -889,9 +889,9 @@ Berdasarkan @tbl-interpretasi-koefisien-nominal, nilai tersebut berada pada rent
 ::: {#latihan-korelasi-nominal-1 .latihan}
 1. Perhatikan tabel silang yang menunjukkan distribusi frekuensi pandangan mahasiswa terhadap kegiatan ekstrakurikuler (ekskul) berdasarkan variabel pandangan mereka dan apakah mereka anggota sebuah himpunan. [STP-9.1]{.capaian}
 
-  ```{r}
-  #| label: tbl-evaluasi-ekskul
-  #| tbl-cap: 'Tabel Silang Pandangan Mahasiswa terhadap Kegiatan Ekstrakurikuler'
+   ```{r}
+   #| label: tbl-evaluasi-ekskul
+   #| tbl-cap: 'Tabel Silang Pandangan Mahasiswa terhadap Kegiatan Ekstrakurikuler'
 library(knitr)
 library(kableExtra)
 
@@ -921,7 +921,7 @@ if (knitr::is_html_output()) {
   tbl_eval18_out <- tbl_eval18_out |> scroll_box(width = "100%", box_css = "border: 0px;")
 }
 tbl_eval18_out
-  ```
+   ```
   
    a. Tentukan koefisien berbasis $\chi^2$ yang pas digunakan untuk menyatakan korelasi kedua variabel tersebut (phi, Cramer’s V, atau C, bisa lebih dari satu) 
    b. Hitung dan interpretasikan nilai koefisien tersebut sesuai makna koefisien tersebut dalam konsepnya (pilih salah satu dari jawaban Anda di a). 
@@ -929,9 +929,9 @@ tbl_eval18_out
 
 2. Perhatikan tabel silang yang menyajikan data hipotesis pola utama pengelolaan sampah berdasarkan tipe tempat tinggal 1.000 rumah tangga berikut. [STP-9.1]{.capaian}
 
-  ```{r}
-  #| label: tbl-evaluasi-sampah
-  #| tbl-cap: 'Tabel Silang Pola Pengelolaan Sampah berdasarkan Tipe Tempat Tinggal'
+   ```{r}
+   #| label: tbl-evaluasi-sampah
+   #| tbl-cap: 'Tabel Silang Pola Pengelolaan Sampah berdasarkan Tipe Tempat Tinggal'
 library(knitr)
 library(kableExtra)
 
@@ -961,7 +961,7 @@ if (knitr::is_html_output()) {
   tbl_eval_sampah_out <- tbl_eval_sampah_out |> scroll_box(width = "100%", box_css = "border: 0px;")
 }
 tbl_eval_sampah_out
-  ```
+   ```
   
    a. Berapakah jumlah kesalahan prediksi awal ($E_1$) sebelum adanya informasi tambahan mengenai jenis tempat tinggal warganya?
    b. Berapakah jumlah kesalahan prediksi akhir ($E_2$) pasca diketahuinya informasi spesifik membagi warga per tipe tempat tinggal masing-masing?
