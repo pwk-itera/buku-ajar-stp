@@ -16,49 +16,15 @@ Mulai bab ini kita akan bergeser dari analisis statistik univariat, analisis sta
 
 Beberapa kasus yang sudah kita bahas dalam bab-bab sebelumnya yang mencerminkan analisis univariat adalah sebagai berikut.
 
-```{r}
-#| label: tbl-analisis-univariat
-#| out-width: '60%'
-#| fig-align: 'center'
-#| tbl-cap: 'Contoh Analisis Univariat pada Bab-Bab Sebelumnya'
-library(knitr)
-library(kableExtra)
+| Bab | Pembahasan | Variabel |
+|:---:|:-----------|:--------:|
+| @sec-bab-3-analisis-statistik-deskriptif | Menghitung persentase/proporsi mahasiswa pengguna sepeda motor ke kampus | Pengguna sepeda motor ke kampus |
+| @sec-bab-4-visualisasi-data-kuantitatif | Memvisualkan sebaran moda yang digunakan mahasiswa ke kampus | Moda yang digunakan mahasiswa ke kampus |
+| @sec-bab-5-pengantar-inferensial | Menghitung nilai standar untuk biaya perjalanan mahasiswa | Biaya perjalanan mahasiswa |
+| @sec-bab-6-estimasi-parameter | Menghitung interval kepercayaan untuk parameter rata-rata jarak ke kampus populasi mahasiswa Itera | Jarak tempuh tempat tinggal ke kampus |
+| @sec-bab-7-uji-hipotesis-satu-populasi | Pengujian hipotesis skor kepuasan program MBG | Skor kepuasan program MBG |
 
-data_univariat <- data.frame(
-  Bab = c(
-    "\@sec-bab-3-analisis-statistik-deskriptif",
-    "\@sec-bab-4-visualisasi-data-kuantitatif",
-    "\@sec-bab-5-pengantar-inferensial",
-    "\@sec-bab-6-estimasi-parameter",
-    "\@sec-bab-7-uji-hipotesis-satu-populasi"
-  ),
-  Pembahasan = c(
-    "Menghitung persentase/proporsi mahasiswa pengguna sepeda motor ke kampus",
-    "Memvisualkan sebaran moda yang digunakan mahasiswa ke kampus",
-    "Menghitung nilai standar untuk biaya perjalanan mahasiswa",
-    "Menghitung interval kepercayaan untuk parameter rata-rata jarak ke kampus populasi mahasiswa Itera",
-    "Pengujian hipotesis skor kepuasan program MBG"
-  ),
-  Variabel = c(
-    "Pengguna sepeda motor ke kampus",
-    "Moda yang digunakan mahasiswa ke kampus",
-    "Biaya perjalanan mahasiswa",
-    "Jarak tempuh tempat tinggal ke kampus",
-    "Skor kepuasan program MBG"
-  )
-)
-
-kbl(data_univariat,
-  align = c("c", "l", "c"),
-  escape = FALSE,
-  col.names = c("Bab", "Pembahasan", "Variabel")
-) |>
-  kable_styling(
-    bootstrap_options = c("striped", "hover"),
-    latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover"),
-    full_width = TRUE
-  )
-```
+: Contoh Analisis Univariat pada Bab-Bab Sebelumnya {#tbl-analisis-univariat}
 
 Dari @tbl-analisis-univariat, dapat kita lihat bahwa pada bab-bab sebelumnya, kita hanya menganalisis **satu variabel saja**. Namun, mulai bab ini, kita akan menganalisis **dua variabel secara bersamaan**.
 
