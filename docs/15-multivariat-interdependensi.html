@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./89-referensi.html" rel="next">
+<link href="./14-regresi-berganda.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./15-multivariat-interdependensi.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-multivariat-interdependensi" id="toc-toc-buku-capaian-multivariat-interdependensi" class="nav-link active" data-scroll-target="#toc-buku-capaian-multivariat-interdependensi">Capaian Pembelajaran Bab 14</a></li>
+  <li><a href="#konsep-dasar" id="toc-konsep-dasar" class="nav-link" data-scroll-target="#konsep-dasar"><span class="header-section-number">14.1</span> Konsep Dasar</a></li>
+  <li><a href="#sec-kegunaan-pca-analisis-faktor" id="toc-sec-kegunaan-pca-analisis-faktor" class="nav-link" data-scroll-target="#sec-kegunaan-pca-analisis-faktor"><span class="header-section-number">14.2</span> Kegunaan PCA dan Analisis Faktor</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-kegunaan-pca-dan-analisis-faktor" id="toc-toc-buku-kasus-kegunaan-pca-dan-analisis-faktor" class="nav-link" data-scroll-target="#toc-buku-kasus-kegunaan-pca-dan-analisis-faktor">Studi Kasus 14.1: Kegunaan PCA dan Analisis Faktor</a></li>
+  </ul></li>
+  <li><a href="#asumsi-asumsi-dasar-dalam-melakukan-pcaanalisis-faktor" id="toc-asumsi-asumsi-dasar-dalam-melakukan-pcaanalisis-faktor" class="nav-link" data-scroll-target="#asumsi-asumsi-dasar-dalam-melakukan-pcaanalisis-faktor"><span class="header-section-number">14.3</span> Asumsi-asumsi Dasar dalam Melakukan PCA/Analisis Faktor</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-asumsi-konseptual-dan-statistikal" id="toc-toc-buku-kasus-asumsi-konseptual-dan-statistikal" class="nav-link" data-scroll-target="#toc-buku-kasus-asumsi-konseptual-dan-statistikal">Studi Kasus 14.2: Asumsi Konseptual dan Statistikal</a></li>
+  </ul></li>
+  <li><a href="#langkah-langkah-dalam-melakukan-pca-atau-analisis-faktor" id="toc-langkah-langkah-dalam-melakukan-pca-atau-analisis-faktor" class="nav-link" data-scroll-target="#langkah-langkah-dalam-melakukan-pca-atau-analisis-faktor"><span class="header-section-number">14.4</span> Langkah-langkah dalam Melakukan PCA atau Analisis Faktor</a>
+  <ul class="collapse">
+  <li><a href="#mempersiapkan-data" id="toc-mempersiapkan-data" class="nav-link" data-scroll-target="#mempersiapkan-data"><span class="header-section-number">14.4.1</span> Mempersiapkan Data</a></li>
+  <li><a href="#toc-buku-kasus-uji-kelayakan-data-interkorelasi" id="toc-toc-buku-kasus-uji-kelayakan-data-interkorelasi" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-kelayakan-data-interkorelasi">Studi Kasus 14.3: Uji Kelayakan Data (interkorelasi)</a></li>
+  <li><a href="#mengekstrak-dimensi-baru" id="toc-mengekstrak-dimensi-baru" class="nav-link" data-scroll-target="#mengekstrak-dimensi-baru"><span class="header-section-number">14.4.2</span> Mengekstrak Dimensi Baru</a></li>
+  <li><a href="#toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai" id="toc-toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai" class="nav-link" data-scroll-target="#toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai">Studi Kasus 14.4: Mengekstrak Sejumlah Dimensi Baru Menggunakan Nilai <em>Eigen</em></a></li>
+  <li><a href="#toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree" id="toc-toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree" class="nav-link" data-scroll-target="#toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree">Studi Kasus 14.5: Mengekstrak Sejumlah Dimensi Baru Menggunakan <em>Scree Plot</em></a></li>
+  <li><a href="#mengelompokkan-variabel-variabel-ke-dalam-dimensi-baru" id="toc-mengelompokkan-variabel-variabel-ke-dalam-dimensi-baru" class="nav-link" data-scroll-target="#mengelompokkan-variabel-variabel-ke-dalam-dimensi-baru"><span class="header-section-number">14.4.3</span> Mengelompokkan Variabel-variabel ke dalam Dimensi Baru</a></li>
+  <li><a href="#toc-buku-kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi" id="toc-toc-buku-kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi" class="nav-link" data-scroll-target="#toc-buku-kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi">Studi Kasus 14.6: Mengelompokkan Variabel-variabel ke dalam Dimensi Baru</a></li>
+  <li><a href="#merotasi-dimensi" id="toc-merotasi-dimensi" class="nav-link" data-scroll-target="#merotasi-dimensi"><span class="header-section-number">14.4.4</span> Merotasi Dimensi</a></li>
+  <li><a href="#toc-buku-kasus-merotasi-dimensi-menggunakan-varimax" id="toc-toc-buku-kasus-merotasi-dimensi-menggunakan-varimax" class="nav-link" data-scroll-target="#toc-buku-kasus-merotasi-dimensi-menggunakan-varimax">Studi Kasus 14.7: Merotasi Dimensi Menggunakan Varimax</a></li>
+  <li><a href="#memperoleh-skor-komponen-khusus-pca" id="toc-memperoleh-skor-komponen-khusus-pca" class="nav-link" data-scroll-target="#memperoleh-skor-komponen-khusus-pca"><span class="header-section-number">14.4.5</span> Memperoleh Skor Komponen (Khusus PCA)</a></li>
+  <li><a href="#toc-buku-kasus-skor-komponen" id="toc-toc-buku-kasus-skor-komponen" class="nav-link" data-scroll-target="#toc-buku-kasus-skor-komponen">Studi Kasus 14.8: Skor Komponen</a></li>
+  <li><a href="#interpretasi-dimensi" id="toc-interpretasi-dimensi" class="nav-link" data-scroll-target="#interpretasi-dimensi"><span class="header-section-number">14.4.6</span> Interpretasi Dimensi</a></li>
+  <li><a href="#toc-buku-kasus-interpretasi-faktor" id="toc-toc-buku-kasus-interpretasi-faktor" class="nav-link" data-scroll-target="#toc-buku-kasus-interpretasi-faktor">Studi Kasus 14.9: Interpretasi Faktor</a></li>
+  <li><a href="#toc-buku-latihan-multivariat-interdependensi-1" id="toc-toc-buku-latihan-multivariat-interdependensi-1" class="nav-link" data-scroll-target="#toc-buku-latihan-multivariat-interdependensi-1">Soal Latihan 14.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-multivariat-interdependensi" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-multivariat-interdependensi">Capaian Pembelajaran Bab 14</h2>
+<div id="capaian-multivariat-interdependensi" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini Anda diharapkan:</p>
+<ol type="1">
+<li>mampu menjelaskan kegunaan dan asumsi pendahuluan untuk melakukan analisis komponen prinsip dan analisis faktor <span class="capaian">STP-14.1</span></li>
+<li>mampu menginterpretasikan hasil analisis komponen prinsip/analisis faktor dengan benar <span class="capaian">STP-14.2</span></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="konsep-dasar" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="konsep-dasar"><span class="header-section-number">14.1</span> Konsep Dasar</h2>
+<p><strong>Analisis komponen prinsip (<em>principal component analysis</em>, PCA)</strong> dan <strong>Analisis Faktor (<em>common factor analysis</em>)</strong> adalah metode analisis statistik multivariat lain yang berguna untuk <strong>mengurangi jumlah variabel yang dianalisis dengan meringkasnya</strong>.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan: Istilah ‘Dimensi’
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Istilah “variabel” memiliki sebutan lain yakni <strong>dimensi (<em>dimension</em>)</strong>. Ini merujuk pada visualisasi data yang dilakukan dengan sumbu-sumbu X, Y, dan Z. Sumbu-sumbu tersebut tidak lain adalah variabel kita. Jumlah sumbu menandakan jumlah dimensinya juga: 2 dimensi berarti mengandung 2 variabel, 3 dimensi berarti mengandung 3 variabel.</p>
+</div>
+</div>
+</div>
+<p>Analisis komponen prinsip dan analisis faktor termasuk ke dalam analisis multivariat juga, seperti halnya analisis Regresi. Akan tetapi, sebagaimana gambar serupa yang bisa kita lihat pada <a href="14-regresi-berganda.html#fig-diagram-asosiasi-multivariat" class="quarto-xref">Gambar&nbsp;<span>13.1</span></a>, pada <a href="#fig-posisi-pca-cfa" class="quarto-xref">Gambar&nbsp;<span>14.1</span></a> menunjukan posisi PCA dan CFA. Posisinya terletak pada jenis hubungan yang <strong>interdependen</strong>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-posisi-pca-cfa" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-posisi-pca-cfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/diagram_interdependensi.drawio.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="253">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-posisi-pca-cfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.1: Diagram Pohon Keputusan Asosiasi Multivariat: Bagian Interdependensi
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Yang dimaksud dengan “hubungan interdependen” adalah <strong>hubungan yang seluruh variabelnya saling bergantung satu sama lain</strong>. Ini bermakna bahwa setiap variabel setara hubungannya sehingga tidak ada hubungan pengaruh (memengaruhi-dipengaruhi) seperti halnya yang ada dalam analisis regresi linear berganda.</p>
+</section>
+<section id="sec-kegunaan-pca-analisis-faktor" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-kegunaan-pca-analisis-faktor"><span class="header-section-number">14.2</span> Kegunaan PCA dan Analisis Faktor</h2>
+<p>PCA dan analisis faktor sama-sama memliki kegunaan untuk mengurangi jumlah variabel dari analisis kita. Seperti yang sudah disampaikan, pengurangan ini dilakukan bukan dengan menghilangkan sebagian variabel, melainkan dengan merangkumnya menjadi variabel baru yang disebut dimensi.</p>
+<p>PCA dan Analisis Faktor memiliki perbedaan mendasar dalam memaknai hasil analisis masing-masing:</p>
+<ol type="1">
+<li>PCA <strong>mengurangi variabel-variabel (<em>data reduction</em>)</strong> yang dianalisis dengan mengelompokkan variabel-variabel yang mirip menjadi satu variat yang merupakan penjumlahan nilai setiap variabel yang mirip tersebut.</li>
+<li>Analisis faktor <strong>meringkas variabel-variabel (<em>data summarization</em>)</strong> yang dianalisis dengan mengelompokkan variabel-variabel yang mirip saja tanpa mengubahnya menjadi variabel lain/variat.</li>
+</ol>
+<section id="toc-buku-kasus-kegunaan-pca-dan-analisis-faktor" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-kegunaan-pca-dan-analisis-faktor">Studi Kasus 14.1: Kegunaan PCA dan Analisis Faktor</h3>
+<div id="kasus-kegunaan-pca-dan-analisis-faktor" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.1: Kegunaan PCA dan Analisis Faktor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sebuah penelitian oleh <span class="citation" data-cites="bindar2022faktor">Bindar (<a href="#ref-bindar2022faktor" role="doc-biblioref">2022</a>)</span> mengidentifikasi struktur di balik variabel-variabel yang memengaruhi penduduk Kota Bandung memilih cara mengakses lokasi <em>Car-Free Day</em>. Terdapat 12 variabel yang diukur beserta singkatan yang digunakan disajikan pada <a href="#tbl-variabel-cfd" class="quarto-xref">Tabel&nbsp;<span>14.1</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-variabel-cfd" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variabel-cfd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.1: Daftar Variabel Pemilihan Cara Mengakses Lokasi CFD
+</figcaption>
+<div aria-describedby="tbl-variabel-cfd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div style="border: 0px;overflow-x: scroll; width:100%; ">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Variabel</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Singkatan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Variabel</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Singkatan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left; width: 4.5cm;">total biaya perjalanan</td>
+<td style="text-align: left;">ongkos</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left; width: 4.5cm;">jumlah sepeda motor</td>
+<td style="text-align: left;">jmlmotor</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left; width: 4.5cm;">biaya parkir</td>
+<td style="text-align: left;">bparkir</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left; width: 4.5cm;">jumlah mobil</td>
+<td style="text-align: left;">jmlmobil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left; width: 4.5cm;">durasi perjalanan</td>
+<td style="text-align: left;">durasi</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: left; width: 4.5cm;">jumlah sepeda</td>
+<td style="text-align: left;">jmlsepeda</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left; width: 4.5cm;">jumlah rombongan dalam perjalanan</td>
+<td style="text-align: left;">bareng</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left; width: 4.5cm;">jumlah orang dewasa dalam rumah tangganya</td>
+<td style="text-align: left;">jmldewasa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left; width: 4.5cm;">jumlah lajur jalan terbanyak yang dilalui</td>
+<td style="text-align: left;">toplajur</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: left; width: 4.5cm;">jumlah anak-anak dalam rumah tangganya</td>
+<td style="text-align: left;">jmlanak</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left; width: 4.5cm;">usia pelaku perjalanan</td>
+<td style="text-align: left;">usia</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left; width: 4.5cm;">jarak tempuh dari rumah ke lokasi CFD</td>
+<td style="text-align: left;">jarak</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Pembahasan</strong> Jika di akhir kita hanya ingin membuat pengelompokan variabel, maka kita cukup menggunakan <strong>analisis faktor</strong>. Lain halnya jika kita membutuhkan <strong>variat</strong> yang merupakan penjumlahan nilai-nilai variabel. Contoh variat misalnya adalah sebagai berikut:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{total_biaya} &amp;= \beta_1 \text{ongkos} + \beta_2 \text{biaya} \\
+\text{impedansi} &amp;= \beta_3 \text{jarak} + \beta_4 \text{durasi}
+\end{aligned}
+\]</span></p>
+<p>Pengelompokan keempat variabel menjadi 2 variat serta nilai-nilai <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>, <span class="math inline">\(\beta_3\)</span>, dan <span class="math inline">\(\beta_4\)</span>, dihasilkan secara bersama-sama sebagai keluaran dari PCA</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="asumsi-asumsi-dasar-dalam-melakukan-pcaanalisis-faktor" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="asumsi-asumsi-dasar-dalam-melakukan-pcaanalisis-faktor"><span class="header-section-number">14.3</span> Asumsi-asumsi Dasar dalam Melakukan PCA/Analisis Faktor</h2>
+<p>Terdapat <strong>dua jenis asumsi dasar</strong> sebelum melakukan PCA/Analisis Faktor terhadap data kita. Yang pertama adalah <strong>asumsi konseptual</strong>, sedangkan yang kedua <strong>asumsi statistikal</strong>. Asumsi konseptual berbicara tentang <strong>kemasukakalan pengelompokan variabel-variabel</strong> yang dilibatkan. Kita harus memiliki justifikasi yang kuat secara konseptual bahwa di antara variabel-variabel yang kita analisis ada kelompok-kelompok yang bisa dibentuk. Asumsi kedua berbicara tentang <strong>kemungkinan dilakukannya analisis komponen prinsip dari sudut pandang ukuran statistik</strong>. Ada beberapa hal yang perlu kita perhatikan mengenai asumsi statistik:</p>
+<ol type="1">
+<li>Baik PCA maupun Analisis Faktor menggunakan basis <strong>nilai koefisien korelasi <span class="math inline">\(r\)</span> Pearson</strong> sebagai pengelompokan. Oleh karena itu, variabel-variabel yang bisa kita analisis dengan PCA adalah variabel <strong>metrik (interval/rasio)</strong>.</li>
+<li>Idealnya, setiap variabel metrik dalam variabel-variabel yang dianalisis <strong>berdistribusi normal</strong>.</li>
+<li>Terdapat <strong>hubungan linear antarvariabel</strong> yang ditunjukkan oleh pola diagram pencar antarvariabel yang disebut juga <strong>asumsi linearitas</strong>.</li>
+</ol>
+<section id="toc-buku-kasus-asumsi-konseptual-dan-statistikal" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-asumsi-konseptual-dan-statistikal">Studi Kasus 14.2: Asumsi Konseptual dan Statistikal</h3>
+<div id="kasus-asumsi-konseptual-dan-statistikal" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.2: Asumsi Konseptual dan Statistikal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Asumsi Konseptual</strong> Secara substansi, kita dapat melihat kemungkinan pemngelompokan dalam variabel-variabel yang dianalisis. Misalnya, variabel jarak tempuh dari rumah ke lokasi CFD dan durasi perjalanan kemungkinan besar akan berkorelasi positif, karena penambahan jarak tempuh pastinya akan menambah durasi perjalanan juga. Kemudian, variabel jumlah sepeda motor dan jumlah mobil kemungkinan besar akan berkorelasi positif, karena kepemilikan kendaraan bermotor berbanding lurus dengan pendapatan, sehingga bisa dianalisis bahwa kedua variabel tersebut memiliki hubungan. Dengan demikian, kita bisa katakan bahwa asumsi konseptual untuk kasus ini bisa dipenuhi.</p>
+<p><strong>Asumsi Statistikal</strong> Dilihat dari tingkat pengukurannya, seluruh variabel yang akan kita analisis adalah variabel metrik, karena ukuran semua variabel adalah angka yang bermakna, serta memiliki posisi nol yang absolut dan masuk akal. Akan tetapi, secara ukuran kenormalan distribusi dan linearitas, dataset ini tidak memenuhi asumsi tersebut. Ini dapat dilihat dari hasil analisis grafis dan koefisien korelasi r-Pearsonnya seperti pada <a href="#fig-grafik-scatterplot-cfd" class="quarto-xref">Gambar&nbsp;<span>14.2</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-grafik-scatterplot-cfd" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grafik-scatterplot-cfd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-multivariat-interdependensi_files/figure-html/fig-grafik-scatterplot-cfd-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grafik-scatterplot-cfd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.2: Grafik Analisis CFD
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Analisis <em>scatter-plot</em> antara <em>residual</em> (galat model vs data) dengan <em>model</em> (hasil prediksi) seperti yang ditampilkan <a href="#fig-grafik-residual-fitted" class="quarto-xref">Gambar&nbsp;<span>14.3</span></a> berikut memperlihatkan beberapa pasangan variabel yang memiliki heteroskedastisitas (sebaran residual yang melebar ke kanan, seiring bertambahnya nilai variabel dependen). Misalnya, <strong>durasi sebagai X, vs bparkir sebagai Y</strong> atau <strong>jarak sebagai X, vs jmlanak sebagai Y</strong>. Solusinya adalah kita mentransformasi nilai-nilai variabel kita dengan fungsi lain. Yang paling umum adalah fungsi logaritmik (<span class="math inline">\(log\)</span> atau <span class="math inline">\(ln\)</span>). Variabel mana yang kita ubah? Kita bisa memilih variabel yang mempunyai kemiringan ke kanan (<em>right-skewed</em>). Variabel-variabel tersebut dapat kita lihat pada <a href="#fig-grafik-scatterplot-cfd" class="quarto-xref">Gambar&nbsp;<span>14.2</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-grafik-residual-fitted" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grafik-residual-fitted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-multivariat-interdependensi_files/figure-html/fig-grafik-residual-fitted-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="4500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grafik-residual-fitted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.3: Scatter Plot Residual vs Fitted untuk Seluruh Pasangan Variabel
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Untuk mengatasi masalah non-linearitas ini, seperti yang sudah dijelaskan, kita dapat melakukan transformasi nilai. Melihat bentuk rentang distribusi dari pengamatan grafik bar sebelumnya yang hampir seluruhnya “menceng kanan” (berkumpul pada nilai kecil dengan <em>outlier</em> nilai sangat besar), pendekatan <strong>logaritma natural (<code>log()</code>)</strong> sangat cocok diterapkan, dan akan kita terapkan hampir di semua variabel kecuali toplajur. Mari kita lihat pola korelasi terbarunya setelah data-data tersebut ditransformasikan menggunakan operasi logaritma.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-grafik-scatterplot-cfd-transform" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grafik-scatterplot-cfd-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-multivariat-interdependensi_files/figure-html/fig-grafik-scatterplot-cfd-transform-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grafik-scatterplot-cfd-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.4: Grafik Scatterplot Matrix CFD Pasca-Transformasi Logaritma
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Dapat dilihat pada <a href="#fig-grafik-scatterplot-cfd-transform" class="quarto-xref">Gambar&nbsp;<span>14.4</span></a> bahwa elips yang ditunjukkan antara <code>log_ongkos</code> dan variabel metrik lain (juga pada <code>log_jarak</code>) sudah menunjukkan orientasi yang miring dan lebih memanjang mengikuti titik referensi linear utamanya (titik sumbu silang). Elipsnya tidak lagi membulat atau berpusat sembarang di pojok seperti bentuk hubungan pada grafik sebelumnya. Pola linear ini menandakan bahwa hubungan tersebut kini terbaca lebih <em>linear</em>, sehingga korelasi Pearson bekerja lebih optimal dan pada gilirannya <strong>meningkatkan signifikansi variabel saat hendak dilibatkan dalam analisis komponen prinsip atau analisis faktor.</strong></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="langkah-langkah-dalam-melakukan-pca-atau-analisis-faktor" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="langkah-langkah-dalam-melakukan-pca-atau-analisis-faktor"><span class="header-section-number">14.4</span> Langkah-langkah dalam Melakukan PCA atau Analisis Faktor</h2>
+<p>Setelah kita mengecek asumsi-asumsi, kita melakukan langkah-langkah berikut dalam melakukan analisis komponen prinsip. Secara umum langkah-langkah yang kita perlu lakukan di antaranya:</p>
+<ol type="1">
+<li>mempersiapkan data,</li>
+<li>mengekstrak dimensi baru, melakukan rotasi, dan</li>
+<li>interpretasi dimensi</li>
+</ol>
+<p>Tentu saja, secara teknis langkah-langkah ini kita lakukan dengan bantuan program komputer, bukan dengan hitungan manual seperti materi-materi sebelumnya.</p>
+<section id="mempersiapkan-data" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="mempersiapkan-data"><span class="header-section-number">14.4.1</span> Mempersiapkan Data</h3>
+<p>Di langkah ini kita melakukan <strong>uji kelayakan data</strong> untuk memastikan data kita memiliki <strong>interkorelasi</strong> yang memadai, artinya terdapat korelasi yang cukup kuat satu sama lain antarvariabel yang kita analisis. Pemenuhan kriteria ini dilihat dari 2 indikator:</p>
+<ol type="1">
+<li><p><strong>Uji <em>Bartlett of Sphericity</em></strong>, kriteria korelasi memadai adalah ketika <em>p-value</em> pengujian &lt; 0,05, dan</p></li>
+<li><p><strong><em>Measure of Sampling Adequacy</em></strong> yang diuji menggunakan koefisien <strong>Kaiser-Meyer-Olkin (KMO) <em>test</em></strong>, kriteria korelasi memadai adalah ketika nilai tes KMO &gt; 0,5.</p>
+<p>Ada dua jenis nilai KMO, yaitu KMO secara keseluruhan dan KMO secara individual. Jika nilai KMO secara keseluruhan &gt; 0,5 maka data kita layak untuk dilakukan analisis PCA atau analisis faktor. Akan tetapi, jika nilai KMO secara individual &lt; 0,5 maka variabel tersebut <strong>dikeluarkan</strong> analisis PCA atau analisis faktor.</p></li>
+</ol>
+</section>
+<section id="toc-buku-kasus-uji-kelayakan-data-interkorelasi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-kelayakan-data-interkorelasi">Studi Kasus 14.3: Uji Kelayakan Data (interkorelasi)</h3>
+<div id="kasus-uji-kelayakan-data-interkorelasi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.3: Uji Kelayakan Data (interkorelasi)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>P-value Bartlett's Test of Sphericity adalah 1,191296e-141 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Kaiser-Meyer-Olkin factor adequacy
+Call: KMO(r = dataCFDMetric_Log)
+Overall MSA =  0,65
+MSA for each item = 
+     toplajur    log_ongkos   log_bparkir    log_durasi    log_bareng 
+         0,84          0,58          0,65          0,59          0,74 
+     log_usia  log_jmlmotor  log_jmlmobil log_jmlsepeda log_jmldewasa 
+         0,68          0,74          0,67          0,65          0,59 
+  log_jmlanak     log_jarak 
+         0,60          0,65 </code></pre>
+</div>
+</div>
+<p>Berdasarkan pengujian kedua indikator menggunakan R tersebut, nilai p pengujian <em>Bartlett of Sphericity</em> menunjukkan nilai 1,191296e-141. Nilai MSA/nilai uji KMO keseluruhan menunjukkan 0,6531869.</p>
+<p>Ini berarti uji Bartlett of Sphericity menunjukkan hasil yang signifikan karena bernilai &lt;0,05 serta untuk MSA nilai uji KMO berada lebih dari 0,5. Secara uji kelayakan data, maka data kita dikatakan layak. Hasil uji KMO untuk setiap variabel juga menunjukkan tidak adanya variabel yang memiliki nilai MSA &lt;0,5 yang berarti data kita bisa terus dianalisis.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="mengekstrak-dimensi-baru" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="mengekstrak-dimensi-baru"><span class="header-section-number">14.4.2</span> Mengekstrak Dimensi Baru</h3>
+<p>Jika kriteria-kriteria <em>Bartlett’s test of sphericity</em> serta MSA terpenuhi, kita dapat melanjutkan analisis kita ke tahap kedua, yakni mengekstrak atau ekstraksi dimensi baru. Terdapat dua metode dalam melakukan ekstraksi dimensi baru: metode <strong><em>principal component analysis</em> (PCA)</strong> dan <strong><em>common factor analysis</em></strong> atau yang akan kita sebut <strong>analisis faktor</strong>.</p>
+<p>Secara konseptual perbedaan keduanya sudah dijelaskan di subbab <a href="#sec-kegunaan-pca-analisis-faktor" class="quarto-xref"><span>Bagian 14.2</span></a>. Secara teknis, perbedaan antara PCA dan analisis faktor terletak pada <strong>variat</strong> dan <strong><em>factor score</em></strong>. Dua hal ini <strong>hanya dihasilkan dari PCA</strong>. Analisis faktor tidak menghasilkan dua hal ini, tetapi <strong>hanya mengelompokkan variabel-variabel yang mirip dalam satu dimensi baru</strong>.</p>
+<p>Mengekstrak dimensi baru membutuhkan keputusan terkait jumlah dimensi baru yang diekstrak. Untuk memutuskannya, kita melakukan analisis lain yang disebut <strong>analisis paralel (<em>parallel analysis</em>)</strong>. Analisis paralel dilakukan dengan menggunakan pendekatan <strong><em>eigenvalue</em></strong> (nilai eigen) dan <strong><em>scree plot</em></strong> (grafik patahan).</p>
+<section id="pendekatan-eigenvalue" class="level4" data-number="14.4.2.1">
+<h4 data-number="14.4.2.1" class="anchored" data-anchor-id="pendekatan-eigenvalue"><span class="header-section-number">14.4.2.1</span> Pendekatan <em>Eigenvalue</em></h4>
+<p>Sebelum sampai ke pembahasan <em>eigenvalue</em>, kita akan mulai dari konsep yang paling awal terlebih dahulu: nilai terstandar dan variansi totalnya.</p>
+<p>Sebelum diolah, nilai-nilai seluruh variabel analisis kita distandarkan terlebih dahulu, atau diubah dalam bentuk <strong><em>Z-score</em></strong>. Artinya seluruh variabel akan mempunyai nilai rata-rata dan variansi/simpangan baku yang sama, yakni 0 dan 1, secara berturut-turut. Untuk menstandarkan nilai-nilai variabel kita, seperti yang sudah dibahas dalam Bab <a href="05-pengantar-inferensial.html" class="quarto-xref"><span>Bab 5</span></a>, yakni pada <a href="05-pengantar-inferensial.html#eq-z-score" class="quarto-xref">Persamaan&nbsp;<span>5.5</span></a>, setiap nilai dalam data kita (<span class="math inline">\(x_i\)</span>) dihitung dengan persamaan berikut:</p>
+<p><span class="math display">\[
+Z_i = \frac{x_i - \bar{x}}{s}
+\]</span></p>
+<p>Variansi bisa dihitung. Jika kita berbicara <strong>total variansi</strong>, artinya kita menjumlahkan seluruh variansi variabel yang kita analisis. Karena setiap variabel sudah terstandardisasi, variansinya bernilai 1. Karena itu juga, total variansi variabel-variabel yang kita analisis akan <strong>bernilai sama seperti jumlah variabel kita</strong>.</p>
+<p>Setiap dimensi atau jumlah dimensi yang dihasilkan dari gabungan variabel-variabel analisis kita memiliki sebuah skor yang disebut <strong>Nilai eigen</strong> atau <strong><em>eigenvalue</em></strong>. Nilai eigen atau <em>eigenvalue</em> adalah nilai yang merepresentasikan besar atau porsi variansi dari variabel asli yang berhasil dirangkum oleh dimensi tersebut. Nilai ini kita gunakan untuk menentukan jumlah dimensi baru yang kita hasilkan dalam analisis paralel.</p>
+<p>Tabel yang menunjukkan nilai <em>eigen</em> dan persentase kumulatif total nilai <em>eigen</em> untuk setiap jumlah dimensi biasa digunakan untuk menentukan jumlah dimensi yang dihasilkan. Tabel tersebut <strong>memiliki baris yang berjumlah sama dengan jumlah variabel yang dianalisis</strong>. Dengan demikian, jumlah dimensi yang akan dihasilkan bisa berjumlah <strong>1 yang berisi <span class="math inline">\(n\)</span> variabel yang dianalisis</strong> hingga <strong><span class="math inline">\(n\)</span> dimensi yang masing-masing hanya berisi 1 variabel analisis</strong>. Kita akan memilih jumlah yang optimal di antara itu.</p>
+<p>Kriteria yang digunakan untuk menentukan jumlah dimensi biasanya adalah yang memiliki nilai <em>eigen</em> <span class="math inline">\(&gt;1{,}00\)</span> atau yang memiliki persentase kumulatif total nilai <em>eigen</em> <span class="math inline">\(\geq 60\%\)</span> <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai">Studi Kasus 14.4: Mengekstrak Sejumlah Dimensi Baru Menggunakan Nilai <em>Eigen</em></h3>
+<div id="kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-nilai" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.4: Mengekstrak Sejumlah Dimensi Baru Menggunakan Nilai <em>Eigen</em>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="#tbl-show-loading" class="quarto-xref">Tabel&nbsp;<span>14.2</span></a> berikut menampilkan nilai <em>eigen</em> dan persentase kumulatif total nilai <em>eigen</em> untuk setiap jumlah dimensi. Berdasarkan kriteria yang telah disebutkan sebelumnya, yakni nilai <em>eigen</em> <span class="math inline">\(&gt;1{,}00\)</span> atau yang memiliki persentase kumulatif total nilai <em>eigen</em> <span class="math inline">\(\geq 60\%\)</span>. Sehingga jumlah dimensi yang akan diekstrak adalah <strong>4 dimensi</strong>, walaupun pada jumlah tersebut nilai persentase kumulatif total nilai <em>eigen</em>-nya tidak pas 60%, kita bisa menganggap nilai 59,2257% tersebut mendekati 60% saja.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-show-loading" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-show-loading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.2: Nilai Eigen dan Persentase Kumulatif dari Tiap Dimensi
+</figcaption>
+<div aria-describedby="tbl-show-loading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div style="border: 0px;overflow-x: scroll; width:100%; ">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah dimensi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Nilai Eigen</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Persentase Kumulatif (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2,8721</td>
+<td style="text-align: center;">23,9342</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1,8922</td>
+<td style="text-align: center;">39,7022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1,2761</td>
+<td style="text-align: center;">50,3363</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1,0667</td>
+<td style="text-align: center;">59,2257</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,9924</td>
+<td style="text-align: center;">67,4956</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0,9154</td>
+<td style="text-align: center;">75,1241</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0,7647</td>
+<td style="text-align: center;">81,4967</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0,6730</td>
+<td style="text-align: center;">87,1051</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0,5352</td>
+<td style="text-align: center;">91,5653</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0,4775</td>
+<td style="text-align: center;">95,5445</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">0,3268</td>
+<td style="text-align: center;">98,2681</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">0,2078</td>
+<td style="text-align: center;">100,0000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="pendekatan-scree-plot" class="level4" data-number="14.4.2.2">
+<h4 data-number="14.4.2.2" class="anchored" data-anchor-id="pendekatan-scree-plot"><span class="header-section-number">14.4.2.2</span> Pendekatan <em>Scree Plot</em></h4>
+<p>Untuk <em>scree plot</em>, kita perlu membuat grafik garis untuk nilai <em>eigen</em> dengan jumlah dimensinya. Jumlah dimensi yang kita ambil adalah titik yang menandakan <strong>perbelokan melandai pertama</strong> yang ada pada grafik tersebut. <em>Scree plot</em> pada dasarnya memetakan nilai <em>eigen</em> terhadap jumlah dimensi.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree">Studi Kasus 14.5: Mengekstrak Sejumlah Dimensi Baru Menggunakan <em>Scree Plot</em></h3>
+<div id="kasus-mengekstrak-sejumlah-dimensi-baru-menggunakan-scree" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.5: Mengekstrak Sejumlah Dimensi Baru Menggunakan <em>Scree Plot</em>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Grafik untuk kasus kita diperlihatkan pada <a href="#fig-show-scree-plot" class="quarto-xref">Gambar&nbsp;<span>14.5</span></a>. Pada gambar tersebut, perbelokan melandai agak sulit ditentukan karena nampaknya tidak perbelokan yang terlalu tajam pada titik mana pun. Dengan demikian, kriteria ini sulit untuk digunakan dalam menentukan jumlah dimensi yang akan diekstrak.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-show-scree-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-show-scree-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15-multivariat-interdependensi_files/figure-html/fig-show-scree-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-show-scree-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.5: Scree Plot untuk Data CFD (Transformasi Log)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Karena kesulitan dalam pendekatan ini, kita akan menentukan jumlah dimensi yang akan diekstrak menggunakan pendekatan nilai <em>eigen</em> saja, yakni <strong>4 dimensi</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="mengelompokkan-variabel-variabel-ke-dalam-dimensi-baru" class="level3" data-number="14.4.3">
+<h3 data-number="14.4.3" class="anchored" data-anchor-id="mengelompokkan-variabel-variabel-ke-dalam-dimensi-baru"><span class="header-section-number">14.4.3</span> Mengelompokkan Variabel-variabel ke dalam Dimensi Baru</h3>
+<p>Setelah memutuskan jumlah dimensi yang kita ekstrak, kita harus mengelompokkan variabel-variabel ke dalam dimensi yang kita ekstrak.</p>
+<p>Istilah “dimensi” ini sekarang harus kita bedakan. Jika kita menggunakan PCA, maka nama dimensi kita adalah <strong>komponen</strong> atau <strong>variat</strong>. Namun apabila kita menggunakan analisis faktor, dimensi kita disebut <strong>faktor</strong>.</p>
+<p>Variabel dikelompokkan ke dalam dimensi berdasarkan <strong>nilai <em>loading</em>-nya</strong>. Setiap variabel mempunyai nilai loading untuk tiap-tiap dimensi yang disajikan dalam <strong><em>factor matrix</em></strong>. Untuk menentukan ke dalam dimensi mana tiap-tiap variabel dikelompokkan, kita mengacu pada <strong>nilai absolut <em>loading</em> terbesar</strong> yang ada di antara sejumlah dimensi yang diekstrak.</p>
+</section>
+<section id="toc-buku-kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi">Studi Kasus 14.6: Mengelompokkan Variabel-variabel ke dalam Dimensi Baru</h3>
+<div id="kasus-mengelompokkan-variabel-variabel-ke-dalam-dimensi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.6: Mengelompokkan Variabel-variabel ke dalam Dimensi Baru
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Untuk Analisis Komponen Prinsip</strong> Berikut adalah tabel <em>loading</em> untuk komponen-komponen yang diekstrak. Karena kita sudah menentukan jumlah dimensi yang diekstrak adalah 4, kita hanya tinggal menggolongkan tiap-tiap variabel ke dalam komponen yang memiliki nilai <em>loading</em> absolut terbesar. Sel yang tidak memiliki angka menandakan <strong>nilai <em>loading</em> variabel dalam dimensi tersebut sangat kecil hingga mendekati nol</strong>.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Loadings:
+              PC1    PC2    PC3    PC4   
+toplajur       0,706        -0,227 -0,195
+log_ongkos     0,623 -0,605  0,239 -0,123
+log_bparkir    0,572 -0,528  0,376       
+log_durasi     0,568  0,109 -0,620  0,283
+log_bareng     0,146 -0,286  0,284  0,289
+log_usia              0,491        -0,308
+log_jmlmotor   0,464  0,450  0,131       
+log_jmlmobil   0,418  0,207  0,377 -0,414
+log_jmlsepeda  0,409  0,630  0,137 -0,183
+log_jmldewasa  0,217  0,469  0,246  0,522
+log_jmlanak    0,305  0,189  0,363  0,522
+log_jarak      0,780 -0,124 -0,433       
+
+                 PC1   PC2   PC3   PC4
+SS loadings    2,872 1,892 1,276 1,067
+Proportion Var 0,239 0,158 0,106 0,089
+Cumulative Var 0,239 0,397 0,503 0,592</code></pre>
+</div>
+</div>
+<p>Berdasarkan hasil PCA tersebut, pengelompokan tiap-tiap komponennya adalah:</p>
+<ul>
+<li>toplajur : PC1</li>
+<li>log_ongkos : PC1</li>
+<li>log_bparkir : PC1</li>
+<li>log_durasi : PC3</li>
+<li>log_bareng : PC4</li>
+<li>log_usia : PC2</li>
+<li>log_jmlmotor : PC2</li>
+<li>log_jmlmobil : PC1</li>
+<li>log_jmlsepeda : PC2</li>
+<li>log_jmldewasa : PC4</li>
+<li>log_jmlanak : PC4</li>
+<li>log_jarak : PC1</li>
+</ul>
+<p>Dengan demikian, pengelompokan tiap-tiap komponennya ditunjukkan oleh <a href="#tbl-pca-grouping" class="quarto-xref">Tabel&nbsp;<span>14.3</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-pca-grouping" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pca-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.3: Pengelompokan Variabel ke dalam Komponen Baru
+</figcaption>
+<div aria-describedby="tbl-pca-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">PC1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">PC2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">PC3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">PC4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">toplajur</td>
+<td style="text-align: center;">log_usia</td>
+<td style="text-align: center;">log_durasi</td>
+<td style="text-align: center;">log_bareng</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_ongkos</td>
+<td style="text-align: center;">log_jmlmotor</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmldewasa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_bparkir</td>
+<td style="text-align: center;">log_jmlsepeda</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlanak</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_jmlmobil</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jarak</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Untuk Analisis Faktor</strong> Berikut adalah tabel <em>loading</em> untuk faktor-faktor yang diekstrak. Karena kita sudah menentukan jumlah dimensi yang diekstrak adalah 4, kita hanya tinggal menggolongkan tiap-tiap variabel ke dalam faktor yang memiliki nilai <em>loading</em> absolut terbesar.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Loadings:
+              MR1    MR2    MR3    MR4   
+toplajur       0,596        -0,162       
+log_ongkos     0,691 -0,582  0,306       
+log_bparkir    0,552 -0,397  0,342       
+log_durasi     0,515  0,180 -0,392 -0,321
+log_bareng     0,113 -0,138              
+log_usia              0,270         0,199
+log_jmlmotor   0,349  0,347         0,166
+log_jmlmobil   0,312  0,156  0,125  0,251
+log_jmlsepeda  0,338  0,574         0,456
+log_jmldewasa  0,207  0,653  0,575 -0,445
+log_jmlanak    0,217  0,147  0,163       
+log_jarak      0,809        -0,372 -0,233
+
+                 MR1   MR2   MR3   MR4
+SS loadings    2,495 1,543 0,915 0,711
+Proportion Var 0,208 0,129 0,076 0,059
+Cumulative Var 0,208 0,337 0,413 0,472</code></pre>
+</div>
+</div>
+<p>Loadings: MR1 MR2 MR3 MR4<br>
+toplajur 0.596 -0.162<br>
+log_ongkos 0.691 -0.582 0.306<br>
+log_bparkir 0.552 -0.397 0.342<br>
+log_durasi 0.515 0.180 -0.392 -0.321 log_bareng 0.113 -0.138<br>
+log_usia 0.270 0.199 log_jmlmotor 0.349 0.347 0.166 log_jmlmobil 0.312 0.156 0.125 0.251 log_jmlsepeda 0.338 0.574 0.456 log_jmldewasa 0.207 0.653 0.575 -0.445 log_jmlanak 0.217 0.147 0.163<br>
+log_jarak 0.809 -0.372 -0.233</p>
+<p>Berdasarkan hasil analisis faktor tersebut, pengelompokan tiap-tiap faktornya adalah:</p>
+<ul>
+<li>toplajur : MR1</li>
+<li>log_ongkos : MR1</li>
+<li>log_bparkir : MR1</li>
+<li>log_durasi : MR1</li>
+<li>log_bareng : MR2</li>
+<li>log_usia : MR2</li>
+<li>log_jmlmotor : MR1</li>
+<li>log_jmlmobil : MR1</li>
+<li>log_jmlsepeda : MR2</li>
+<li>log_jmldewasa : MR2</li>
+<li>log_jmlanak : MR1</li>
+<li>log_jarak : MR1</li>
+</ul>
+<p>Dengan demikian, pengelompokan tiap-tiap faktornya ditunjukkan oleh <a href="#tbl-factors-grouping" class="quarto-xref">Tabel&nbsp;<span>14.4</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-factors-grouping" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factors-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.4: Pengelompokan Variabel ke dalam Faktor Baru
+</figcaption>
+<div aria-describedby="tbl-factors-grouping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">toplajur</td>
+<td style="text-align: center;">log_bareng</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_ongkos</td>
+<td style="text-align: center;">log_usia</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_bparkir</td>
+<td style="text-align: center;">log_jmlsepeda</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_durasi</td>
+<td style="text-align: center;">log_jmldewasa</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jmlmotor</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_jmlmobil</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jmlanak</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_jarak</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="merotasi-dimensi" class="level3" data-number="14.4.4">
+<h3 data-number="14.4.4" class="anchored" data-anchor-id="merotasi-dimensi"><span class="header-section-number">14.4.4</span> Merotasi Dimensi</h3>
+<p>Nilai-nilai loading bisa tidak kontras antarfaktor atau antarkomponen. Ini membuat pengelompokan tidak tegas. Untuk membuat nilai loading dalam setiap faktor atau komponen cenderung kontras atau timpang satu sama lain, kita dapat melakukan <strong>rotasi</strong>. Proses rotasi akan memberatkan nilai loading tiap-tiap variabel ke satu faktor atau komponen sehingga pengelompokan dapat dilakukan dengan lebih baik.</p>
+<p>Terdapat banyak jenis rotasi faktor atau komponen yang digolongkan menjadi <strong><em>orthogonal</em></strong> dan <strong><em>oblique</em></strong>. Teknik rotasi yang termasuk ke dalam jenis orthogonal dan banyak dipakai antara lain <strong><em>quartimax</em></strong>, <strong><em>varimax</em></strong>, dan <strong><em>equamax</em></strong>. Sementara itu, teknik rotasi jenis oblique yang banyak dipakai antara lain <strong><em>promax</em></strong>, <strong><em>oblimin</em></strong>, dan <strong><em>simplimax</em></strong>.</p>
+</section>
+<section id="toc-buku-kasus-merotasi-dimensi-menggunakan-varimax" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-merotasi-dimensi-menggunakan-varimax">Studi Kasus 14.7: Merotasi Dimensi Menggunakan Varimax</h3>
+<div id="kasus-merotasi-dimensi-menggunakan-varimax" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.7: Merotasi Dimensi Menggunakan Varimax
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sekarang kita akan menerapkan salah satu teknik rotasi yakni <em>varimax</em> baik untuk analisis komponen prinsip kita maupun analisis faktor.</p>
+<p><strong>Untuk Analisis Komponen Prinsip</strong></p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Loadings:
+              RC1    RC3    RC2    RC4   
+toplajur       0,622  0,289  0,331       
+log_ongkos     0,242  0,872              
+log_bparkir    0,125  0,852              
+log_durasi     0,872 -0,107         0,157
+log_bareng            0,385 -0,199  0,275
+log_usia             -0,214  0,550       
+log_jmlmotor   0,225         0,552  0,284
+log_jmlmobil          0,319  0,653       
+log_jmlsepeda  0,163 -0,109  0,726  0,224
+log_jmldewasa        -0,119  0,185  0,741
+log_jmlanak           0,174         0,704
+log_jarak      0,855  0,279              
+
+                 RC1   RC3   RC2   RC4
+SS loadings    2,039 2,013 1,758 1,298
+Proportion Var 0,170 0,168 0,146 0,108
+Cumulative Var 0,170 0,338 0,484 0,592</code></pre>
+</div>
+</div>
+<ul>
+<li>toplajur : RC1</li>
+<li>log_ongkos : RC3</li>
+<li>log_bparkir : RC3</li>
+<li>log_durasi : RC1</li>
+<li>log_bareng : RC3</li>
+<li>log_usia : RC2</li>
+<li>log_jmlmotor : RC2</li>
+<li>log_jmlmobil : RC2</li>
+<li>log_jmlsepeda : RC2</li>
+<li>log_jmldewasa : RC4</li>
+<li>log_jmlanak : RC4</li>
+<li>log_jarak : RC1</li>
+</ul>
+<p>Dengan demikian, pengelompokan tiap-tiap komponennya ditunjukkan oleh <a href="#tbl-pca-grouping-rotation" class="quarto-xref">Tabel&nbsp;<span>14.5</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-pca-grouping-rotation" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pca-grouping-rotation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.5: Pengelompokan Variabel ke dalam Komponen Baru
+</figcaption>
+<div aria-describedby="tbl-pca-grouping-rotation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">RC1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RC2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RC3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RC4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">toplajur</td>
+<td style="text-align: center;">log_usia</td>
+<td style="text-align: center;">log_ongkos</td>
+<td style="text-align: center;">log_jmldewasa</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_durasi</td>
+<td style="text-align: center;">log_jmlmotor</td>
+<td style="text-align: center;">log_bparkir</td>
+<td style="text-align: center;">log_jmlanak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jarak</td>
+<td style="text-align: center;">log_jmlmobil</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlsepeda</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Untuk Analisis Faktor</strong></p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Loadings:
+              MR2    MR1    MR4    MR3   
+toplajur       0,268  0,471  0,308       
+log_ongkos     0,937  0,194              
+log_bparkir    0,751  0,106              
+log_durasi            0,733         0,104
+log_bareng     0,193                     
+log_usia      -0,139         0,312       
+log_jmlmotor          0,171  0,458  0,178
+log_jmlmobil   0,182         0,398       
+log_jmlsepeda -0,120  0,124  0,787       
+log_jmldewasa                0,160  0,982
+log_jmlanak    0,116         0,190  0,207
+log_jarak      0,286  0,866  0,125       
+
+                 MR2   MR1   MR4   MR3
+SS loadings    1,722 1,610 1,264 1,069
+Proportion Var 0,144 0,134 0,105 0,089
+Cumulative Var 0,144 0,278 0,383 0,472</code></pre>
+</div>
+</div>
+<p>Dengan demikian, pengelompokan tiap-tiap faktornya adalah sebagai berikut.</p>
+<ul>
+<li>toplajur : MR1</li>
+<li>log_ongkos : MR2</li>
+<li>log_bparkir : MR2</li>
+<li>log_durasi : MR1</li>
+<li>log_bareng : MR2</li>
+<li>log_usia : MR4</li>
+<li>log_jmlmotor : MR4</li>
+<li>log_jmlmobil : MR4</li>
+<li>log_jmlsepeda : MR4</li>
+<li>log_jmldewasa : MR3</li>
+<li>log_jmlanak : MR3</li>
+<li>log_jarak : MR1</li>
+</ul>
+<p>Dengan demikian, pengelompokan tiap-tiap faktornya ditunjukkan oleh <a href="#tbl-factors-grouping-rotation" class="quarto-xref">Tabel&nbsp;<span>14.6</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-factors-grouping-rotation" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factors-grouping-rotation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.6: Pengelompokan Variabel ke dalam Faktor Baru
+</figcaption>
+<div aria-describedby="tbl-factors-grouping-rotation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">toplajur</td>
+<td style="text-align: center;">log_ongkos</td>
+<td style="text-align: center;">log_jmldewasa</td>
+<td style="text-align: center;">log_usia</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_durasi</td>
+<td style="text-align: center;">log_bparkir</td>
+<td style="text-align: center;">log_jmlanak</td>
+<td style="text-align: center;">log_jmlmotor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jarak</td>
+<td style="text-align: center;">log_bareng</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlmobil</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlsepeda</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Perhatikan bahwa hasil rotasi faktor, baik di analisis komponen prinsip maupun analisis faktor, menghasilkan pengelompokan yang berbeda, terutama analisis faktor. Dengan merotasi dimensi kita, kita dapat memperoleh pengelompokan yang lebih baik, lebih merata.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="memperoleh-skor-komponen-khusus-pca" class="level3" data-number="14.4.5">
+<h3 data-number="14.4.5" class="anchored" data-anchor-id="memperoleh-skor-komponen-khusus-pca"><span class="header-section-number">14.4.5</span> Memperoleh Skor Komponen (Khusus PCA)</h3>
+<p>Jika kita melakukan analisis komponen prinsip, langkah setelah kita merotasi komponen adalah memperoleh <strong>skor komponen</strong>. Skor komponen ini bertindak seperti halnya koefisien dalam variabel-variabel independen. Gunanya adalah untuk membentuk variat yang merupakan persamaan linear yang disusun oleh variabel-variabel anggotanya.</p>
+</section>
+<section id="toc-buku-kasus-skor-komponen" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-skor-komponen">Studi Kasus 14.8: Skor Komponen</h3>
+<div id="kasus-skor-komponen" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.8: Skor Komponen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Berdasarkan hasil rotasi komponen pada analisis komponen prinsip sebelumnya, kita dapat memperoleh skor komponen yang hasilnya sebagai berikut.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>                        RC1         RC3          RC2         RC4
+toplajur       0,2698448898  0,06185094  0,147576682 -0,16431033
+log_ongkos    -0,0001587735  0,43591296  0,002633547 -0,08886238
+log_bparkir   -0,0742058511  0,44423828  0,001300764  0,04262334
+log_durasi     0,5184147911 -0,20292687 -0,173049076  0,09273347
+log_bareng    -0,0833757986  0,21490275 -0,159137562  0,26415927
+log_usia      -0,0512698654 -0,10229332  0,357584049 -0,11549171
+log_jmlmotor   0,0350256675 -0,01468710  0,275851814  0,13075177
+log_jmlmobil  -0,1633454889  0,19304302  0,436062929 -0,12960943
+log_jmlsepeda -0,0002867880 -0,07286672  0,404523751  0,05463730
+log_jmldewasa -0,0118721576 -0,07246386 -0,017484482  0,58147855
+log_jmlanak   -0,0561462339  0,08874112 -0,072760073  0,56999606
+log_jarak      0,4355962822  0,01305148 -0,062758122 -0,04884673</code></pre>
+</div>
+</div>
+<p>Berdasarkan keluaran skor tersebut, kita dapat menuliskan persamaan variat sebagai berikut.</p>
+<p><span class="math display">\[
+\begin{aligned}
+RC1 &amp;= 0{,}263 \text{toplajur} + 0{,}518\text{log_durasi} + 0{,}436 \text{log_jarak} \\
+RC2 &amp;= 0{,}357\text{log_usia} + 0{,}276 \text{log_jmlmotor} + 0{,}436 \text{log_jmlmobil} + 0{,}405 \text{log_jmlsepeda} \\
+RC3 &amp;= 0{,}436 \text{log_ongkos} + 0{,}444 \text{log_bparkir} \\
+RC4 &amp;= 0{,}581 \text{log_jmldewasa} + 0{,}570 \text{log_jmlanak}
+\end{aligned}
+\]</span></p>
+<p>Persamaan inilah wujud <strong>reduksi dimensi</strong> pada PCA: setiap responden kini cukup diwakili oleh empat skor variat (RC1–RC4) alih-alih seluruh variabel awal. Skor tiap variat diperoleh dengan mengalikan nilai terstandar variabel-variabelnya dengan bobot di atas lalu menjumlahkannya, dan skor ini dapat dipakai sebagai variabel dalam analisis lanjutan.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretasi-dimensi" class="level3" data-number="14.4.6">
+<h3 data-number="14.4.6" class="anchored" data-anchor-id="interpretasi-dimensi"><span class="header-section-number">14.4.6</span> Interpretasi Dimensi</h3>
+<p>Langkah terakhir adalah menginterpretasi dimensi baru yang mengelompokkan variabel-variabel analisis kita. Di sini, kita memberi nama dimensi-dimensi dengan nama yang sesuai.</p>
+<p>Untuk PCA, interpretasi akhir kita adalah persamaan akhir variat yang kita gunakan untuk mengurangi jumlah kolom dalam dataset kita. Sedangkan untuk analisis faktor, interpretasi akhir kita adalah nama-nama dari tiap-tiap faktornya yang lebih kontekstual.</p>
+</section>
+<section id="toc-buku-kasus-interpretasi-faktor" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-interpretasi-faktor">Studi Kasus 14.9: Interpretasi Faktor</h3>
+<div id="kasus-interpretasi-faktor" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.9: Interpretasi Faktor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dari kasus sebelumnya, kita mendapatkan pengelompokan faktor seperti berikut.</p>
+<div class="cell">
+<div id="tbl-factors-grouping-rotation-rewrite" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factors-grouping-rotation-rewrite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.7: Pengelompokan Variabel ke dalam Faktor Baru (Ditulis Ulang)
+</figcaption>
+<div aria-describedby="tbl-factors-grouping-rotation-rewrite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">MR4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">toplajur</td>
+<td style="text-align: center;">log_ongkos</td>
+<td style="text-align: center;">log_jmldewasa</td>
+<td style="text-align: center;">log_usia</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">log_durasi</td>
+<td style="text-align: center;">log_bparkir</td>
+<td style="text-align: center;">log_jmlanak</td>
+<td style="text-align: center;">log_jmlmotor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">log_jarak</td>
+<td style="text-align: center;">log_bareng</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlmobil</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">log_jmlsepeda</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Kita dapat mengubah nama “MR1”, “MR2”, “MR3”, dan “MR4” pada tabel tersebut dengan nama kelompok yang lebih kontekstual lagi mewakili anggota-anggota faktornya. Misalnya, kita dapat menggunakan nama <em>impedansi perjalanan</em>, <em>biaya perjalanan</em>, <em>faktor rumah tangga</em>, dan <em>faktor kepemilikan kendaraan</em> untuk MR1, MR2, MR3, dan MR4.</p>
+<p>Alasan penamaan faktor tersebut secara demikian bisa dijelaskan sebagai berikut:</p>
+<ol type="1">
+<li>istilah “impedansi” merujuk pada pengertian “hambatan” dari perjalanan yang dilakukan. Jarak dan waktu tempuh sudah jelas menggambarkan hambatan yang akan memengaruhi orang untuk mengakses lokasi CFD atau tidak. Jika jaraknya dekat atau waktu tempuhnya singkat, impedansinya kecil, kemungkinan besar orang mau mengakses lokasi CFD. Untuk jumlah lajur paling banyak, kita bisa anggap hal tersebut sebagai pemikiran jika mengakses lokasi CFD memerlukan akses ke jalan yang lebih banyak lajurnya, dengan kata lain lebih ramai, mengakses lokasi CFD mengalami kenaikan impedansi;</li>
+<li>dua variabel, biaya perjalanan (<code>ongkos</code>) dan biaya parkir (<code>bparkir</code>) sangat digambarkan oleh istilah “biaya”. Walaupun nampaknya variabel jumlah orang dalam rombongan perjalanan (<code>bareng</code>) tidak ada kaitannya dengan biaya, jika kita pikirkan secara lebih mendalam, jumlah orang dalam rombongan perjalanan bisa memengaruhi moda yang dipilih. Jika jumlah rombongannya banyak, orang akan cenderung menggunakan kendaraan bermotor untuk mengakses lokasi CFD, yang berpengaruh pada biaya parkir;</li>
+<li>jumlah orang dewasa (<code>jmldewasa</code>) dan jumlah anak (<code>jmlanak</code>) sudah jelas merupakan variabel-variabel yang menggambarkan kondisi “rumah tangga” (<em>household</em>). Perlu dipahami bahwa pengertian “rumah tangga” di sini lebih ditujukan pada <strong>unit amatan</strong> alih-alih pada keluarga yang terdiri atas suami, istri, dan anak. Dua orang mahasiswa yang tinggal di suatu rumah kontrakan pada dasarnya bisa kita sebut sebagai “rumah tangga”;</li>
+<li>seperti halnya poin-2, kita bisa menyangkutpautkan <code>usia</code> dengan kepemilikan kendaraan. Orang yang lebih tua cenderung memiliki kendaraan bermotor ketimbang orang yang masih belia.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-multivariat-interdependensi-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-multivariat-interdependensi-1">Soal Latihan 14.1</h3>
+<div id="latihan-multivariat-interdependensi-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 14.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><span class="capaian">STP-14.1</span> Diperoleh hasil pengujian awal dari 10 variabel yang dianalisis menggunakan PCA sebagai berikut.</p>
+<pre><code>P-value Bartlett's Test of Sphericity adalah 0.12196
+
+Kaiser-Meyer-Olkin factor adequacy
+Call: KMO(r = dataSoal1)
+Overall MSA =  0.46
+MSA for each item = 
+    x1        x2        x3        x4        x5        x6        x7 
+  0.36      0.47      0.67      0.48      0.53      0.56      0.49 
+    x8        x9       x10 
+  0.73      0.44      0.55 </code></pre>
+<p>Apa yang bisa kita simpulkan dari hasil pengujian tersebut terhadap PCA yang akan dilakukan?</p></li>
+<li><p><span class="capaian">STP-14.2</span> Sebuah riset dilakukan untuk menilai kualitas sebuah taman kota menggunakan instrumen dari 9 variabel evaluasi. Analisis faktor telah dilaksanakan terhadap kesembilan variabel tersebut dan telah merangkumnya menjadi tiga faktor secara seimbang (F1, F2, dan F3) yang diperlihatkan nilai-nilai <em>loading</em> pada <a href="#tbl-factor-matrix-taman" class="quarto-xref">Tabel&nbsp;<span>14.8</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-factor-matrix-taman" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factor-matrix-taman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.8: Matriks Faktor Variabel Kualitas Taman Kota
+</figcaption>
+<div aria-describedby="tbl-factor-matrix-taman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div style="border: 0px;overflow-x: scroll; width:100%; ">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variabel</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">F1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">F2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">F3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kebersihan area taman</td>
+<td style="text-align: center;">0,782</td>
+<td style="text-align: center;">0,145</td>
+<td style="text-align: center;">0,112</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ketersediaan tempat sampah</td>
+<td style="text-align: center;">0,695</td>
+<td style="text-align: center;">0,112</td>
+<td style="text-align: center;">0,205</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Keindahan dan perawatan tanaman</td>
+<td style="text-align: center;">0,812</td>
+<td style="text-align: center;">0,231</td>
+<td style="text-align: center;">0,088</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ketersediaan tempat duduk</td>
+<td style="text-align: center;">0,124</td>
+<td style="text-align: center;">0,756</td>
+<td style="text-align: center;">0,198</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kondisi area bermain anak</td>
+<td style="text-align: center;">0,203</td>
+<td style="text-align: center;">0,841</td>
+<td style="text-align: center;">0,154</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ketersediaan toilet umum</td>
+<td style="text-align: center;">0,155</td>
+<td style="text-align: center;">0,689</td>
+<td style="text-align: center;">0,221</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ketersediaan lampu penerangan</td>
+<td style="text-align: center;">0,105</td>
+<td style="text-align: center;">0,245</td>
+<td style="text-align: center;">0,825</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hadirnya petugas pengawas</td>
+<td style="text-align: center;">0,089</td>
+<td style="text-align: center;">0,187</td>
+<td style="text-align: center;">0,774</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kemudahan akses masuk</td>
+<td style="text-align: center;">0,215</td>
+<td style="text-align: center;">0,098</td>
+<td style="text-align: center;">0,698</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Keterangan variabel yang dianalisis:</strong></p>
+<ul>
+<li><strong>Kebersihan area taman</strong>: persentase luasan area pedestrian (<em>paving/track</em>) yang secara visual bebas dari hambatan sampah (%).</li>
+<li><strong>Ketersediaan tempat sampah</strong>: kepadatan sebaran jumlah tempat sampah riil di seluruh kawasan (unit per <span class="math inline">\(m^2\)</span>).</li>
+<li><strong>Keindahan dan perawatan tanaman</strong>: skor indeks tutupan kanopi peneduh di area taman (rentang metrik 1-100).</li>
+<li><strong>Ketersediaan tempat duduk</strong>: rasio perbandingan jumlah bangku taman terhadap estimasi jumlah pengunjung di jam-jam sibuk.</li>
+<li><strong>Kondisi area bermain anak</strong>: total luasan spasial lantai fasilitas bermain anak (<em>playground</em>) yang layak pakai (<span class="math inline">\(m^2\)</span>).</li>
+<li><strong>Ketersediaan toilet umum</strong>: keberadaan jumlah bilik MCK atau toilet fungsional per kapita pengunjung di akhir pekan.</li>
+<li><strong>Ketersediaan lampu penerangan</strong>: besaran intensitas pencahayaan rata-rata pada titik-titik kumpul di taman saat malam hari (Lux).</li>
+<li><strong>Hadirnya petugas pengawas</strong>: tingkat frekuensi durasi dan putaran patroli keamanan atau linmas per hari (putaran/hari).</li>
+<li><strong>Kemudahan akses masuk</strong>: jarak meter dari pintu gerbang atau akses pejalan kaki taman menuju perhentian transportasi terdekat (meter).</li>
+</ul>
+<p>Berdasarkan besaran nilai <em>loading</em> dalam Matriks Faktor di <a href="#tbl-factor-matrix-taman" class="quarto-xref">Tabel&nbsp;<span>14.8</span></a> tersebut:</p>
+<ol type="a">
+<li>Tentukan variabel-variabel mana saja yang menyusun masing-masing faktor (F1, F2, dan F3)!</li>
+<li>Berikan pemberian nama yang komprehensif bagi ketiga faktor baru tersebut berdasarkan atas esensi logis variabel-variabel utamanya, lalu jelaskan alasan logis singkat Anda!</li>
+</ol></li>
+</ol>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bindar2022faktor" class="csl-entry" role="listitem">
+Bindar, M. A. M. 2022. <span>“FAKTOR PEMILIHAN MODA PENGUNJUNG CAR-FREE DAY KOTA BANDUNG.”</span> <em>Jurnal Perencanaan dan Pengembangan Kebijakan</em> 2 (3): 239–49.
+</div>
+<div id="ref-Hair-Multivariate" class="csl-entry" role="listitem">
+Hair, J. F., W. C. Black, B. J. Babin, dan R. E. Anderson. 2013. <em>Multivariate Data Analysis</em>. 7th Edition. Pearson Education Limited.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./14-regresi-berganda.html" class="pagination-link" aria-label="Kausalitas dengan Regresi Linear Berganda">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./89-referensi.html" class="pagination-link" aria-label="Referensi">
+        <span class="nav-page-text">Referensi</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

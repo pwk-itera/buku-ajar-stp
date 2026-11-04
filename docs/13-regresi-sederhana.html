@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Kausalitas dengan Regresi Linear Sederhana – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./14-regresi-berganda.html" rel="next">
+<link href="./12-korelasi-metrik.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-regresi-sederhana" id="toc-toc-buku-capaian-regresi-sederhana" class="nav-link active" data-scroll-target="#toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 12</a></li>
+  <li><a href="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" id="toc-apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="nav-link" data-scroll-target="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">12.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</a></li>
+  <li><a href="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" id="toc-pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="nav-link" data-scroll-target="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">12.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" id="toc-toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="nav-link" data-scroll-target="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</a></li>
+  </ul></li>
+  <li><a href="#mengenal-model" id="toc-mengenal-model" class="nav-link" data-scroll-target="#mengenal-model"><span class="header-section-number">12.3</span> Mengenal Model</a></li>
+  <li><a href="#model-regresi-linear-sederhana" id="toc-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#model-regresi-linear-sederhana"><span class="header-section-number">12.4</span> Model Regresi Linear Sederhana</a>
+  <ul class="collapse">
+  <li><a href="#memaknai-persamaan-regresi-linear-sederhana" id="toc-memaknai-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</a></li>
+  <li><a href="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" id="toc-toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</a></li>
+  <li><a href="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" id="toc-toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</a></li>
+  </ul></li>
+  <li><a href="#uji-asumsi-klasik" id="toc-uji-asumsi-klasik" class="nav-link" data-scroll-target="#uji-asumsi-klasik"><span class="header-section-number">12.5</span> Uji Asumsi Klasik</a>
+  <ul class="collapse">
+  <li><a href="#linearitas" id="toc-linearitas" class="nav-link" data-scroll-target="#linearitas"><span class="header-section-number">12.5.1</span> Linearitas</a></li>
+  <li><a href="#normalitas-residual" id="toc-normalitas-residual" class="nav-link" data-scroll-target="#normalitas-residual"><span class="header-section-number">12.5.2</span> Normalitas Residual</a></li>
+  <li><a href="#non-multikolinearitas" id="toc-non-multikolinearitas" class="nav-link" data-scroll-target="#non-multikolinearitas"><span class="header-section-number">12.5.3</span> Non-Multikolinearitas</a></li>
+  <li><a href="#homoskedastisitas" id="toc-homoskedastisitas" class="nav-link" data-scroll-target="#homoskedastisitas"><span class="header-section-number">12.5.4</span> Homoskedastisitas</a></li>
+  <li><a href="#non-autokorelasi" id="toc-non-autokorelasi" class="nav-link" data-scroll-target="#non-autokorelasi"><span class="header-section-number">12.5.5</span> Non-Autokorelasi</a></li>
+  <li><a href="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" id="toc-toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</a></li>
+  </ul></li>
+  <li><a href="#sec-memperoleh-persamaan-regresi-linear-sederhana" id="toc-sec-memperoleh-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.6</span> Memperoleh Persamaan Regresi Linear Sederhana</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" id="toc-toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="nav-link" data-scroll-target="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</a></li>
+  </ul></li>
+  <li><a href="#sec-kualitas-model-regresi-linear-sederhana" id="toc-sec-kualitas-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">12.7</span> Kualitas Model Regresi Linear Sederhana</a>
+  <ul class="collapse">
+  <li><a href="#estimasi-standar-error-standard-error-estimate" id="toc-estimasi-standar-error-standard-error-estimate" class="nav-link" data-scroll-target="#estimasi-standar-error-standard-error-estimate"><span class="header-section-number">12.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</a></li>
+  <li><a href="#toc-buku-kasus-estimasi-standar-error" id="toc-toc-buku-kasus-estimasi-standar-error" class="nav-link" data-scroll-target="#toc-buku-kasus-estimasi-standar-error">Studi Kasus 12.6: Estimasi Standar <em>Error</em></a></li>
+  <li><a href="#koefisien-determinasi-r2" id="toc-koefisien-determinasi-r2" class="nav-link" data-scroll-target="#koefisien-determinasi-r2"><span class="header-section-number">12.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</a></li>
+  <li><a href="#toc-buku-kasus-koefisien-determinasi" id="toc-toc-buku-kasus-koefisien-determinasi" class="nav-link" data-scroll-target="#toc-buku-kasus-koefisien-determinasi">Studi Kasus 12.7: Koefisien Determinasi</a></li>
+  <li><a href="#sec-signifikansi-model" id="toc-sec-signifikansi-model" class="nav-link" data-scroll-target="#sec-signifikansi-model"><span class="header-section-number">12.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</a></li>
+  <li><a href="#toc-buku-kasus-signifikansi-model-dan-variabel-independen" id="toc-toc-buku-kasus-signifikansi-model-dan-variabel-independen" class="nav-link" data-scroll-target="#toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 12.8: Signifikansi Model dan Variabel Independen</a></li>
+  <li><a href="#toc-buku-latihan-regresi-sederhana-1" id="toc-toc-buku-latihan-regresi-sederhana-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-sederhana-1">Soal Latihan 12.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab-13-regresi-sederhana" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-regresi-sederhana" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 12</h2>
+<div id="capaian-regresi-sederhana" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan:</p>
+<ol type="1">
+<li>Mampu membedakan korelasi dan kausalitas dengan tepat <span class="capaian">STP-12.1</span></li>
+<li>Mampu menguraikan hubungan antara variabel independen dengan variabel dependennya secara tepat sesuai dengan bentuk persamaan regresi linear sederhana <span class="capaian">STP-12.2</span></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Dalam subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 9.2.3</span></a>, kita sudah mempelajari dua bentuk dalam sebuah hubungan antara dua variabel: <strong>korelasi</strong> dan <strong>kausalitas</strong>. Tiga bab sebelumnya membahas korelasi antara dua variabel. Mulai bab ini, kita akan bergeser pada pembahasan mengenai <strong>kausalitas</strong> antara dua variabel.</p>
+</section>
+<section id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">12.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</h2>
+<p>Pada subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 9.2.3</span></a> kita sudah membahas dasar dari perbedaan antara korelasi dan kausalitas. Di sana ditekankan bahwa <em>“korelasi belum tentu adalah sebuah kausalitas.”</em> Jadi, apa yang menentukan sebuah hubungan antara dua variabel adalah kausalitas?</p>
+<p>Jawaban dari pertanyaan ini adalah <strong>kondisi prasyarat</strong> yang harus dipenuhi sebuah hubungan agar dapat dikatakan bersifat kausalitas <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Ada empat hal dalam kondisi prasyarat tersebut, yaitu:</p>
+<ol type="1">
+<li><strong>Plausibilitas Konseptual</strong> (<em>Conceptual Plausibility</em>). Kondisi ini menyatakan bahwa harus ada teori atau dasar konseptual yang mendukung hubungan antara <strong>variabel yang menjadi penyebab</strong> dan <strong>variabel yang menjadi akibat</strong>. Hubungan tersebut harus <strong>masuk akal secara ilmiah</strong> dan sesuai dengan kerangka teori yang relevan.</li>
+<li><strong>Asosiasi Kuat</strong> (<em>Strong Association</em>). Hubungan pengaruh antarvariabel harus menunjukkan korelasi yang cukup kuat dan signifikan secara statistik. Semakin tinggi korelasi, semakin besar kemungkinan bahwa hubungan tersebut bersifat kausal.</li>
+<li><strong>Urutan Waktu</strong> (<em>Time Sequence</em>). <strong>Variabel penyebab harus mendahului variabel akibat</strong> dalam urutan waktu. Artinya, perubahan pada variabel penyebab harus terjadi sebelum perubahan pada variabel akibat.</li>
+<li><strong>Eliminasi Alternatif Penjelasan</strong> (<em>Elimination of Alternative Explanations</em>). Semua faktor pengganggu, atau <strong>variabel antara</strong> (<em>confounding variables</em>), yang dapat menjelaskan hubungan tersebut harus dikendalikan. Hal ini dapat dilakukan dengan menambahkan variabel kontrol dalam model statistik, membuat kelompok yang sebanding, menetapkan batasan konteks penelitian, randomisasi, dan menggunakan instrumen atau prosedur yang konsisten agar hubungan yang diamati benar-benar mencerminkan pengaruh dari variabel penyebab.</li>
+</ol>
+<p>Jadi, untuk menyimpulkan adanya hubungan kausal, kita harus bisa <strong>membuktikan seluruh kondisi prasyarat tersebut terpenuhi</strong>. Pembuktian ini dilakukan dengan <strong>menggabungkan logika teori, bukti statistik, urutan waktu yang jelas, dan pengendalian variabel luar</strong>. Pendekatan ini membantu memastikan bahwa hasil penelitian tidak hanya menunjukkan korelasi, tetapi <strong>benar-benar mencerminkan mekanisme sebab-akibat</strong> yang dapat dipertanggungjawabkan secara ilmiah.</p>
+</section>
+<section id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">12.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</h2>
+<p>Analisis kausalitas dapat digunakan dalam berbagai kasus perencanaan wilayah dan kota, di antaranya:</p>
+<ol type="1">
+<li><strong>Memahami variabel kunci dalam suatu konteks.</strong> Analisis kausalitas memungkinkan perencana untuk mampu menyimpulkan hubungan suatu variabel dengan variabel lainnya. Hubungan variabel ini akan menunjukkan pola perubahan variabel oleh variabel kunci yang mempengaruhinya.</li>
+<li><strong>Melakukan prediksi</strong>. Analisis kausalitas dapat digunakan untuk memperkirakan nilai suatu variabel berdasarkan nilai variabel-variabel kuncinya sehingga dapat menjadi dasar intervensi ataupun antisipasi terhadap kondisi yang akan datang.</li>
+<li><strong>Melakukan eksperimen</strong>. Analisis asosiasi dapat digunakan untuk melakukan penyelidikan lebih lanjut terhadap suatu variabel dalam sistem yang terkontrol. Hal ini juga dapat dilakukan sebagai dasar berbagai penelitian lanjutan yang dapat memperkaya pengetahuan.</li>
+<li><strong>Melakukan identifikasi variabel pengganti</strong>. Analisis asosiasi dapat digunakan sebagai dasar untuk memilih suatu variabel sebagai ganti dari variabel lain.</li>
+</ol>
+<section id="toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</h3>
+<div id="kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sesuai dengan pembahasan hal-hal yang dapat dilakukan dengan analisis kausalitas dalam bidang PWK, berikut adalah beberapa contoh kasus yang dapat dipecahkan dengan analisis kausalitas:</p>
+<ol type="1">
+<li><strong>Memahami variabel kunci dalam suatu konteks</strong>
+<ol type="a">
+<li>faktor-faktor yang memengaruhi perilaku masyarakat membuang sampah di tempat sampah</li>
+<li>faktor-faktor yang memengaruhi tingkat partisipasi masyarakat dalam kegiatan musyawarah perencanaan pembangunan (musrenbang)</li>
+<li>variabel kunci dalam fenomena migrasi penduduk di Provinsi Lampung</li>
+</ol></li>
+<li><strong>Melakukan prediksi</strong>
+<ol type="a">
+<li>perubahan luas lahan pertanian berdasarkan variabel jumlah penduduk dan PDRB</li>
+<li>nilai investasi daerah berdasarkan variabel inflasi dan jumlah UMKM</li>
+<li>ketinggian muka genangan air laut berdasarkan variabel suhu harian rata-rata dan kecepatan angin</li>
+</ol></li>
+<li><strong>Melakukan eksperimen</strong>
+<ol type="a">
+<li>identifikasi pengaruh jenis kelamin penduduk terhadap pemilihan moda transportasi publik</li>
+<li>pengaruh tarif PDAM terhadap tingkat pemakaian air rumah tangga</li>
+<li>pengaruh tingkat pendidikan terhadap ketahanan masyarakat pesisir terhadap perubahan iklim</li>
+</ol></li>
+<li><strong>Melakukan identifikasi variabel pengganti</strong>. Apabila diketahui bahwa masyarakat membutuhkan ruang untuk berkumpul, sementara lahan yang tersedia sangat terbatas, apakah ada alternatif pengganti ketersediaan ruang terbuka hijau (RTH) bagi masyarakat?</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="mengenal-model" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="mengenal-model"><span class="header-section-number">12.3</span> Mengenal Model</h2>
+<p>Model adalah <strong>representasi sederhana dari kenyataan yang kompleks</strong>. Dalam konteks analisis kausalitas,fenomena yang ada di sekitar kita sangat rumit dan terdiri atas banyak sekali variabel yang saling berhubungan, bahkan saling memengaruhi. Agar kita dapat lebih mudah memahami dan menjelaskan suatu fenomena, maka kita mengambil <strong>sebagian</strong> variabel-variabel yang berkaitan tersebut sebagai “perwakilan” (ingat bahwa makna “representasi” = “wakil”) untuk menyederhanakan penjelasan fenomena yang kompleks tersebut. Pembuatan model juga dilakukan agar peneliti dapat menjelaskan fenomena secara lebih sistematis dan terukur.</p>
+<p>Berdasarkan sifatnya, model dapat dibagi menjadi <strong>model konseptual</strong>, <strong>matematis</strong>, dan <strong>statistik</strong></p>
+<ul>
+<li>Model konseptual menggambarkan hubungan logis antarvariabel berdasarkan teori atau konsep yang mendasari penelitian.</li>
+<li>Model matematis menyatakan hubungan tersebut dalam bentuk persamaan matematis.</li>
+<li>Model statistik adalah model matematis yang melibatkan unsur ketidakpastian dan data empiris, misalnya model regresi.</li>
+</ul>
+<p>Salah satu bentuk model statistik yang paling umum digunakan dalam analisis data kuantitatif adalah <strong>model regresi linear</strong>. Model ini digunakan untuk menggambarkan hubungan antara <strong>satu (atau lebih) variabel yang menjadi penyebab</strong> dengan <strong>satu variabel yang menjadi akibat</strong>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-variabel-sebab-akibat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variabel-sebab-akibat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/variabel-sebab-akibat.png" class="img-fluid figure-img" width="476">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variabel-sebab-akibat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.1: Variabel sebab, akibat, dan nama-nama lainnya
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Dalam banyak literatur statistik, istilah kedua variabel ini bermacam-macam (<a href="#fig-variabel-sebab-akibat" class="quarto-xref">Gambar&nbsp;<span>12.1</span></a>). Misalnya, variabel yang menjadi penyebab disebut sebagai <strong>variabel bebas</strong> atau <em>independent variable</em> dalam bahasa Inggris, dan variabel yang menjadi akibat disebut sebagai <strong>variabel terikat</strong> atau <em>dependent variable</em>. Selain itu, variabel bebas juga sering disebut sebagai <strong>variabel prediktor</strong> atau <em>predictor variable</em>, sedangkan variabel terikat juga sering disebut sebagai <strong>variabel respon</strong> atau <em>response variable</em>. Ada juga yang menyebut variabel bebas sebagai <strong>variabel penjelas</strong> (<em>explanatory variable</em>) dan variabel terikat sebagai <strong>variabel hasil</strong> (<em>outcome variable</em>).</p>
+<p>Model regresi linear berfungsi sebagai alat untuk <strong>memodelkan, menganalisis, dan memprediksi hubungan antara variabel-variabel yang diamati</strong>. Model ini juga merupakan alat kita memahami <strong>arah</strong> dan <strong>kekuatan pengaruh</strong> dari variabel independen terhadap variabel dependen, serta menilai sejauh mana model mampu menjelaskan variasi data yang terjadi di lapangan dengan baik.</p>
+</section>
+<section id="model-regresi-linear-sederhana" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="model-regresi-linear-sederhana"><span class="header-section-number">12.4</span> Model Regresi Linear Sederhana</h2>
+<p>Regresi linear sederhana merupakan salah satu bentuk model statistik yang digunakan untuk menjelaskan <strong>hubungan kausal antara dua variabel</strong>, yaitu <strong>variabel independen dan variabel dependen</strong>. Model regresi digunakan untuk <strong>mengetahui sejauh mana perubahan nilai pada variabel independen dapat memengaruhi perubahan nilai variabel Y secara linier</strong>, atau dengan kata lain, apakah ada hubungan sebab-akibat yang bersifat proporsional di antara keduanya.</p>
+<p>Bentuk umum dari persamaan regresi linear sederhana dapat ditulis sebagai:</p>
+<p><span id="eq-bentuk-umum-regresi-linear"><span class="math display">\[
+Y = a + bX + e
+\tag{12.1}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(Y\)</span> adalah variabel dependen,</li>
+<li><span class="math inline">\(X\)</span> adalah variabel independen,</li>
+<li><span class="math inline">\(a\)</span> adalah angka konstanta atau <em>intercept</em>,</li>
+<li><span class="math inline">\(b\)</span> adalah angka koefisien regresi atau <em>slope</em>,</li>
+<li><span class="math inline">\(e\)</span> adalah galat atau <em>error</em>.</li>
+</ul>
+<section id="memaknai-persamaan-regresi-linear-sederhana" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</h3>
+<p>Seperti yang ditunjukkan pada <a href="#eq-bentuk-umum-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.1</span></a>, bentuk umum persamaan regresi linear sederhana, yang terdiri atas variabel dependen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(Y\)</span>, variabel independen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(X\)</span>, konstanta, koefisien regresi, dan galat–menjelaskan beberapa hal. Perlu dipahami, istilah “sederhana” mengacu pada penggunaan <strong>satu variabel independen</strong> saja untuk menjelaskan penyebab variabel dependen. Jika ada lebih dari satu variabel independen, maka model yang terbentuk adalah model <strong>regresi linear berganda</strong>, yang akan dibahas pada bab selanjutnya.</p>
+<p>Pertama, <strong>angka koefisien</strong> <span class="math inline">\(b\)</span> menjelaskan besar perubahan nilai <span class="math inline">\(X\)</span> terhadap <span class="math inline">\(Y\)</span>. Jika <span class="math inline">\(X\)</span> berubah <strong>1 satuan</strong>, maka nilai <span class="math inline">\(Y\)</span> akan berubah sebesar <strong><span class="math inline">\(b\)</span> satuan</strong>. Kedua, <strong>nilai konstanta</strong>, <span class="math inline">\(a\)</span>, menjelaskan nilai <span class="math inline">\(Y\)</span> ketika nilai <span class="math inline">\(X\)</span> adalah 0. Artinya, konstanta pada dasarnya adalah <strong>nilai ketika pengaruh dari variabel independen tidak ada</strong> terhadap variabel dependen. Ketiga, <em>error</em> atau galat adalah komponen yang menyebabkan terjadinya keacakan terhadap nilai <span class="math inline">\(Y\)</span> dari nilai prediksi berdasarkan nilai <span class="math inline">\(X\)</span>. Komponen ini tidak pernah diketahui, sehingga jarang ditulis dalam pendefinisian persamaan regresi linear sederhana.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Di sini, kami menekankan kembali peran persamaan regresi sebagai <strong>model</strong>, yakni “perwakilan” terhadap penjelasan suatu fenomena yang kompleks. Disebut perwakilan karena di sini kita menyederhanakan hubungan kausal antara suatu variabel, dalam hal ini <span class="math inline">\(Y\)</span>, dengan satu variabel saja, yaitu <span class="math inline">\(X\)</span>. Padahal, dalam kenyataannya, nilai <span class="math inline">\(Y\)</span> dipengaruhi oleh banyak sekali variabel.</p>
+</div>
+</div>
+</div>
+<p>Mari simak studi kasus berikut untuk lebih memahami bagaimana memaknai persamaan regresi linear sederhana.</p>
+</section>
+<section id="toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</h3>
+<div id="kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Seorang perencana kota ingin memahami hubungan antara jarak suatu lokasi ke taman kota terdekat (<span class="math inline">\(X\)</span>, dalam km) dengan Indeks Kualitas Udara (<span class="math inline">\(Y\)</span>) di lokasi tersebut. Berdasarkan data dari 5 lokasi pengamatan yang sudah tersedia, persamaan regresi linear sederhana yang diperoleh adalah sebagai berikut.</p>
+<p><span class="math display">\[\hat{Y} = 85,94374 + (-10,23237)X\]</span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(\hat{Y}\)</span> adalah prediksi Indeks Kualitas Udara</li>
+<li><span class="math inline">\(X\)</span> adalah jarak ke taman kota (dalam km)</li>
+</ul>
+<p>Dari persamaan tersebut, kita dapat menganalisis bahwa:</p>
+<ul>
+<li><strong>Koefisien regresi</strong> sebesar <span class="math inline">\(-10,23237\)</span> menunjukkan bahwa setiap penambahan jarak ke taman kota sejauh 1 km dikaitkan dengan <strong>penurunan Indeks Kualitas Udara sebesar 10,23237 poin</strong>. Tanda negatif pada koefisien menunjukkan bahwa hubungan antara jarak dan kualitas udara bersifat berlawanan arah—semakin jauh dari taman, semakin rendah kualitas udara.</li>
+<li><strong>Konstanta</strong> sebesar <span class="math inline">\(85,94374\)</span> menunjukkan bahwa prediksi Indeks Kualitas Udara ketika sebuah lokasi tepat berada di taman kota (jarak = 0 km) adalah sebesar <span class="math inline">\(85,94374\)</span> poin.</li>
+</ul>
+</div>
+</div>
+</div>
+<p>Apa yang dimaksud dengan <em>linear</em>? Istilah <em>linear</em> mengacu pada <strong>hubungan yang konstan</strong> antara variabel independen dan variabel dependen karena sifat matematis dari persamaan regresi ini. Artinya, jika nilai variabel independen meningkat sebesar 1 satuan, maka nilai variabel dependen akan meningkat sebesar <span class="math inline">\(b\)</span> satuan, dan begitu seterusnya. Ini akan menghasilkan <strong>garis lurus</strong> ketika persamaan regresi digambarkan dalam diagram pencar. Ini berbeda dengan hubungan non-linear seperti contohnya hubungan kuadratik atau eksponensial, yang merupakan <strong>pola dari sebuah hubungan</strong> (pelajari kembali pola hubungan pada subbab <a href="12-korelasi-metrik.html#sec-pola-hubungan-data-metrik" class="quarto-xref"><span>Bagian 11.3</span></a>).</p>
+</section>
+<section id="toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</h3>
+<div id="kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Berdasarkan persamaan regresi linear sederhana pada studi kasus sebelumnya, kita dapat menggambarkan garis regresi pada diagram pencar dengan cara berikut.</p>
+<p>Pertama, kita buat tabel yang menyandingkan nilai jarak ke taman (<span class="math inline">\(X\)</span>) dengan nilai Indeks Kualitas Udara yang diprediksi (<span class="math inline">\(\hat{Y}\)</span>) berdasarkan persamaan regresi yang diperoleh.</p>
+<div class="cell">
+<div id="tbl-bahan-regresi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bahan-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.1: Nilai Prediksi Indeks Kualitas Udara (<span class="math inline">\(\hat{Y}\)</span>) Berdasarkan Persamaan Regresi
+</figcaption>
+<div aria-describedby="tbl-bahan-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak ke Taman ($X$, km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">IKU Prediksi ($\hat{Y} = 85,94 - 10,23X$)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">9,2</td>
+<td style="text-align: center;">-8,19</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">-10,24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3,2</td>
+<td style="text-align: center;">53,20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8,4</td>
+<td style="text-align: center;">-0,01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6,6</td>
+<td style="text-align: center;">18,41</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Kedua, kita petakan nilai-nilai pada <a href="#tbl-bahan-regresi" class="quarto-xref">Tabel&nbsp;<span>12.1</span></a> ke dalam diagram pencar berikut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-garis-regresi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-garis-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="13-regresi-sederhana_files/figure-html/fig-garis-regresi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-garis-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Indeks Kualitas Udara
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Titik-titik hasil prediksi tersebut akan membentuk garis lurus ketika dihubungkan satu sama lain. Inilah yang dimaksud dengan sifat <em>linear</em> dari persamaan regresi linear sederhana—nilai <span class="math inline">\(\hat{Y}\)</span> berubah secara <strong>konstan</strong> seiring perubahan nilai <span class="math inline">\(X\)</span>, menghasilkan pola garis lurus.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="uji-asumsi-klasik" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">12.5</span> Uji Asumsi Klasik</h2>
+<p>Saat membuat model regresi linear dari data, kita berasumsi bahwa model tersebut mampu mewakili pola hubungan yang sebenarnya dengan akurat. Untuk memastikannya, kita harus melakukan <strong>uji asumsi klasik</strong>. Uji ini merupakan tahapan pemeriksaan statistik guna memastikan bahwa persamaan regresi yang kita peroleh nantinya valid, tidak bias (tidak condong sebelah), dan dapat diandalkan sebagai alat prediksi.</p>
+<p>Apabila seluruh syarat uji ini terpenuhi, barulah model regresi kita aman untuk digunakan menarik kesimpulan. Beberapa referensi utama seperti <span class="citation" data-cites="Hair-Multivariate">Hair dkk. (<a href="#ref-Hair-Multivariate" role="doc-biblioref">2013</a>)</span>, <span class="citation" data-cites="ewing2020basic">Ewing dan Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span>, dan <span class="citation" data-cites="ModernStatR-Home">Thulin (<a href="#ref-ModernStatR-Home" role="doc-biblioref">2021</a>)</span> merangkum kelima asumsi klasik tersebut sebagai berikut:</p>
+<section id="linearitas" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="linearitas"><span class="header-section-number">12.5.1</span> Linearitas</h3>
+<p>Asumsi ini mengharuskan bahwa hubungan antara variabel independen (<span class="math inline">\(X\)</span>) dan variabel dependen (<span class="math inline">\(Y\)</span>) berupa sebuah <strong>garis lurus</strong> (bersifat linear) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Apabila pola hubungan di dunia nyata ternyata melengkung tetapi kita bersikeras memaksanya menggunakan bentuk garis lurus, maka model tebakan kita akan meleset jauh dan menghasilkan simpangan kesalahan (galat/eror) yang besar <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Terpenuhinya asumsi ini dapat dicek lewat dua cara. Pertama, dengan memeriksa <strong>diagram pencar (<em>scatter plot</em>)</strong> antardata sebelum model dibuat. Kedua, dengan memeriksa bentuk grafik <strong>plot galat terhadap nilai prediksi (<em>Residuals vs Fitted plot</em>)</strong> setelah model dibuat, guna memastikan tidak ada pola melengkung pada diagram.</p>
+</section>
+<section id="normalitas-residual" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="normalitas-residual"><span class="header-section-number">12.5.2</span> Normalitas Residual</h3>
+<p>Ada kesalahpahaman umum yang menyangka bahwa data mentahlah (<span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span>) yang wajib disyaratkan berdistribusi normal. Kenyataannya, yang benar-benar wajib berdistribusi normal adalah titik-titik <strong>residual</strong> atau galat dari tebakan model kita (<span class="math inline">\(\epsilon\)</span>) <span class="citation" data-cites="Hair-Multivariate healey2021statistics">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Residual ini adalah angka selisih antara nilai <span class="math inline">\(Y\)</span> di data asli dengan nilai tebakan si model. Uji normalitas residual ini sangat krusial agar pengujian hipotesis dan penentuan batas interval kita akurat, terutama apabila kita meneliti menggunakan data sampel yang jumlahnya sedikit <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Pemenuhan asumsi ini sering kali diuji secara rupa visual dengan melihat kemiripan bentuk <strong>Histogram</strong> deretan galatnya dengan lekuk gundukan kurva normal, atau lewat kesejajaran sebaran titiknya melintasi batas diagonal pada <strong><em>Normal Q-Q Plot</em></strong>. Mengingat ukuran sampel kecil rentan mengecoh penilaian mata pembaca, pembuktian angka pasti dan objektif dengan <strong>Uji Shapiro-Wilk</strong> jadi pilihan sarana pembuktian utama yang sangat direkomendasikan karena paling terstandardisasi.</p>
+</section>
+<section id="non-multikolinearitas" class="level3" data-number="12.5.3">
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="non-multikolinearitas"><span class="header-section-number">12.5.3</span> Non-Multikolinearitas</h3>
+<p>Asumsi ini secara eksklusif hanya diperiksa <strong>pada pemodelan analisis regresi linear berganda</strong>, yakni manakala pemodelan kita melibatkan <strong>lebih dari satu variabel independen</strong>. Kondisi multikolinearitas terjadi jika variabel-variabel independen tersebut saling berkorelasi terlampau kuat satu sama lain <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kalau masalah ini dibiarkan, rumus matematika model kita akan kebingungan menghitung jernih seberapa besar sumbangan efek murni dari tiap-tiap variabel independen terhadap variabel dependennya. Akibat buruknya, angka acuan penghitungan standar eror prediksinya kelak membengkak tanpa dasar yang riil <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+</section>
+<section id="homoskedastisitas" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="homoskedastisitas"><span class="header-section-number">12.5.4</span> Homoskedastisitas</h3>
+<p>Syarat homoskedastisitas berarti <strong>besar varians (keragaman sebaran) dari galat model harus senantiasa konstan dan seragam</strong> tanpa memedulikan seberapa besar nilai target prediksinya <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin 2021</a>)</span>. Sebaliknya, jika sebaran galatnya tidak merata—misalnya menyempit di awal namun semakin melebar bebas di akhir mirip seperti bentuk corong—maka kondisi ini dinamakan <strong>heteroskedastisitas</strong> <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Pelanggaran ini berdampak fatal karena dapat menipu nilai uji signifikansi model sehingga kesimpulan tebakannya seolah meyakinkan padahal menyesatkan.</p>
+</section>
+<section id="non-autokorelasi" class="level3" data-number="12.5.5">
+<h3 data-number="12.5.5" class="anchored" data-anchor-id="non-autokorelasi"><span class="header-section-number">12.5.5</span> Non-Autokorelasi</h3>
+<p>Asumsi ini mengharuskan supaya galat prediksi pada suatu subjek pengamatan berdiri sendiri dan tidak saling memengaruhi nilai galat di pengamatan lainnya <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kondisi di mana galat saling menular (autokorelasi) umumnya sering terjadi pada <strong>data deret waktu (<em>time series</em>)</strong>, karena sebuah nilai di suatu waktu sangat bergantung erat pada nilainya di masa lalu (seperti angka tingkat inflasi bulanan atau suhu harian) <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Namun untungnya, bagi riset yang pengumpulan datanya hanya bergantung pada <strong>data silang tempat (<em>cross-section</em>)</strong>—di mana sekelompok banyak data dari subjek berbeda direkam bersamaan secara serentak—peluang pelanggaran autokorelasi ini nyaris mustahil bisa terjadi.</p>
+</section>
+<section id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</h3>
+<div id="kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mari kita peragakan bagaimana asumsi-asumsi klasik ini diuji. Kita akan menggunakan dataset yang memiliki <strong>30 data pengamatan</strong> mengenai jarak ke taman kota dan Indeks Kualitas Udara (IKU) sebagai berikut.</p>
+<div class="cell">
+<div id="tbl-bangkitkan-data-asumsi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bangkitkan-data-asumsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.2: Data Jarak ke Taman Kota dan Indeks Kualitas Udara 30 Lokasi
+</figcaption>
+<div aria-describedby="tbl-bangkitkan-data-asumsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$X$ (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$Y$ (IKU)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$X$ (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$Y$ (IKU)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$X$ (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$Y$ (IKU)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">9,2</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">4,8</td>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">7,3</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3,2</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">9,9</td>
+<td style="text-align: center;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8,4</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">2,9</td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">9,5</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6,6</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">4,9</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">1,3</td>
+<td style="text-align: center;">82</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5,4</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">5,4</td>
+<td style="text-align: center;">56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7,5</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">9,8</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">4,2</td>
+<td style="text-align: center;">61</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">1,6</td>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6,7</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">5,0</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">4,7</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7,2</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">5,8</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">8,4</td>
+<td style="text-align: center;">27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Mengingat analisis ini hanya melibatkan <strong>satu variabel independen</strong> (jarak), maka asumsi <strong>non-multikolinearitas secara otomatis tidak diperlukan</strong>. Selain itu, memandang pengamatan dilakukan pada beberapa lokasi berbeda pada satu waktu yang sama (<em>cross-section</em>), asumsi <strong>non-autokorelasi umumnya juga dipandang telah terpenuhi secara konseptual</strong>. Oleh karena itu, kita hanya akan melakukan uji diagnostik atas asumsi yang tersisa, yaitu <strong>linearitas &amp; homoskedastisitas</strong>, serta <strong>normalitas residual</strong>.</p>
+<p><strong>Uji Linearitas dan Homoskedastisitas</strong> Pemeriksaan linearitas dan pemerataan varians galat (homoskedastisitas) paling mudah dilakukan secara visual menggunakan diagram <em>Residuals vs Fitted</em> (plot titik galat terhadap titik prediksi).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cek-linearitas-homoskedastisitas" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cek-linearitas-homoskedastisitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="13-regresi-sederhana_files/figure-html/fig-cek-linearitas-homoskedastisitas-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cek-linearitas-homoskedastisitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.3: Plot Residual vs Fitted untuk Pengecekan Linearitas dan Homoskedastisitas
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Pada <em>output</em> pengujian (<span class="math inline">\(n = 30\)</span>) ini, titik-titik residual tersebut idealnya tersebar secara acak di sekitar batas atas dan bawah dari garis <span class="math inline">\(0\)</span> secara simetris, tanpa membentuk pola pelebaran/penyempitan seperti corong (sebagai representasi persetujuan asumsi homoskedastisitas) maupun garis tren berwarna merah yang terlihat melengkung tajam memanjang (sebagai representasi pemenuhan asumsi linearitas).</p>
+<p><strong>Uji Normalitas Residual</strong> Untuk memastikan tingkat keyakinan yang akurat dalam analisis kita nanti, galat model perlu berdistribusi normal. Salah satu alat uji yang sangat umum dan direkomendasikan adalah uji Shapiro-Wilk.</p>
+<div class="cell">
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  resid(model_iku_30)
+## W = 0,98602, p-value = 0,9533</code></pre>
+</div>
+<p>Berdasarkan <em>output</em> uji normalitas di atas, diperoleh nilai <span class="math inline">\(p\text{-value}\)</span> sebesar <span class="math inline">\(0{,}9533\)</span>. Oleh karena angka signifikansi ini secara mutlak jauh lebih besar dari batas uji umum <span class="math inline">\(\alpha = 0{,}05\)</span>, maka hipotesis nol gagal ditolak. Dengan demikian, kita dapat mengambil kesimpulan meyakinkan yang mendukung asumsi bahwa <strong>residual model tesebut terdistribusi secara normal</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-memperoleh-persamaan-regresi-linear-sederhana" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.6</span> Memperoleh Persamaan Regresi Linear Sederhana</h2>
+<p>Untuk memperoleh persamaan regresi linear, kita memerlukan nilai dari konstanta (<span class="math inline">\(a\)</span>) dan koefisien regresi (<span class="math inline">\(b\)</span>). Kedua nilai tersebut diperoleh dengan <strong>mengolah data yang kita kumpulkan sebelumnya</strong>. Data yang kita peroleh harus memenuhi asumsi-asumsi dasar sebagai berikut:</p>
+<ul>
+<li><strong>Tingkat pengukuran variabel metrik untuk kedua variabel</strong>. Baik variabel independen maupun variabel dependen kita harus berada pada tingkat pengukuran interval atau rasio. Hal ini disebabkan karena penentuan persamaan regresi linear melibatkan operasi matematis seperti penjumlahan, pengurangan, perkalian, dan pembagian.</li>
+<li><strong>Hubungan linear antara variabel independen dan variabel dependen</strong>. Maksud dari hubungan linear adalah jika nilai variabel independen meningkat sebesar 1 satuan, maka nilai variabel dependen akan meningkat sebesar <span class="math inline">\(b\)</span> satuan, dan begitu seterusnya.</li>
+<li><strong>Komponen galat terdistribusi acak dan tidak berkorelasi satu sama lain</strong>. Komponen galat yang terdistribusi acak membuat titik-titik data berada di atas dan di bawah garis regresi secara merata, tidak membentuk pola tertentu.</li>
+</ul>
+<p>Setelah terpenuhinya asumsi-asumsi tersebut, kita bisa menghitung nilai <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> untuk menghasilkan persamaan regresi linear kita. Kita perlu memulai dari nilai <span class="math inline">\(b\)</span> terlebih dahulu, nilai <span class="math inline">\(a\)</span> baru bisa kita dapatkan setelah kita memperoleh nilai <span class="math inline">\(b\)</span> tersebut. Berikut adalah rumus untuk memperoleh nilai <span class="math inline">\(b\)</span>.</p>
+<p><span id="eq-rumus-koefisien-regresi-linear"><span class="math display">\[
+b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \bar{X})^2}
+\tag{12.2}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(X_i\)</span> adalah nilai variabel independen untuk objek ke <span class="math inline">\(i\)</span></li>
+<li><span class="math inline">\(Y_i\)</span> adalah nilai variabel dependen untuk objek ke <span class="math inline">\(i\)</span></li>
+<li><span class="math inline">\(\bar{X}\)</span> adalah rata-rata nilai variabel independen</li>
+<li><span class="math inline">\(\bar{Y}\)</span> adalah rata-rata nilai variabel dependen</li>
+<li><span class="math inline">\(n\)</span> adalah jumlah objek</li>
+</ul>
+<p>Setelah kita memperoleh nilai <span class="math inline">\(b\)</span> atau koefisiennya, kita bisa menghitung konstanta <span class="math inline">\(a\)</span> dengan rumus berikut.</p>
+<p><span id="eq-rumus-konstanta-regresi-linear"><span class="math display">\[
+a = \bar{Y} - b\bar{X}
+\tag{12.3}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(\bar{X}\)</span> adalah rata-rata nilai variabel independen</li>
+<li><span class="math inline">\(\bar{Y}\)</span> adalah rata-rata nilai variabel dependen</li>
+<li><span class="math inline">\(b\)</span> adalah koefisien regresi hasil perhitungan sebelumnya</li>
+</ul>
+<section id="toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</h3>
+<div id="kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Menggunakan data dari studi kasus sebelumnya, kita akan memperoleh persamaan regresi linear sederhana untuk hubungan antara jarak ke taman kota dan Indeks Kualitas Udara (IKU).</p>
+<p><strong>Langkah 1: Periksa Diagram Pencar</strong> Sebelum menghitung persamaan regresi, kita perlu memastikan bahwa data memenuhi asumsi-asumsi yang diperlukan. Langkah pertama adalah menyajikan <strong>diagram pencar</strong> (<em>scatterplot</em>) dari data di atas.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-scatter-jarak-iku" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatter-jarak-iku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="13-regresi-sederhana_files/figure-html/fig-scatter-jarak-iku-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-jarak-iku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.4: Diagram Pencar Hubungan Jarak ke Taman Kota dan Indeks Kualitas Udara
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Berdasarkan diagram pencar pada <a href="#fig-scatter-jarak-iku" class="quarto-xref">Gambar&nbsp;<span>12.4</span></a>, kita dapat mengevaluasi keterpenuhan tiga asumsi dasar regresi linear berikut.</p>
+<ul>
+<li><strong>Tingkat pengukuran variabel metrik untuk kedua variabel.</strong> Variabel jarak ke taman (<span class="math inline">\(X\)</span>) dan Indeks Kualitas Udara (<span class="math inline">\(Y\)</span>) keduanya berada pada tingkat pengukuran rasio—keduanya bersifat numerik dan dapat dikenai operasi matematis secara penuh. Asumsi ini <strong>terpenuhi</strong>.</li>
+<li><strong>Hubungan linear antara variabel independen dan variabel dependen.</strong> Dari diagram pencar, terlihat bahwa titik-titik data tersebar mengikuti pola yang cenderung menurun dari kiri ke kanan, mengindikasikan adanya hubungan yang bersifat linear antara jarak ke taman dan kualitas udara. Asumsi ini <strong>terpenuhi</strong>.</li>
+<li><strong>Komponen galat terdistribusi acak dan tidak berkorelasi satu sama lain.</strong> Titik-titik data tampak tersebar secara acak di sekitar pola linear tersebut—sebagian berada di atas dan sebagian berada di bawah garis kecenderungan—tanpa membentuk pola khusus seperti kipas atau lengkungan. Asumsi ini <strong>terpenuhi</strong>.</li>
+</ul>
+<p><strong>Langkah 2: Hitung Rata-Rata <span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span></strong> Sebelum mengisi tabel pembantu, kita hitung terlebih dahulu rata-rata dari variabel jarak (<span class="math inline">\(\bar{X}\)</span>) dan Indeks Kualitas Udara (<span class="math inline">\(\bar{Y}\)</span>).</p>
+<p><span class="math display">\[\bar{X} = \frac{\sum_{i=1}^{30} X_i}{30} = 6,323333\]</span></p>
+<p><span class="math display">\[\bar{Y} = \frac{\sum_{i=1}^{30} Y_i}{30} = 46,90\]</span></p>
+<p><strong>Langkah 3: Susun Tabel Pembantu</strong> Untuk mempermudah penghitungan nilai <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a>, kita susun tabel pembantu berikut. Tabel ini memuat selisih setiap nilai <span class="math inline">\(X_i\)</span> dan <span class="math inline">\(Y_i\)</span> dari rata-ratanya masing-masing, hasil perkalian selisih tersebut per objek, serta kuadrat selisih nilai <span class="math inline">\(X_i\)</span> dari rata-ratanya.</p>
+<div class="cell">
+<div id="tbl-pembantu-regresi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pembantu-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.3: Tabel Pembantu Perhitungan Koefisien Regresi <span class="math inline">\(b\)</span>
+</figcaption>
+<div aria-describedby="tbl-pembantu-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div style="border: 0px;overflow-x: scroll; width:100%; ">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">No.</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$X_i$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$Y_i$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$X_i - \bar{X}$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$Y_i - \bar{Y}$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$(X_i-\bar{X})(Y_i-\bar{Y})$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$(X_i-\bar{X})^2$</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">9,2</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">2,8766667</td>
+<td style="text-align: center;">-12,9</td>
+<td style="text-align: center;">-37,109000</td>
+<td style="text-align: center;">8,2752111</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">3,0766667</td>
+<td style="text-align: center;">-19,9</td>
+<td style="text-align: center;">-61,225667</td>
+<td style="text-align: center;">9,4658778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3,2</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">-3,1233333</td>
+<td style="text-align: center;">6,1</td>
+<td style="text-align: center;">-19,052333</td>
+<td style="text-align: center;">9,7552111</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8,4</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">2,0766667</td>
+<td style="text-align: center;">-25,9</td>
+<td style="text-align: center;">-53,785667</td>
+<td style="text-align: center;">4,3125444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6,6</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">0,2766667</td>
+<td style="text-align: center;">8,1</td>
+<td style="text-align: center;">2,241000</td>
+<td style="text-align: center;">0,0765444</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5,4</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">-0,9233333</td>
+<td style="text-align: center;">6,1</td>
+<td style="text-align: center;">-5,632333</td>
+<td style="text-align: center;">0,8525444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7,5</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">1,1766667</td>
+<td style="text-align: center;">-15,9</td>
+<td style="text-align: center;">-18,709000</td>
+<td style="text-align: center;">1,3845444</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">-4,5233333</td>
+<td style="text-align: center;">30,1</td>
+<td style="text-align: center;">-136,152333</td>
+<td style="text-align: center;">20,4605444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6,7</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">0,3766667</td>
+<td style="text-align: center;">7,1</td>
+<td style="text-align: center;">2,674333</td>
+<td style="text-align: center;">0,1418778</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7,2</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">0,8766667</td>
+<td style="text-align: center;">8,1</td>
+<td style="text-align: center;">7,101000</td>
+<td style="text-align: center;">0,7685444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">4,8</td>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">-1,5233333</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">-13,862333</td>
+<td style="text-align: center;">2,3205444</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">7,3</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;">0,9766667</td>
+<td style="text-align: center;">-5,9</td>
+<td style="text-align: center;">-5,762333</td>
+<td style="text-align: center;">0,9538778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">3,0766667</td>
+<td style="text-align: center;">-28,9</td>
+<td style="text-align: center;">-88,915667</td>
+<td style="text-align: center;">9,4658778</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">2,9</td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">-3,4233333</td>
+<td style="text-align: center;">27,1</td>
+<td style="text-align: center;">-92,772333</td>
+<td style="text-align: center;">11,7192111</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">4,9</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">-1,4233333</td>
+<td style="text-align: center;">7,1</td>
+<td style="text-align: center;">-10,105667</td>
+<td style="text-align: center;">2,0258778</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">9,4</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">3,0766667</td>
+<td style="text-align: center;">-14,9</td>
+<td style="text-align: center;">-45,842333</td>
+<td style="text-align: center;">9,4658778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">9,8</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">3,4766667</td>
+<td style="text-align: center;">-15,9</td>
+<td style="text-align: center;">-55,279000</td>
+<td style="text-align: center;">12,0872111</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">1,6</td>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">-4,7233333</td>
+<td style="text-align: center;">39,1</td>
+<td style="text-align: center;">-184,682333</td>
+<td style="text-align: center;">22,3098778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">5,0</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">-1,3233333</td>
+<td style="text-align: center;">7,1</td>
+<td style="text-align: center;">-9,395667</td>
+<td style="text-align: center;">1,7512111</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">5,8</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">-0,5233333</td>
+<td style="text-align: center;">8,1</td>
+<td style="text-align: center;">-4,239000</td>
+<td style="text-align: center;">0,2738778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">2,7766667</td>
+<td style="text-align: center;">-25,9</td>
+<td style="text-align: center;">-71,915667</td>
+<td style="text-align: center;">7,7098778</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">-4,5233333</td>
+<td style="text-align: center;">27,1</td>
+<td style="text-align: center;">-122,582333</td>
+<td style="text-align: center;">20,4605444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">9,9</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">3,5766667</td>
+<td style="text-align: center;">-25,9</td>
+<td style="text-align: center;">-92,635667</td>
+<td style="text-align: center;">12,7925444</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">9,5</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">3,1766667</td>
+<td style="text-align: center;">-32,9</td>
+<td style="text-align: center;">-104,512333</td>
+<td style="text-align: center;">10,0912111</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">1,3</td>
+<td style="text-align: center;">82</td>
+<td style="text-align: center;">-5,0233333</td>
+<td style="text-align: center;">35,1</td>
+<td style="text-align: center;">-176,319000</td>
+<td style="text-align: center;">25,2338778</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">5,4</td>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">-0,9233333</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">-8,402333</td>
+<td style="text-align: center;">0,8525444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">4,2</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">-2,1233333</td>
+<td style="text-align: center;">14,1</td>
+<td style="text-align: center;">-29,939000</td>
+<td style="text-align: center;">4,5085444</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">9,1</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">2,7766667</td>
+<td style="text-align: center;">-11,9</td>
+<td style="text-align: center;">-33,042333</td>
+<td style="text-align: center;">7,7098778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">4,7</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">-1,6233333</td>
+<td style="text-align: center;">8,1</td>
+<td style="text-align: center;">-13,149000</td>
+<td style="text-align: center;">2,6352111</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">8,4</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">2,0766667</td>
+<td style="text-align: center;">-19,9</td>
+<td style="text-align: center;">-41,325667</td>
+<td style="text-align: center;">4,3125444</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">NA</td>
+<td style="text-align: center; font-weight: bold;">NA</td>
+<td style="text-align: center; font-weight: bold;">NA</td>
+<td style="text-align: center; font-weight: bold;">NA</td>
+<td style="text-align: center; font-weight: bold;">NA</td>
+<td style="text-align: center; font-weight: bold;">-1.524,330000</td>
+<td style="text-align: center; font-weight: bold;">224,1736667</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Langkah 4: Hitung Nilai <span class="math inline">\(b\)</span></strong> Dengan menggunakan hasil penjumlahan dari tabel pembantu di atas, kita dapat menghitung nilai koefisien regresi <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a>.</p>
+<p><span id="eq-hitung-b-kasus"><span class="math display">\[
+\begin{aligned}
+b &amp;= \frac{\sum_{i=1}^{n}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^{n}(X_i - \bar{X})^2} \\
+  &amp;= \frac{-1.524,33}{224,1737} \\
+  &amp;= -6,799773
+\end{aligned}
+\tag{12.4}\]</span></span></p>
+<p><strong>Langkah 5: Hitung Nilai <span class="math inline">\(a\)</span></strong> Setelah memperoleh nilai <span class="math inline">\(b\)</span>, kita gunakan <a href="#eq-rumus-konstanta-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.3</span></a> untuk menghitung konstanta <span class="math inline">\(a\)</span>.</p>
+<p><span id="eq-hitung-a-kasus"><span class="math display">\[
+\begin{aligned}
+a &amp;= \bar{Y} - b\bar{X} \\
+  &amp;= 46,90 - (-6,799773) \times 6,323333 \\
+  &amp;= 89,89723
+\end{aligned}
+\tag{12.5}\]</span></span></p>
+<p><strong>Persamaan Regresi yang Terbentuk</strong> Dari hasil perhitungan di atas, diperoleh nilai <span class="math inline">\(b \approx -6,8\)</span> dan <span class="math inline">\(a \approx 89,9\)</span>. Dengan demikian, persamaan regresi linear sederhana yang menjelaskan pengaruh jarak ke taman kota terhadap Indeks Kualitas Udara adalah:</p>
+<p><span class="math display">\[\hat{Y} = 89,9 + (-6,8)X\]</span></p>
+<p>Persamaan ini menyatakan bahwa setiap penambahan jarak ke taman kota sejauh 1 km dikaitkan dengan <strong>penurunan IKU sebesar 6,8 poin</strong>. Konstanta sebesar 89,9 menunjukkan bahwa prediksi IKU ketika suatu lokasi berada tepat di taman kota (jarak = 0 km) adalah sebesar 89,9 poin.</p>
+<p>Jika kita gabungkan dengan diagram pencar dataset kita, hasilnya adalah sebagai berikut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-scatter-plot-with-regression-line" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatter-plot-with-regression-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="13-regresi-sederhana_files/figure-html/fig-scatter-plot-with-regression-line-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-plot-with-regression-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.5: Diagram Pencar dengan Garis Regresi Linear untuk Jarak Taman Kota dan IKU
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pemanfaatan Persamaan Regresi Linear</strong> Dengan memperoleh persamaan regresi linear sederhana, kita dapat menggunakannya untuk memprediksi nilai variabel dependen berdasarkan nilai variabel independen. Misalnya, jika kita ingin memprediksi IKU suatu lokasi yang berjarak 8 km dari taman kota, kita cukup substitusikan <span class="math inline">\(X = 8\)</span> ke dalam persamaan regresi yang diperoleh. Hasilnya adalah $ = 89,9 + (-6,8) = 35,5 poin IKU.</p>
+</div>
+</div>
+</div>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pada studi kasus sebelumnya, terdapat dua jenis notasi untuk <span class="math inline">\(Y\)</span> (selain <span class="math inline">\(\bar{Y}\)</span>) yaitu <span class="math inline">\(Y\)</span> dan <span class="math inline">\(\hat{Y}\)</span>. Notasi <span class="math inline">\(\hat{Y}\)</span> dibaca “Y-topi” atau <em>“y-hat”</em> melambangkan nilai variabel dependen yang dihasilkan oleh <strong>prediksi model</strong>. Ini dimaksudkan untuk membedakannya dengan <span class="math inline">\(Y\)</span> yang merupakan nilai variabel dependen pada data hasil pengumpulan (empiris).</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-kualitas-model-regresi-linear-sederhana" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">12.7</span> Kualitas Model Regresi Linear Sederhana</h2>
+<p>Sebagaimana dijelaskan sebelumnya, model regresi merupakan hasil estimasi dari data sampel. Artinya, setiap model regresi yang diperoleh dari data sampel memiliki <strong>indikator-indikator untuk menilai kualitas model tersebut</strong>. Indikator-indikator tersebut antara lain adalah sebagai berikut.</p>
+<section id="estimasi-standar-error-standard-error-estimate" class="level3" data-number="12.7.1">
+<h3 data-number="12.7.1" class="anchored" data-anchor-id="estimasi-standar-error-standard-error-estimate"><span class="header-section-number">12.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</h3>
+<p>Estimasi standar <em>error</em> adalah <strong>ukuran akurasi prediksi model</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Ukuran ini merupakan standardisasi selisih antara nilai <span class="math inline">\(Y\)</span> dari data empiris dengan nilai <span class="math inline">\(\hat{Y}\)</span> dari model regresi (komponen <em>error</em> atau galat itu sendiri). Secara matematis, estimasi standar <em>error</em> dirumuskan sebagai berikut.</p>
+<p><span id="eq-rumus-standar-error-estimation"><span class="math display">\[
+s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{n}(Y_i - \hat{Y}_i)^2}{n-2}}
+\tag{12.6}\]</span></span></p>
+<p>dengan</p>
+<ul>
+<li><span class="math inline">\(s_{y \cdot x}\)</span> adalah estimasi standar <em>error</em></li>
+<li><span class="math inline">\(Y_i\)</span> adalah nilai variabel dependen pada data empiris</li>
+<li><span class="math inline">\(\hat{Y}_i\)</span> adalah nilai variabel dependen dari model regresi</li>
+<li><span class="math inline">\(n\)</span> adalah jumlah objek</li>
+</ul>
+<p>Semakin kecil nilai estimasi standar <em>error</em> mendekati nol, maka semakin presisi model regresi tersebut dalam memprediksi nilai variabel dependen. Nilai estimasi standar <em>error</em> yang baik pun adalah yang <strong>lebih kecil dibanding nilai simpangan baku variabel <span class="math inline">\(Y\)</span></strong>. Nilai estimasi standar <em>error</em> memiliki satuan yang sama dengan <strong>variabel dependennya</strong>.</p>
+</section>
+<section id="toc-buku-kasus-estimasi-standar-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-estimasi-standar-error">Studi Kasus 12.6: Estimasi Standar <em>Error</em></h3>
+<div id="kasus-estimasi-standar-error" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.6: Estimasi Standar <em>Error</em>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Melanjutkan kasus sebelumnya, kita hitung estimasi standar <em>error</em> untuk model regresi jarak ke taman kota dan Indeks Kualitas Udara menggunakan <a href="#eq-rumus-standar-error-estimation" class="quarto-xref">Persamaan&nbsp;<span>12.6</span></a>.</p>
+<p><span class="math display">\[s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{30}(Y_i - \hat{Y}_i)^2}{30 - 2}} = 7,11036\]</span></p>
+<p>Simpangan baku variabel <span class="math inline">\(Y\)</span> (IKU) dari data kita adalah <span class="math inline">\(s_Y = 20,15517\)</span>. Karena estimasi standar <em>error</em> sebesar <span class="math inline">\(7,11036\)</span> <strong>lebih kecil dari simpangan baku <span class="math inline">\(Y\)</span></strong>, maka model regresi ini dapat dinyatakan cukup presisi—prediksi model lebih “ketat” dibandingkan sekadar menggunakan rata-rata <span class="math inline">\(Y\)</span> sebagai patokan. Nilai ini memiliki satuan yang sama dengan variabel dependen, yaitu <strong>poin IKU</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="koefisien-determinasi-r2" class="level3" data-number="12.7.2">
+<h3 data-number="12.7.2" class="anchored" data-anchor-id="koefisien-determinasi-r2"><span class="header-section-number">12.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</h3>
+<p>Koefisien determinasi (<em>coefficient of determination</em>) yang dinotasikan dengan <span class="math inline">\(R^2\)</span> (dibaca “r-kuadrat”) adalah proporsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen. Dengan demikian, ukuran ini dapat disebut juga <strong>ukuran kekuatan hubungan</strong>. Secara matematis, koefisien determinasi dirumuskan sebagai berikut.</p>
+<p><span id="eq-rumus-r-square"><span class="math display">\[
+R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i - \bar{Y})^2}}
+\tag{12.7}\]</span></span></p>
+<p>dengan</p>
+<ul>
+<li><span class="math inline">\(R^2\)</span> adalah koefisien determinasi</li>
+<li><span class="math inline">\(SS_{reg}\)</span> adalah jumlah kuadrat regresi (<em>sum of squares regression</em>)</li>
+<li><span class="math inline">\(SS_{tot}\)</span> adalah jumlah kuadrat total (<em>sum of squares total</em>)</li>
+<li><span class="math inline">\(\hat{Y}_i\)</span> adalah nilai variabel dependen dari model regresi</li>
+<li><span class="math inline">\(\bar{Y}\)</span> adalah rata-rata nilai variabel dependen</li>
+<li><span class="math inline">\(Y_i\)</span> adalah nilai variabel dependen pada data empiris</li>
+</ul>
+<p>Nilai <span class="math inline">\(R^2\)</span> berkisar antara 0 hingga +1 (tidak ada nilai minus) dan dapat dinyatakan dalam bentuk <strong>persentase</strong>. Proporsi atau persentase ini menunjukkan berapa porsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Sementara itu, sisa dari 100% atau 1,0 adalah <strong>variasi yang tidak dapat dijelaskan oleh variabel independen</strong>. Dengan kata lain, sisa variasi tersebut dijelaskan oleh komponen galat atau variabel lain yang tidak termasuk dalam model. <strong>Semakin besar nilai <span class="math inline">\(R^2\)</span> mendekati +1, atau 100% maka semakin baik model regresi tersebut dalam menjelaskan perubahan nilai <span class="math inline">\(Y\)</span></strong>, yang menandakan kekuatan hubungan antara variabel independen dan dependen.</p>
+</section>
+<section id="toc-buku-kasus-koefisien-determinasi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-koefisien-determinasi">Studi Kasus 12.7: Koefisien Determinasi</h3>
+<div id="kasus-koefisien-determinasi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.7: Koefisien Determinasi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Berikut adalah perhitungan koefisien determinasi (<span class="math inline">\(R^2\)</span>) untuk model regresi jarak ke taman kota dan IKU menggunakan <a href="#eq-rumus-r-square" class="quarto-xref">Persamaan&nbsp;<span>12.7</span></a>.</p>
+<p><span class="math display">\[R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{10.365,10}{11.780,70} = 0,8798372\]</span></p>
+<p>Nilai <span class="math inline">\(R^2 = 0,8798372\)</span> berarti bahwa <strong>87,98% variasi Indeks Kualitas Udara dapat dijelaskan oleh jarak ke taman kota</strong>. Sementara itu, sisa 12,02% dipengaruhi oleh faktor-faktor lain yang tidak masuk dalam model, seperti kepadatan lalu lintas, keberadaan industri, atau pola angin.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-signifikansi-model" class="level3" data-number="12.7.3">
+<h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-signifikansi-model"><span class="header-section-number">12.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</h3>
+<p>Koefisien signifikansi model dan variabel independen diuji menggunakan uji F dan uji t. Uji F digunakan untuk menguji <strong>signifikansi model secara keseluruhan</strong>, sedangkan uji t digunakan untuk menguji <strong>signifikansi variabel independen secara individual</strong>.</p>
+<p>Signifikansi model diartikan sebagai <strong>keberartian hubungan pengaruh antara variabel independen dengan variabel dependennya</strong>. Jika uji F menunjukkan hasil yang signifikan, maka dikatakan bahwa hubungan antara variabel independen dengan variabel dependennya memiliki keberartian. Sebaliknya, jika uji F menunjukkan hasil yang tidak signifikan, maka dikatakan bahwa hubungan antara variabel independen dengan variabel dependennya tidak memiliki keberartian.</p>
+<p>Sama seperti uji F, uji t juga digunakan untuk menguji signifikansi variabel independen secara individual. Jika uji t menunjukkan hasil yang signifikan, maka dikatakan bahwa variabel independen memiliki keberartian dalam menjelaskan variabel dependen. Sebaliknya, jika uji t menunjukkan hasil yang tidak signifikan, maka dikatakan bahwa variabel independen tidak memiliki keberartian dalam menjelaskan variabel dependen.</p>
+<p>Kedua ukuran ini pada hakikatnya adalah sebuah <strong>pengujian hipotesis</strong> yang hipotesis kosongnya adalah “seluruh koefisien regresi adalah nol”</p>
+<p><span class="math display">\[H_0: \beta_1 = \beta_2 = \dots = \beta_k = 0\]</span></p>
+<p>dengan <span class="math inline">\(\beta_k\)</span> adalah koefisien regresi untuk variabel independen ke-<span class="math inline">\(k\)</span>. Di sisi lain, hipotesis alternatifnya adalah <span class="math inline">\(H_a: \text{Minimal ada satu } \beta_i \neq 0, \text{ untuk } i = 1, 2, \dots, k\)</span>.</p>
+<p>Jika <strong>hipotesis kosong gagal ditolak</strong>, maka <strong>seluruh koefisien bernilai nol</strong>, yang berarti <strong>tidak ada pengaruh antara seluruh variabel independen dengan variabel dependen</strong>. Sebaliknya, jika hipotesis kosong ditolak, maka dikatakan bahwa hubungan antara variabel independen dengan variabel dependennya memiliki keberartian.</p>
+<p>Karena kita hanya menggunakan satu variabel independen, maka hipotesis kosong yang diuji adalah <span class="math inline">\(H_0: \beta_1 = 0\)</span>. Ini akan berbeda ceritanya jika kita mengkaji model regresi linear berganda yang menggunakan lebih dari satu variabel independen.</p>
+<p>Untuk uji t, kita menggunakan hipotesis kosong <span class="math inline">\(H_0: \beta_1 = 0\)</span> dan hipotesis alternatif <span class="math inline">\(H_a: \beta_1 \neq 0\)</span>. Ini juga sama dengan kasus pengujian hipotesis parameter satu populasi yang jika hipotesis kosong kita gagal ditolak, maka kesimpulannya variabel tersebut memiliki koefisien = 0 yang berarti tidak ada pengaruh dari variabel independen tersebut terhadap variabel dependennya.</p>
+<p>Kedua uji hipotesis ini menggunakan patokan yang sama, yakni nilai signifikansi (p-value) yang diperoleh dari hasil perhitungan. Jika <strong>nilai signifikansi lebih kecil dari tingkat signifikansi yang ditetapkan</strong> (biasanya 0,05), maka <strong>hipotesis kosong ditolak</strong>. Sebaliknya, jika <strong>nilai signifikansi lebih besar dari tingkat signifikansi yang ditetapkan</strong>, maka <strong>hipotesis kosong gagal ditolak</strong>.</p>
+</section>
+<section id="toc-buku-kasus-signifikansi-model-dan-variabel-independen" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 12.8: Signifikansi Model dan Variabel Independen</h3>
+<div id="kasus-signifikansi-model-dan-variabel-independen" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.8: Signifikansi Model dan Variabel Independen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kita uji signifikansi model regresi jarak ke taman kota dan IKU menggunakan fungsi <code>lm()</code> di R.</p>
+<p>Hasil uji F menunjukkan nilai <span class="math inline">\(F_{(1,28)} = 205,0171\)</span> dengan nilai signifikansi <span class="math inline">\(p = 0,00000000000002075434\)</span>. Karena <span class="math inline">\(p &lt; 0{,}05\)</span>, maka <strong>hipotesis kosong ditolak</strong>—model secara keseluruhan signifikan, artinya jarak ke taman kota memiliki keberartian dalam menjelaskan Indeks Kualitas Udara.</p>
+<p>Hasil uji t untuk variabel jarak ke taman menunjukkan <span class="math inline">\(t = -14,31842\)</span> dengan <span class="math inline">\(p = 0,00000000000002075434\)</span>. Karena <span class="math inline">\(p &lt; 0{,}05\)</span>, maka <strong>variabel jarak ke taman kota secara individual signifikan</strong> dalam memengaruhi Indeks Kualitas Udara.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-regresi-sederhana-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-regresi-sederhana-1">Soal Latihan 12.1</h3>
+<div id="latihan-regresi-sederhana-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 12.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Berikan tanda centang pada kotak yang sesuai dengan masing-masing pernyataan berikut. <em>(Petunjuk: ingat kembali apa makna ‘kausalitas’)</em> <span class="capaian">STP-12.1</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 22%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pernyataan</th>
+<th style="text-align: center;">Korelasi</th>
+<th style="text-align: center;">Kausalitas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Daerah dengan banyak ruang hijau biasanya memiliki suhu udara lebih rendah.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Peningkatan harga bahan bakar menyebabkan masyarakat lebih banyak menggunakan transportasi umum.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wilayah dengan tingkat pendidikan tinggi cenderung memiliki angka kemiskinan rendah.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Semakin tinggi curah hujan, semakin sering terjadi banjir.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Peningkatan jumlah kendaraan menyebabkan peningkatan polusi udara.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kota dengan pendapatan tinggi cenderung memiliki indeks kebahagiaan yang tinggi.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kota besar memiliki tingkat kemacetan yang tinggi.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kurangnya sistem drainase menyebabkan genangan air di jalan.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Penggundulan hutan menyebabkan meningkatnya risiko longsor.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kegiatan industri yang tidak terkendali menyebabkan pencemaran sungai.</td>
+<td style="text-align: center;">[ ]</td>
+<td style="text-align: center;">[ ]</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><span class="capaian">STP-12.2</span> Setelah dianalisis menggunakan regresi linear, berikut adalah persamaan yang menunjukkan hubungan kausal variabel kepadatan penduduk (X) dengan variabel luas ruang terbuka hijau (Y):</p>
+<p><span class="math display">\[Y = 120 - 0{,}5X\]</span></p>
+<p>Persamaan tersebut menunjukkan bahwa kepadatan penduduk (<span class="math inline">\(X\)</span>) memengaruhi luas ruang terbuka hijau (<span class="math inline">\(Y\)</span>). Uraikan hubungan antara variabel <span class="math inline">\(Y\)</span> dengan <span class="math inline">\(X\)</span> berdasarkan persamaan tersebut!</p></li>
+</ol>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ewing2020basic" class="csl-entry" role="listitem">
+Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+</div>
+<div id="ref-Hair-Multivariate" class="csl-entry" role="listitem">
+Hair, J. F., W. C. Black, B. J. Babin, dan R. E. Anderson. 2013. <em>Multivariate Data Analysis</em>. 7th Edition. Pearson Education Limited.
+</div>
+<div id="ref-healey2021statistics" class="csl-entry" role="listitem">
+Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+</div>
+<div id="ref-ModernStatR-Home" class="csl-entry" role="listitem">
+Thulin, Måns. 2021. <em>Modern Statistics with R: From wrangling and exploring data to inference and predictive modelling</em>. Eos Chasma Press. <a href="http://www.modernstatisticswithr.com">http://www.modernstatisticswithr.com</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./12-korelasi-metrik.html" class="pagination-link" aria-label="Korelasi Antarvariabel Metrik">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./14-regresi-berganda.html" class="pagination-link" aria-label="Kausalitas dengan Regresi Linear Berganda">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

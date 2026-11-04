@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Visualisasi Data Kuantitatif – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-pengantar-inferensial.html" rel="next">
+<link href="./03-statistik-deskriptif.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-visualisasi-data.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-visualisasi-data" id="toc-toc-buku-capaian-visualisasi-data" class="nav-link active" data-scroll-target="#toc-buku-capaian-visualisasi-data">Capaian Pembelajaran Bab 4</a></li>
+  <li><a href="#konsep-dasar" id="toc-konsep-dasar" class="nav-link" data-scroll-target="#konsep-dasar"><span class="header-section-number">4.1</span> Konsep Dasar</a></li>
+  <li><a href="#jenis-jenis-diagram" id="toc-jenis-jenis-diagram" class="nav-link" data-scroll-target="#jenis-jenis-diagram"><span class="header-section-number">4.2</span> Jenis-jenis Diagram</a>
+  <ul class="collapse">
+  <li><a href="#variabel-kategorikal" id="toc-variabel-kategorikal" class="nav-link" data-scroll-target="#variabel-kategorikal"><span class="header-section-number">4.2.1</span> Variabel Kategorikal</a></li>
+  <li><a href="#toc-buku-kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram" id="toc-toc-buku-kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram" class="nav-link" data-scroll-target="#toc-buku-kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram">Studi Kasus 4.1: Visualisasi Moda Transportasi Mahasiswa dengan Diagram Batang</a></li>
+  <li><a href="#toc-buku-kasus-perbandingan-grafik-lollipop-dengan-grafik-batang" id="toc-toc-buku-kasus-perbandingan-grafik-lollipop-dengan-grafik-batang" class="nav-link" data-scroll-target="#toc-buku-kasus-perbandingan-grafik-lollipop-dengan-grafik-batang">Studi Kasus 4.2: Perbandingan Grafik Lollipop dengan Grafik Batang</a></li>
+  <li><a href="#toc-buku-kasus-membuat-treemap-moda-transportasi" id="toc-toc-buku-kasus-membuat-treemap-moda-transportasi" class="nav-link" data-scroll-target="#toc-buku-kasus-membuat-treemap-moda-transportasi">Studi Kasus 4.3: Membuat Treemap Moda Transportasi</a></li>
+  <li><a href="#toc-buku-kasus-membuat-grafik-pai-dan-donat" id="toc-toc-buku-kasus-membuat-grafik-pai-dan-donat" class="nav-link" data-scroll-target="#toc-buku-kasus-membuat-grafik-pai-dan-donat">Studi Kasus 4.4: Membuat Grafik Pai dan Donat</a></li>
+  <li><a href="#variabel-numerik" id="toc-variabel-numerik" class="nav-link" data-scroll-target="#variabel-numerik"><span class="header-section-number">4.2.2</span> Variabel Numerik</a></li>
+  <li><a href="#toc-buku-kasus-membuat-histogram-biaya-perjalanan" id="toc-toc-buku-kasus-membuat-histogram-biaya-perjalanan" class="nav-link" data-scroll-target="#toc-buku-kasus-membuat-histogram-biaya-perjalanan">Studi Kasus 4.5: Membuat Histogram Biaya Perjalanan</a></li>
+  <li><a href="#toc-buku-kasus-membuat-boxplot-biaya-perjalanan-mahasiswa" id="toc-toc-buku-kasus-membuat-boxplot-biaya-perjalanan-mahasiswa" class="nav-link" data-scroll-target="#toc-buku-kasus-membuat-boxplot-biaya-perjalanan-mahasiswa">Studi Kasus 4.6: Membuat Boxplot Biaya Perjalanan Mahasiswa</a></li>
+  <li><a href="#toc-buku-kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan" id="toc-toc-buku-kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan" class="nav-link" data-scroll-target="#toc-buku-kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan">Studi Kasus 4.7: Membuat <em>Scatterplot</em> Hubungan Biaya Perjalanan dan Jarak Tempuh</a></li>
+  </ul></li>
+  <li><a href="#penggunaan-dan-interpretasi-diagram" id="toc-penggunaan-dan-interpretasi-diagram" class="nav-link" data-scroll-target="#penggunaan-dan-interpretasi-diagram"><span class="header-section-number">4.3</span> Penggunaan dan Interpretasi Diagram</a>
+  <ul class="collapse">
+  <li><a href="#pemilihan-diagram-berdasarkan-tujuan" id="toc-pemilihan-diagram-berdasarkan-tujuan" class="nav-link" data-scroll-target="#pemilihan-diagram-berdasarkan-tujuan"><span class="header-section-number">4.3.1</span> Pemilihan Diagram Berdasarkan Tujuan</a></li>
+  <li><a href="#pemilihan-diagram-berdasarkan-jumlah-variabel" id="toc-pemilihan-diagram-berdasarkan-jumlah-variabel" class="nav-link" data-scroll-target="#pemilihan-diagram-berdasarkan-jumlah-variabel"><span class="header-section-number">4.3.2</span> Pemilihan Diagram Berdasarkan Jumlah Variabel</a></li>
+  <li><a href="#pemilihan-diagram-berdasarkan-tingkat-pengukuran-variabel" id="toc-pemilihan-diagram-berdasarkan-tingkat-pengukuran-variabel" class="nav-link" data-scroll-target="#pemilihan-diagram-berdasarkan-tingkat-pengukuran-variabel"><span class="header-section-number">4.3.3</span> Pemilihan Diagram Berdasarkan Tingkat Pengukuran Variabel</a></li>
+  <li><a href="#toc-buku-latihan-visualisasi-data-1" id="toc-toc-buku-latihan-visualisasi-data-1" class="nav-link" data-scroll-target="#toc-buku-latihan-visualisasi-data-1">Soal Latihan 4.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab-4-visualisasi-data-kuantitatif" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-visualisasi-data" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-visualisasi-data">Capaian Pembelajaran Bab 4</h2>
+<div id="capaian-visualisasi-data" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan:</p>
+<ol type="1">
+<li>mampu memilih visualisasi yang tepat sesuai dengan variabel yang akan disajikan dan informasi yang ingin disampaikan <span class="capaian">STP-3.1</span></li>
+<li>mampu menginterpretasikan suatu visualisasi data kuantitatif secara mendalam <span class="capaian">STP-3.2</span></li>
+<li>mampu menjelaskan pentingnya menentukan tingkat pengukuran untuk sebuah variabel dari kaitannya dengan analisis statistik deskriptif dan diagram yang dipilih untuk menyajikan informasi <span class="capaian">STP-3.4</span></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="konsep-dasar" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="konsep-dasar"><span class="header-section-number">4.1</span> Konsep Dasar</h2>
+<p>Visualisasi data adalah mengubah bentuk penyajian data/presentasi data dari bentuk tabular/tabel menjadi bentuk grafis. Kita sering mendengar pepatah yang berbunyi <em>“a picture is worth a thousand words”</em> yang artinya kurang lebih “satu gambar bernilai seribu kata.” Pepatah ini menggambarkan bahwa data yang disajikan dalam bentuk gambar/grafis dapat menampilkan banyak sekali informasi kepada audiens.</p>
+<p>Sajian data dalam bentuk gambar disebut juga <strong>grafik</strong> atau <strong>diagram</strong> <em>(chart)</em>. Jenis grafik atau diagram yang digunakan sangat bergantung pada jenis dan tingkat pengukuran variabel yang akan divisualisasikan.</p>
+<p>Banyak sekali panduan-panduan untuk memilih bentuk grafik yang perlu Anda gunakan untuk menyajikan data Anda. Salah satu sumber yang menyediakan panduan tersebut adalah situs <a href="https://www.data-to-viz.com/">From data to Viz</a> atau <a href="https://datavizproject.com/">Data Viz Project</a>.</p>
+</section>
+<section id="jenis-jenis-diagram" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="jenis-jenis-diagram"><span class="header-section-number">4.2</span> Jenis-jenis Diagram</h2>
+<p>Untuk memilih jenis diagram yang tepat, kita perlu menentukan terlebih dahulu jenis dan tingkat pengukuran variabel yang akan kita sajikan. Kemudian, kita dapat mempertimbangkan jenis informasi apa yang ingin kita sajikan dan menyesuaikannya dengan cara menampilkan nilainya, bisa dengan sumbu (tegak/datar; Y/X) atau yang lainnya. Berikut adalah pembahasan sebagian jenis-jenis diagram berdasarkan jenis nilai dan tingkat pengukuran variabel yang sudah kita bahas dan tujuan penggunaanya.</p>
+<section id="variabel-kategorikal" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="variabel-kategorikal"><span class="header-section-number">4.2.1</span> Variabel Kategorikal</h3>
+<p>Visualisasi variabel kategorikal bertujuan menampilkan <strong>jumlah (frekuensi) objek</strong> untuk masing-masing kategori. Untuk menentukan jenis diagram yang tepat, kita perlu memperhatikan <strong>jumlah variabel</strong> yang dianalisis dan <strong>hubungan antarvariabel</strong>.</p>
+<section id="grafik-batang-columnbar-chart" class="level4" data-number="4.2.1.1">
+<h4 data-number="4.2.1.1" class="anchored" data-anchor-id="grafik-batang-columnbar-chart"><span class="header-section-number">4.2.1.1</span> Grafik Batang <em>(Column/Bar Chart)</em></h4>
+<p>Grafik batang adalah grafik yang paling sering digunakan untuk memvisualkan variabel kategorikal. Grafik ini memberikan informasi berupa <strong>sebaran frekuensi</strong> sebuah variabel.</p>
+<p>Bentuk grafik batang tersusun dari dua sumbu tegak (Y) dan datar (X). Tinggi batang sepanjang sumbu Y bermakna frekuensi dari kategori-kategori yang ada dalam variabel, sementara kategori-kategori berada di sepanjang sumbu X.</p>
+<p>Terdapat dua jenis grafik batang: tegak dan mendatar. Grafik batang tegak disebut juga <em>column chart</em> sementara yang mendatar disebut <em>bar chart</em>. Perbedaan column chart dan bar chart hanya terletak di <strong>sumbu yang menunjukkan frekuensi kategori</strong>, yakni tinggi/panjang batang. Grafik batang yang menggunakan sumbu Y untuk menunjukkan jumlah frekuensinya adalah <strong><em>column chart</em></strong>, sementara yang menggunakan sumbu X adalah <strong><em>bar chart</em></strong>.</p>
+<p>Untuk lebih memahami bagaimana mengubah data terstruktur menjadi grafik batang, penjelasannya dapat dilihat di Studi Kasus di bawah.</p>
+</section>
+<section id="sec-materi-bar-chart" class="level4" data-number="4.2.1.2">
+<h4 data-number="4.2.1.2" class="anchored" data-anchor-id="sec-materi-bar-chart"><span class="header-section-number">4.2.1.2</span> Grafik Batang Bertumpuk (Stacked Column/Bar Chart)</h4>
+<p>Grafik batang bertumpuk <em>(stacked bar/column chart)</em> digunakan untuk membandingkan komposisi dari beberapa kategori. Setiap batang mewakili nilai total, yang kemudian dipecah menjadi beberapa segmen untuk menunjukkan bagaimana kontribusi masing-masing subkategori membentuk total tersebut. Kategori kedua variabel tersebut dibuat bertumpukan. Misalnya sebaran pengguna kendaraan (mobil, motor, sepeda) berdasarkan jenis kelamin (laki-laki dan perempuan).</p>
+<p>Untuk lebih memahami bagaimana mengubah data terstruktur menjadi grafik batang bertumpuk, penjelasannya dapat dilihat di Studi Kasus di bawah. Secara umum, data mentah diubah menjadi tabel distribusi frekuensi, dan tabel distribusi frekuensi itu yang menjadi bahan pembuatan grafik.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram">Studi Kasus 4.1: Visualisasi Moda Transportasi Mahasiswa dengan Diagram Batang</h3>
+<div id="kasus-visualisasi-moda-transportasi-mahasiswa-dengan-diagram" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.1: Visualisasi Moda Transportasi Mahasiswa dengan Diagram Batang
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Untuk memahami pembuatan grafik batang, kita akan menganalisis data moda transportasi mahasiswa UIN Raden Intan Lampung. Langkah pertama adalah mengubah data mentah menjadi tabel distribusi frekuensi (<a href="#tbl-bab-4-diagram-batang" class="quarto-xref">Tabel&nbsp;<span>4.1</span></a>), baru kemudian divisualisasikan.</p>
+<div class="cell">
+<div id="tbl-bab-4-diagram-batang" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-diagram-batang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.1: Distribusi Frekuensi Moda Transportasi Mahasiswa UIN Raden Intan Lampung
+</figcaption>
+<div aria-describedby="tbl-bab-4-diagram-batang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Moda Transportasi</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Berjalan kaki</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Menumpang kendaraan bermotor teman/keluarga</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mobil pribadi</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sepeda motor pribadi</td>
+<td style="text-align: right;">290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Transportasi daring</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Setelah mendapatkan tabel distribusi frekuensi, kita dapat membuat grafik batang tegak (<em>column chart</em>)</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-column-moda" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-column-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-column-moda-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-column-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.1: Grafik batang tegak distribusi moda transportasi
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Atau dalam bentuk grafik batang mendatar (<em>bar chart</em>):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-bar-moda" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bar-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-bar-moda-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bar-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.2: Grafik batang mendatar distribusi moda transportasi
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Untuk <strong>grafik batang bertumpuk</strong>, kita memerlukan dua variabel kategorikal. Kita akan membandingkan moda transportasi berdasarkan jenis kelamin (<a href="#tbl-distribusi-2-var" class="quarto-xref">Tabel&nbsp;<span>4.2</span></a>).</p>
+<div class="cell">
+<div id="tbl-distribusi-2-var" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-distribusi-2-var-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.2: Distribusi Frekuensi Moda Transportasi Mahasiswa UIN Raden Intan Lampung berdasarkan Jenis Kelamin
+</figcaption>
+<div aria-describedby="tbl-distribusi-2-var-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Jenis Kelamin</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Berjalan Kaki</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Menumpang</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Mobil Pribadi</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Sepeda</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Sepeda Motor</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Transportasi Online</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dari tabel kontingensi tersebut, kita dapat membuat grafik batang bertumpuk:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-stacked-bar" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stacked-bar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-stacked-bar-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stacked-bar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.3: Grafik batang bertumpuk moda transportasi berdasarkan jenis kelamin
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretasi:</strong> Grafik menunjukkan bahwa sepeda motor merupakan moda transportasi yang paling banyak digunakan oleh mahasiswa UINRIL, diikuti oleh mobil dan angkutan umum. Dari grafik batang bertumpuk terlihat bahwa penggunaan sepeda motor lebih dominan pada mahasiswa laki-laki dibandingkan perempuan, sementara penggunaan angkutan umum relatif seimbang antara kedua jenis kelamin.</p>
+</div>
+</div>
+</div>
+<section id="grafik-lollipop" class="level4" data-number="4.2.1.3">
+<h4 data-number="4.2.1.3" class="anchored" data-anchor-id="grafik-lollipop"><span class="header-section-number">4.2.1.3</span> Grafik Lollipop</h4>
+<p>Diagram lollipop pada dasarnya serupa dengan diagram batang, hanya saja data direpresentasikan oleh tiang-tiang berujung lingkaran yang menyerupai permen loli. Penggunaannya sangat cocok untuk data berjumlah banyak guna menghindari efek Moiré (dibaca `moarey’) <span class="citation" data-cites="wikipedia2025moire">Wikipedia contributors (<a href="#ref-wikipedia2025moire" role="doc-biblioref">2025</a>)</span>. Efek Moiré adalah ilusi optik pergerakan benda yang posisinya berdekatan dan membentuk sebuah kisi (fringe) seperti yang ditunjukkan <a href="#fig-contoh-moire" class="quarto-xref">Gambar&nbsp;<span>4.4</span></a>, sehingga dapat menyulitkan pembaca grafik.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-contoh-moire" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-contoh-moire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/contoh-moire.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-contoh-moire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.4: Contoh efek Moiré pada grafik batang
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="toc-buku-kasus-perbandingan-grafik-lollipop-dengan-grafik-batang" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-perbandingan-grafik-lollipop-dengan-grafik-batang">Studi Kasus 4.2: Perbandingan Grafik Lollipop dengan Grafik Batang</h3>
+<div id="kasus-perbandingan-grafik-lollipop-dengan-grafik-batang" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.2: Perbandingan Grafik Lollipop dengan Grafik Batang
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pada dataset dengan banyak kategori, grafik batang konvensional dapat menghasilkan efek Moiré yang mengganggu. Mari kita bandingkan penggunaan grafik batang biasa dengan grafik lollipop menggunakan data program studi mahasiswa UINRIL.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-4-distribusi-per-prodi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-distribusi-per-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.3: Distribusi Frekuensi Mahasiswa UIN Raden Intan Lampung Per Program Studi
+</figcaption>
+<div aria-describedby="tbl-bab-4-distribusi-per-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Program Studi</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hukum Keluarga</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ekonomi Syariah</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pendidikan Bahasa Inggris</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pendidikan Biologi</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Manajemen Bisnis Syariah</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Akuntansi Syariah</td>
+<td style="text-align: right;">19</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Catatan:</span> <sup></sup> Menampilkan 6 dari 32 program studi</td>
+<td style="text-align: right;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Berikut adalah visualisasi menggunakan grafik batang biasa:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-bar-prodi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bar-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-bar-prodi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bar-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.5: Grafik batang program studi mahasiswa UINRIL
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sekarang bandingkan dengan grafik lollipop:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-lollipop-prodi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lollipop-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-lollipop-prodi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lollipop-prodi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.6: Grafik lollipop program studi mahasiswa UINRIL
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Perbandingan:</strong> Pada grafik lollipop, setiap kategori lebih mudah dibedakan karena hanya tiang tipis dan titik yang mewakili nilai, sehingga menghindari efek visual yang berlebihan (Moiré). Grafik lollipop sangat cocok untuk dataset dengan banyak kategori seperti ini, karena lebih ringkas dan tetap informatif. Sementara grafik batang biasa terlihat lebih padat dan dapat menimbulkan kesulitan dalam membaca data ketika batang-batangnya berdekatan.</p>
+</div>
+</div>
+</div>
+<section id="grafik-treemap" class="level4" data-number="4.2.1.4">
+<h4 data-number="4.2.1.4" class="anchored" data-anchor-id="grafik-treemap"><span class="header-section-number">4.2.1.4</span> Grafik <em>Treemap</em></h4>
+<p>Secara fungsi, treemap dan <em>stacked bar chart</em> sangat mirip karena keduanya menunjukkan distribusi frekuensi objek berdasarkan kategori variabelnya. Jika <em>stacked chart</em> memakai panjang segmen pada batang untuk menunjukkan proporsi, <em>treemap</em> menggunakan luas area persegi panjang. Frekuensinya diperlihatkan oleh <strong>luas persegi masing-masing kategori</strong>.</p>
+<p>Proses pembuatannya sama persis seperti dengan grafik batang bertumpuk.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-membuat-treemap-moda-transportasi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-membuat-treemap-moda-transportasi">Studi Kasus 4.3: Membuat Treemap Moda Transportasi</h3>
+<div id="kasus-membuat-treemap-moda-transportasi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.3: Membuat Treemap Moda Transportasi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Treemap menggunakan luas area persegi untuk menunjukkan proporsi kategori. Seperti pada grafik batang bertumpuk, kita mulai dari tabel distribusi frekuensi dua variabel.</p>
+<div class="cell">
+<div id="tbl-treemap-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-treemap-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.4: Distribusi Frekuensi Moda Transportasi berdasarkan Jenis Kelamin untuk Treemap
+</figcaption>
+<div aria-describedby="tbl-treemap-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Jenis Kelamin</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Moda Transportasi</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: left;">Berjalan kaki</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: left;">Menumpang kendaraan bermotor teman/keluarga</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: left;">Mobil pribadi</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: left;">Sepeda motor pribadi</td>
+<td style="text-align: right;">167</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laki-laki</td>
+<td style="text-align: left;">Transportasi daring</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: left;">Berjalan kaki</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: left;">Menumpang kendaraan bermotor teman/keluarga</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: left;">Mobil pribadi</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: left;">Sepeda motor pribadi</td>
+<td style="text-align: right;">123</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perempuan</td>
+<td style="text-align: left;">Transportasi daring</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dari tabel distribusi frekuensi tersebut, kita dapat membuat treemap:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-treemap-moda" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-treemap-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-treemap-moda-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-treemap-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.7: Treemap moda transportasi berdasarkan jenis kelamin
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretasi:</strong> Treemap menunjukkan proporsi penggunaan moda transportasi dengan jelas melalui luas area. Area terbesar dimiliki oleh sepeda motor, menunjukkan dominasinya sebagai moda transportasi utama. Di dalam setiap moda, terdapat sub-area yang menunjukkan pembagian berdasarkan jenis kelamin. Visualisasi ini memudahkan kita untuk membandingkan proporsi secara langsung tanpa perlu membaca angka.</p>
+</div>
+</div>
+</div>
+<section id="grafik-paidonat-piedonut-chart" class="level4" data-number="4.2.1.5">
+<h4 data-number="4.2.1.5" class="anchored" data-anchor-id="grafik-paidonat-piedonut-chart"><span class="header-section-number">4.2.1.5</span> Grafik Pai/Donat <em>(Pie/Donut Chart)</em></h4>
+<p>Grafik jenis ini juga sering digunakan untuk visualisasi variabel kategoris. Perbedaan dengan grafik batang adalah frekuensi tiap kategori tidak diperlihatkan dengan sumbu tegak, tetapi besar juring (sektor) lingkaran.</p>
+<p>Proses pembuatannya sama seperti pembuatan grafik batang yang ditunjukkan pada kasus di <a href="#sec-materi-bar-chart" class="quarto-xref"><span>Bagian 4.2.1.2</span></a>, hanya saja jumlah kategori menjadi jumlah sektor, sementara frekuensinya menjadi ukuran sektor.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-membuat-grafik-pai-dan-donat" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-membuat-grafik-pai-dan-donat">Studi Kasus 4.4: Membuat Grafik Pai dan Donat</h3>
+<div id="kasus-membuat-grafik-pai-dan-donat" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.4: Membuat Grafik Pai dan Donat
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Grafik pai dan donat menggunakan juring lingkaran untuk menunjukkan proporsi kategori. Prosesnya sama dengan grafik batang, dimulai dari tabel distribusi frekuensi.</p>
+<div class="cell">
+<div id="tbl-pie-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pie-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.5: Distribusi Frekuensi Moda Transportasi untuk Grafik Pai
+</figcaption>
+<div aria-describedby="tbl-pie-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Moda Transportasi</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Berjalan kaki</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Menumpang kendaraan bermotor teman/keluarga</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mobil pribadi</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sepeda motor pribadi</td>
+<td style="text-align: right;">290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Transportasi daring</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dari tabel distribusi frekuensi, kita dapat membuat grafik pai (<em>pie chart</em>):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-pie-moda" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pie-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-pie-moda-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pie-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.8: Grafik pai moda transportasi mahasiswa UINRIL
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Untuk membuat grafik donat (<em>donut chart</em>), kita mengubah jenis kategori menjadi juring-juring lingkaran dan sudunya ditentukan dari proporsi frekuensi. Prosesnya sama dengan grafik pai, hanya saja kita di tengahnya ada ruang kosong yang dapat digunakan untuk informasi tambahan.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-donut-moda" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-donut-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-donut-moda-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-donut-moda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.9: Grafik donat moda transportasi mahasiswa UINRIL
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretasi:</strong> Baik grafik pai maupun donat menunjukkan proporsi penggunaan moda transportasi dengan jelas. Sepeda motor mendominasi dengan proporsi terbesar, diikuti oleh mobil dan angkutan umum. Grafik donat memberikan tampilan yang lebih modern dengan ruang kosong di tengahnya yang dapat digunakan untuk informasi tambahan.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="variabel-numerik" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="variabel-numerik"><span class="header-section-number">4.2.2</span> Variabel Numerik</h3>
+<p>Berbeda dengan visualisasi variabel kategorikal yang memperlihatkan frekuensi masing-masing kategori dalam variabel, grafik data dengan variabel numerik merepresentasikan nilai yang sebenarnya.</p>
+<p>Persamaan dengan visualisasi pada data kategorikal adalah perlunya pertimbangan <strong>jumlah variabel</strong> dan cara menyajikan nilianya dengan sumbu atau bukan. Selain itu juga perlu dipertimbangkan <strong>keterurutan objek/observasi <em>(order)</em></strong>.</p>
+<p>Berikut adalah tinjauan beberapa jenis grafik visualisasi data variabel numerik dengan masing-masing ilustrasi data terstrukturnya.</p>
+<section id="histogram" class="level4" data-number="4.2.2.1">
+<h4 data-number="4.2.2.1" class="anchored" data-anchor-id="histogram"><span class="header-section-number">4.2.2.1</span> Histogram</h4>
+<p>Histogram menunjukkan distribusi nilai-nilai yang berada pada rentang tertentu. Rentang nilai ditunjukkan di sumbu X-nya, sementara sumbu Y adalah frekuensinya. Istilah untuk rentang-rentang ini disebut <strong><em>bin</em></strong>, sementara lebar/ukurannya disebut <strong><em>bin size</em></strong> atau <strong><em>bin width</em></strong>.</p>
+<div class="buku-callout">
+<div class="buku-penting callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Bahaya</span>Penting
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Jangan tertukar antara histogram dengan grafik batang! Perbedaan mendasar keduanya terletak pada sumbu X-nya. Sumbu X pada histogram menunjukkan angka, sementara pada grafik batang menunjukkan kategorinya.</p>
+<p>Satu karakteristik lain yang membedakan histogram dengan grafik batang adalah <strong>jarak antarbatangnya</strong>. Grafik batang biasanya memiliki celah di antara batangnya, sementara histogram tidak memiliki celah.</p>
+</div>
+</div>
+</div>
+<p>Proses pembuatan histogram dari tabel data terstruktur diilustrasikan oleh kasus berikut. Dalam proses ini, variabel numerik dikelompokkan ke dalam interval atau rentang tertentu. Selanjutnya, frekuensi merepresentasikan jumlah total objek yang nilainya berada di dalam masing-masing rentang tersebut.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-membuat-histogram-biaya-perjalanan" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-membuat-histogram-biaya-perjalanan">Studi Kasus 4.5: Membuat Histogram Biaya Perjalanan</h3>
+<div id="kasus-membuat-histogram-biaya-perjalanan" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.5: Membuat Histogram Biaya Perjalanan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Histogram menunjukkan distribusi nilai numerik dengan mengelompokkannya ke dalam interval (bin). Mari kita visualisasikan biaya perjalanan mahasiswa ITERA.</p>
+<div class="cell">
+<div id="tbl-bab-4-hist-biaya-prep" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-hist-biaya-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.6: Statistik Deskriptif Biaya Perjalanan Mahasiswa ITERA (dalam ribuan rupiah)
+</figcaption>
+<div aria-describedby="tbl-bab-4-hist-biaya-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Statistik</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Nilai (Rp ribu)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Min</td>
+<td style="text-align: right;">0,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: right;">20000,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median</td>
+<td style="text-align: right;">30000,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">38665,89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: right;">45000,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Max</td>
+<td style="text-align: right;">400000,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">0,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Sebelum membuat histogram, kita perlu mengelompokkan nilai-nilai ke dalam interval (<em>bin</em>). Perangkat lunak pengolah data statistik, contohnya bahasa pemrograman R, melakukan ini secara otomatis. Berikut adalah contoh pembuatan histogram dengan pengaturan <em>bin</em> otomatis:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-hist-biaya-auto" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hist-biaya-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-hist-biaya-auto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hist-biaya-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.10: Histogram biaya perjalanan (bin otomatis) dalam ribuan rupiah
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Kita juga dapat mengatur jumlah bin secara manual untuk melihat distribusi dengan lebih detail:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-hist-biaya-manual" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hist-biaya-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-hist-biaya-manual-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hist-biaya-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.11: Histogram biaya perjalanan (bin manual) dalam ribuan rupiah
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Untuk lebih memahami proses <em>binning</em>, mari kita buat tabel frekuensi manual:</p>
+<div class="cell">
+<div id="tbl-bab-4-tab-freq-manual" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-tab-freq-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.7: Tabel Frekuensi Biaya Perjalanan dalam Ribuan Rupiah (6 Interval Pertama)
+</figcaption>
+<div aria-describedby="tbl-bab-4-tab-freq-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Interval Biaya (Rp ribu)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">[0,4,44e+04]</td>
+<td style="text-align: right;">318</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(4,44e+04,8,89e+04]</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(8,89e+04,1,33e+05]</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(1,33e+05,1,78e+05]</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(1,78e+05,2,22e+05]</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(2,22e+05,2,67e+05]</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Interpretasi:</strong> Histogram menunjukkan bahwa sebagian besar mahasiswa ITERA memiliki biaya perjalanan dalam rentang rendah hingga menengah, dengan konsentrasi terbesar pada rentang 0-50 ribu rupiah (perhatikan bahwa nilai biaya sudah dalam satuan ribu rupiah). Distribusi menunjukkan pola miring ke kanan (<em>right-skewed</em>), yang berarti terdapat beberapa mahasiswa dengan biaya perjalanan yang sangat tinggi. Informasi ini penting untuk perencanaan transportasi kampus, misalnya dalam menentukan subsidi atau rute angkutan kampus.</p>
+</div>
+</div>
+</div>
+<section id="boxplot" class="level4" data-number="4.2.2.2">
+<h4 data-number="4.2.2.2" class="anchored" data-anchor-id="boxplot"><span class="header-section-number">4.2.2.2</span> <em>Boxplot</em></h4>
+<p>Boxplot adalah grafik berbentuk kotak dan garis yang menampilkan ukuran penyebaran suatu variabel numerik secara grafis (<a href="#fig-jenis-boxplot" class="quarto-xref">Gambar&nbsp;<span>4.12</span></a>). Sebagaimana yang ditunjukkan oleh gambar tersebut, kotak dan garis pada boxplot dapat berjumlah satu atau lebih. Satu kotak dan garis menandakan hanya ada satu kategori objek dengan variabel numerik yang ditampilkan.</p>
+<p>Sementara itu, jika variabel numerik tersebut dikategorikan lagi berdasarkan suatu variabel kategoris, maka jumlah kotak dan garisnya bisa lebih dari satu dan berjumlah sesuai dengan jumlah kategori objeknya.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-jenis-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-jenis-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/jenis-boxplot.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jenis-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.12: <em>Boxplot</em> yang terdiri atas dua kategori objek: A dan B
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Setiap elemen pada boxplot memiliki makna ukuran penyebaran. Ini dijelaskan pada kasus berikut.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-membuat-boxplot-biaya-perjalanan-mahasiswa" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-membuat-boxplot-biaya-perjalanan-mahasiswa">Studi Kasus 4.6: Membuat Boxplot Biaya Perjalanan Mahasiswa</h3>
+<div id="kasus-membuat-boxplot-biaya-perjalanan-mahasiswa" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.6: Membuat Boxplot Biaya Perjalanan Mahasiswa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Boxplot menampilkan ukuran penyebaran data numerik secara grafis. Mari kita buat boxplot untuk menganalisis distribusi biaya perjalanan mahasiswa dari berbagai universitas.</p>
+<div class="cell">
+<div id="tbl-bab-4-boxplot-prep" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-boxplot-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.8: Statistik Deskriptif Biaya Perjalanan Gabungan (UINRIL &amp; UNILA)
+</figcaption>
+<div aria-describedby="tbl-bab-4-boxplot-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Statistik</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Min</td>
+<td style="text-align: right;">0,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: right;">30,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median</td>
+<td style="text-align: right;">50,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">56,54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: right;">65,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Max</td>
+<td style="text-align: right;">400,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">0,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Mari kita buat boxplot tunggal untuk biaya perjalanan UINRIL terlebih dahulu:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-boxplot-single" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-boxplot-single-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-boxplot-single-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boxplot-single-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.13: Boxplot biaya perjalanan mahasiswa UINRIL
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sekarang mari kita buat boxplot ganda untuk membandingkan distribusi biaya perjalanan antar kampus:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-boxplot-multiple" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-boxplot-multiple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-boxplot-multiple-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boxplot-multiple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.14: Boxplot biaya perjalanan mahasiswa berdasarkan kampus
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Penjelasan elemen boxplot:</strong></p>
+<ul>
+<li><strong>Garis tengah kotak (median/Q2)</strong>: Nilai tengah data yang membagi data menjadi dua bagian sama besar</li>
+<li><strong>Kotak bagian bawah (Q1)</strong>: Kuartil pertama, 25% data berada di bawah nilai ini</li>
+<li><strong>Kotak bagian atas (Q3)</strong>: Kuartil ketiga, 75% data berada di bawah nilai ini</li>
+<li><strong>Tinggi kotak (IQR)</strong>: Jarak interkuartil, menunjukkan rentang 50% data tengah</li>
+<li><strong><em>Whiskers</em> (garis atas dan bawah)</strong>: Menunjukkan rentang data yang masih dalam batas normal (1,5 × IQR)</li>
+<li><strong>Titik-titik di luar <em>whiskers</em></strong>: <em>Outlier</em> atau pencilan, yakni nilai-nilai ekstrem yang jauh dari sebagian besar data</li>
+</ul>
+<p><strong>Interpretasi:</strong> Dari boxplot ganda terlihat bahwa distribusi biaya perjalanan mahasiswa UNILA memiliki median yang sedikit lebih tinggi dibandingkan UINRIL. Rentang interkuartil (tinggi kotak) UNILA juga lebih besar, menunjukkan variasi biaya perjalanan yang lebih beragam. Terdapat beberapa outlier pada kedua kampus yang menunjukkan ada mahasiswa dengan biaya perjalanan yang jauh lebih tinggi dari mayoritas. Informasi ini berguna untuk perencanaan fasilitas kampus seperti kantin atau transportasi yang disesuaikan dengan daya beli mahasiswa.</p>
+</div>
+</div>
+</div>
+<section id="grafik-garis-line-plot-dan-area-area-plot" class="level4" data-number="4.2.2.3">
+<h4 data-number="4.2.2.3" class="anchored" data-anchor-id="grafik-garis-line-plot-dan-area-area-plot"><span class="header-section-number">4.2.2.3</span> Grafik Garis <em>(Line Plot)</em> dan Area <em>(Area Plot)</em></h4>
+<p>Grafik ini memetakan nilai variabel angka yang masuk akal bisa diurutkan, yakni biasanya yang berupa deret waktu (time series). Garis menghubungkan masing-masing titik nilai pada tiap-tiap posisi untuk menegaskan perubahan nilainya. <a href="#fig-line-plot-area-plot" class="quarto-xref">Gambar&nbsp;<span>4.15</span></a> berikut mengilustrasikan data terstruktur yang membentuk line atau area plot.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-line-plot-area-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-line-plot-area-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/diagram-garis-area.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="599">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-line-plot-area-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.15: Ilustrasi line plot dan area plot serta data terstruktur yang membentuknya
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Area plot secara prinsip sama saja dengan line plot, hanya saja ruang di bawah garisnya diisi dengan warna yang sama dengan garis. Area plot biasanya digunakan untuk data numerik dengan dimensi waktu yang terdiri atas kategori-kategori seperti yang ditunjukkan <a href="#fig-area-plot-multi" class="quarto-xref">Gambar&nbsp;<span>4.16</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-area-plot-multi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-area-plot-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/area-plot-lebih-dari-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-plot-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.16: Ilustrasi area plot dengan tiga variabel
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="grafik-pencar-scatterplot" class="level4" data-number="4.2.2.4">
+<h4 data-number="4.2.2.4" class="anchored" data-anchor-id="grafik-pencar-scatterplot"><span class="header-section-number">4.2.2.4</span> Grafik Pencar <em>(Scatterplot)</em></h4>
+<p><em>Scatterplot</em> dapat memperlihatkan pemetaan nilai dua variabel numerik yang berkaitan. Sumbu tegak dan datar menunjukkan nilai-nilai dua variabel tersebut sementara tiap titik dibentuk dari perpotongan nilai dari kedua variabel untuk tiap-tiap objek.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan">Studi Kasus 4.7: Membuat <em>Scatterplot</em> Hubungan Biaya Perjalanan dan Jarak Tempuh</h3>
+<div id="kasus-membuat-scatterplot-hubungan-biaya-perjalanan-dan" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 4.7: Membuat <em>Scatterplot</em> Hubungan Biaya Perjalanan dan Jarak Tempuh
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Scatterplot</em> memperlihatkan hubungan antara dua variabel numerik. Setiap titik mewakili satu observasi dengan nilai pada sumbu X dan Y. Mari kita analisis hubungan antara biaya perjalanan dan jarak tempuh mahasiswa ITERA.</p>
+<div class="cell">
+<div id="tbl-bab-4-scatter-prep" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-scatter-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.9: Contoh Data Biaya Perjalanan dan Jarak Tempuh dalam Ribuan Rupiah (10 Observasi Pertama)
+</figcaption>
+<div aria-describedby="tbl-bab-4-scatter-prep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">Biaya Perjalanan (Rp ribu)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Jarak Tempuh (km)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10000</td>
+<td style="text-align: right;">6,69</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">21000</td>
+<td style="text-align: right;">2,82</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">40000</td>
+<td style="text-align: right;">5,17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30000</td>
+<td style="text-align: right;">6,95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25000</td>
+<td style="text-align: right;">5,57</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40000</td>
+<td style="text-align: right;">4,75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">30000</td>
+<td style="text-align: right;">8,27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100000</td>
+<td style="text-align: right;">3,77</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30000</td>
+<td style="text-align: right;">2,08</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Tabel di atas menunjukkan pasangan nilai untuk setiap mahasiswa. Kolom pertama (<code>biaya.dalam.sepekan</code>) akan menjadi sumbu X, dan kolom kedua (<code>jarak</code>) menjadi sumbu Y. Setiap baris akan menjadi satu titik pada scatterplot.</p>
+<p>Mari kita buat <em>scatterplot</em> menggunakan <code>ggplot2</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-scatter-ggplot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatter-ggplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-visualisasi-data_files/figure-html/fig-scatter-ggplot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-ggplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.17: Scatterplot jarak tempuh vs biaya perjalanan dalam ribuan rupiah
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Hubungan data terstruktur dengan scatterplot:</strong></p>
+<ul>
+<li>Setiap <strong>baris</strong> dalam tabel data menjadi <strong>satu titik</strong> pada grafik</li>
+<li>Nilai <strong>kolom pertama</strong> (biaya perjalanan) menentukan <strong>posisi horizontal (X)</strong> titik</li>
+<li>Nilai <strong>kolom kedua</strong> (jarak tempuh) menentukan <strong>posisi vertikal (Y)</strong> titik</li>
+<li>Titik di koordinat (50, 10) artinya mahasiswa tersebut memiliki biaya perjalanan 50 ribu rupiah (nilai sudah dalam satuan ribu) dan jarak tempuh 10 km</li>
+</ul>
+<p><strong>Interpretasi:</strong> Scatterplot menunjukkan adanya hubungan positif antara biaya perjalanan (dalam ribuan rupiah) dan jarak tempuh mahasiswa ITERA. Mahasiswa yang tinggal lebih jauh dari kampus cenderung memiliki biaya perjalanan yang lebih tinggi, yang masuk akal karena mereka memerlukan lebih banyak bahan bakar atau biaya transportasi umum. Garis tren (garis putus-putus merah) menunjukkan arah umum hubungan ini. Informasi ini berguna untuk perencanaan kebijakan kampus terkait subsidi transportasi yang mungkin lebih diprioritaskan untuk mahasiswa yang tinggal jauh dari kampus.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="penggunaan-dan-interpretasi-diagram" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="penggunaan-dan-interpretasi-diagram"><span class="header-section-number">4.3</span> Penggunaan dan Interpretasi Diagram</h2>
+<p>Memilih diagram yang tepat adalah kunci dalam menghasilkan analisis yang baik dan tajam. Setiap diagram memiliki karakteristik yang berbeda satu sama lain, sehingga penggunaannya harus disesuaikan dengan jenis variabel dan pesan yang ingin ditekankan.</p>
+<p>Untuk memilih visualisasi yang paling efektif, mulailah dengan menjawab beberapa pertanyaan mendasar berikut:</p>
+<ul>
+<li><strong>Apa tujuan utama Anda?</strong> Apakah Anda ingin menunjukkan perbandingan, distribusi, komposisi, atau hubungan antarvariabel?</li>
+<li><strong>Ada berapa variabel yang ingin Anda tampilkan?</strong> Apakah hanya satu, dua, atau lebih?</li>
+<li><strong>Apa jenis nilai dan tingkat pengukuran dari variabel-variabel tersebut?</strong> Apakah kategorikal (nominal, ordinal) atau numerik (metrik)?</li>
+</ul>
+<p>Jawaban dari pertanyaan-pertanyaan ini akan menuntun Anda pada pilihan diagram yang paling sesuai.</p>
+<section id="pemilihan-diagram-berdasarkan-tujuan" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="pemilihan-diagram-berdasarkan-tujuan"><span class="header-section-number">4.3.1</span> Pemilihan Diagram Berdasarkan Tujuan</h3>
+<p>Secara umum, tujuan visualisasi data dalam statistik dapat dikelompokkan menjadi beberapa empat kategori, yang masing-masing memiliki jenis diagram yang cocok. Berikut adalan penjelasan keempat kategori tersebut.</p>
+<ol type="1">
+<li><strong>Menampilkan Distribusi Frekuensi</strong>. Ini paling cocok untuk variabel kategorikal (nominal atau ordinal). Pilihan utamanya adalah <strong>grafik batang</strong> atau <strong>grafik lollipop</strong>, di mana panjang atau tinggi batang merepresentasikan jumlah atau frekuensi setiap kategori.</li>
+<li><strong>Menampilkan Komposisi</strong>. Ketika Anda ingin menunjukkan bagian-bagian dari suatu keseluruhan, Anda sedang menampilkan komposisi. <strong>Grafik pai</strong> atau <strong>donat</strong> dapat dipakai untuk tujuan ini.</li>
+<li><strong>Menampilkan Distribusi Nilai Numerik</strong>. Ketika Anda ingin menampilkan distribusi nilai numerik, Anda dapat menggunakan <strong>histogram</strong> atau <strong>boxplot</strong>. Untuk menampilkan ukuran-ukuran statistik penyebaran dengan lebih tegas, Anda dapat menggunakan <em>boxplot</em>.</li>
+<li><strong>Menampilkan Hubungan Antar Variabel</strong>. Ketika Anda ingin menunjukkan hubungan antar variabel, Anda dapat menggunakan <strong>scatterplot</strong> atau <strong>line plot</strong>.</li>
+</ol>
+</section>
+<section id="pemilihan-diagram-berdasarkan-jumlah-variabel" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="pemilihan-diagram-berdasarkan-jumlah-variabel"><span class="header-section-number">4.3.2</span> Pemilihan Diagram Berdasarkan Jumlah Variabel</h3>
+<p>Pemilihan diagram juga dapat Anda lakukan dengan melihat jumlah variabel yang ingin Anda tampilkan. Jika hanya satu variabel, Anda dapat menggunakan <strong>grafik batang</strong> atau <strong>grafik lollipop</strong>. Jika ada dua variabel, Anda dapat menggunakan <strong>scatterplot</strong> atau <strong>line plot</strong>.</p>
+<p>Grafik batang juga dapat digunakan untuk menampilkan distribusi frekuensi dari dua variabel kategorikal dengan menggunakan <strong>grafik batang bertumpuk</strong> atau <strong>grafik batang berjejer</strong>.</p>
+</section>
+<section id="pemilihan-diagram-berdasarkan-tingkat-pengukuran-variabel" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="pemilihan-diagram-berdasarkan-tingkat-pengukuran-variabel"><span class="header-section-number">4.3.3</span> Pemilihan Diagram Berdasarkan Tingkat Pengukuran Variabel</h3>
+<p>Secara umum, diagram yang digunakan untuk menampilkan data kategorikal adalah <strong>grafik batang</strong> atau <strong>grafik lollipop</strong>, sedangkan diagram yang digunakan untuk menampilkan data numerik adalah <strong>histogram</strong> atau <strong>boxplot</strong>.</p>
+<p>Beberapa contoh pertimbangan dalam memilih diagram berdasarkan tingkat pengukuran variabel adalah sebagai berikut:</p>
+<ol type="1">
+<li><strong>Data Ordinal</strong>. Untuk data ordinal, Anda sangat disarankan untuk menggunakan <strong>grafik batang</strong> atau <strong>grafik lollipop</strong> yang diurutkan berdasarkan urutan kategori.</li>
+<li><strong>Data Metrik</strong>. Histogram, <em>boxplot</em>, dan <em>scatterplot</em> adalah pilihan standar untuk visualisasi.</li>
+</ol>
+<p>Ringkasan dari pemilihan diagram berdasarkan tujuan, jumlah variabel, dan tingkat pengukuran variabel tersebut dapat dilihat pada <a href="#fig-simpulan-memilih-visualisasi" class="quarto-xref">Gambar&nbsp;<span>4.18</span></a> berikut yang diambil dari <span class="citation" data-cites="Crazyegg_2017">Crazyegg (<a href="#ref-Crazyegg_2017" role="doc-biblioref">2017</a>)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-simpulan-memilih-visualisasi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-simpulan-memilih-visualisasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/CrazyEgg-Diagram.webp" class="img-fluid quarto-figure quarto-figure-center figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simpulan-memilih-visualisasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;4.18: Panduan memilih jenis visualisasi
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-visualisasi-data-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-visualisasi-data-1">Soal Latihan 4.1</h3>
+<div id="latihan-visualisasi-data-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 4.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perhatikan cuplikan data hasil survei mahasiswa berikut ini:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-4-eval-5-preview" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-eval-5-preview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.10: Cuplikan data survei mahasiswa
+</figcaption>
+<div aria-describedby="tbl-bab-4-eval-5-preview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">KodeResp</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Usia</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fakultas</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">ThnMsk</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">UangSaku</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">001</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">19,27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">002</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">003</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,56</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">004</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2022</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">005</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,69</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">006</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1,37</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Adapun keterangan dari variabel-variabel tersebut (metadata) adalah sebagai berikut:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-4-eval-5-metadata" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-4-eval-5-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;4.11: Metadata variabel survei mahasiswa
+</figcaption>
+<div aria-describedby="tbl-bab-4-eval-5-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Variabel</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Deskripsi</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nilai-nilai yang valid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">`KodeResp`</td>
+<td style="text-align: left;">Nomor urut responden</td>
+<td style="text-align: left;">tiga digit angka, hingga jumlah responden minimal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`Usia`</td>
+<td style="text-align: left;">Usia responden (tahun)</td>
+<td style="text-align: left;">18 - ∞</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">`Fakultas`</td>
+<td style="text-align: left;">Fakultas mahasiswa</td>
+<td style="text-align: left;">\makecell[l]{1 = Fakultas Syariah\\2 = Fakultas Tarbiyah dan Keguruan\\3 = Fakultas Dakwah dan Komunikasi}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`ThnMsk`</td>
+<td style="text-align: left;">Tahun masuk kuliah (Masehi)</td>
+<td style="text-align: left;">2018 - 2022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">`UangSaku`</td>
+<td style="text-align: left;">Uang saku mahasiswa per bulan</td>
+<td style="text-align: left;">\makecell[l]{1 = $&lt;$1 juta rupiah\\2 = 1-2 juta rupiah\\3 = 2-3 juta rupiah\\4 = 3-4 juta\\5 = $&gt;$4 juta}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`Jarak`</td>
+<td style="text-align: left;">Jarak tempat tinggal mahasiswa dari kampus (km)</td>
+<td style="text-align: left;">0 - ∞</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<ol type="1">
+<li><p>Analisislah tiap-tiap variabel berdasarkan tingkat pengukuran variabelnya untuk menentukan jenis grafik apa yang bisa digunakan untuk memvisualkan variabel-variabel tersebut! <span class="capaian">STP-3.1</span></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">#</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Nama Variabel</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Tingkat Pengukuran</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jenis Grafik yang Bisa Digunakan (bisa lebih dari 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">`Usia`</td>
+<td style="text-align: center;">...</td>
+<td style="text-align: center;">...</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">`Fakultas`</td>
+<td style="text-align: center;">...</td>
+<td style="text-align: center;">...</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">`UangSaku`</td>
+<td style="text-align: center;">...</td>
+<td style="text-align: center;">...</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">d</td>
+<td style="text-align: center;">`ThnMsk`</td>
+<td style="text-align: center;">...</td>
+<td style="text-align: center;">...</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">e</td>
+<td style="text-align: center;">`Jarak`</td>
+<td style="text-align: center;">...</td>
+<td style="text-align: center;">...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></li>
+<li><p>Tentukan jenis grafik yang sesuai untuk beberapa tujuan visualisasi berikut <span class="capaian">STP-3.2</span>:</p>
+<ol type="a">
+<li>menampilkan distribusi frekuensi dari variabel <code>Fakultas</code></li>
+<li>menampilkan distribusi frekuensi mahasiswa per <code>ThnMsk</code> dan <code>Fakultas</code></li>
+<li>memperlihatkan median, kuartil atas, dan kuartil bawah variabel <code>Usia</code></li>
+<li>memperlihatkan sebaran mahasiswa berdasarkan <code>Jarak</code> tempat tinggal mereka</li>
+</ol></li>
+<li><p>Analisislah mengapa grafik histogram tidak bisa digunakan untuk menampilkan distribusi frekuensi dari variabel <code>Fakultas</code> dan <code>UangSaku</code>! <span class="capaian">STP-3.4</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Crazyegg_2017" class="csl-entry" role="listitem">
+Crazyegg. 2017. <span>“Mastering data storytelling: 5 steps to creating persuasive charts and graphs.”</span> Dalam <em>Mastering Data Storytelling: 5 Steps to Creating Persuasive Charts and Graphs</em>. <a href="https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/">https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/</a>.
+</div>
+<div id="ref-wikipedia2025moire" class="csl-entry" role="listitem">
+Wikipedia contributors. 2025. <em>Moiré pattern</em>. <a href="https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482" class="uri">Https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-statistik-deskriptif.html" class="pagination-link" aria-label="Analisis Statistik Deskriptif">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-pengantar-inferensial.html" class="pagination-link" aria-label="Pengantar Analisis Statistik Inferensial">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

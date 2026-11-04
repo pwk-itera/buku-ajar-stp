@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Uji Hipotesis Parameter Dua Populasi Atau Lebih – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./10-korelasi-nominal.html" rel="next">
+<link href="./07-uji-hipotesis-satu-populasi.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./08-uji-hipotesis-dua-populasi.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-uji-hipotesis-dua-populasi" id="toc-toc-buku-capaian-uji-hipotesis-dua-populasi" class="nav-link active" data-scroll-target="#toc-buku-capaian-uji-hipotesis-dua-populasi">Capaian Pembelajaran Bab 8</a></li>
+  <li><a href="#sec-konsep-dasar-uji-hipotesis-dua-populasi" id="toc-sec-konsep-dasar-uji-hipotesis-dua-populasi" class="nav-link" data-scroll-target="#sec-konsep-dasar-uji-hipotesis-dua-populasi"><span class="header-section-number">8.1</span> Konsep Dasar Uji Hipotesis Parameter Dua Populasi Atau Lebih</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi" id="toc-toc-buku-kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi" class="nav-link" data-scroll-target="#toc-buku-kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi">Studi Kasus 8.1: Batasan Cakupan Sebagai Dasar Penentuan Populasi</a></li>
+  <li><a href="#toc-buku-kasus-waktu-pengambilan-data-sebagai-dasar-penentuan" id="toc-toc-buku-kasus-waktu-pengambilan-data-sebagai-dasar-penentuan" class="nav-link" data-scroll-target="#toc-buku-kasus-waktu-pengambilan-data-sebagai-dasar-penentuan">Studi Kasus 8.2: Waktu Pengambilan Data Sebagai Dasar Penentuan Populasi</a></li>
+  </ul></li>
+  <li><a href="#tahapan-pengujian-hipotesis-parameter-dua-populasi-atau-lebih" id="toc-tahapan-pengujian-hipotesis-parameter-dua-populasi-atau-lebih" class="nav-link" data-scroll-target="#tahapan-pengujian-hipotesis-parameter-dua-populasi-atau-lebih"><span class="header-section-number">8.2</span> Tahapan Pengujian Hipotesis Parameter Dua Populasi atau Lebih</a></li>
+  <li><a href="#uji-hipotesis-parameter-dua-populasi-independen" id="toc-uji-hipotesis-parameter-dua-populasi-independen" class="nav-link" data-scroll-target="#uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3</span> Uji Hipotesis Parameter Dua Populasi Independen</a>
+  <ul class="collapse">
+  <li><a href="#hipotesis-kosong-dan-alternatif-uji-hipotesis-parameter-dua-populasi-independen" id="toc-hipotesis-kosong-dan-alternatif-uji-hipotesis-parameter-dua-populasi-independen" class="nav-link" data-scroll-target="#hipotesis-kosong-dan-alternatif-uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3.1</span> Hipotesis Kosong dan Alternatif Uji Hipotesis Parameter Dua Populasi Independen</a></li>
+  <li><a href="#perhitungan-statistik-uji-dalam-uji-hipotesis-parameter-dua-populasi-independen" id="toc-perhitungan-statistik-uji-dalam-uji-hipotesis-parameter-dua-populasi-independen" class="nav-link" data-scroll-target="#perhitungan-statistik-uji-dalam-uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3.2</span> Perhitungan Statistik Uji dalam Uji Hipotesis Parameter Dua Populasi Independen</a></li>
+  <li><a href="#toc-buku-kasus-uji-rata-rata-waktu-tempuh-mahasiswa" id="toc-toc-buku-kasus-uji-rata-rata-waktu-tempuh-mahasiswa" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-rata-rata-waktu-tempuh-mahasiswa">Studi Kasus 8.3: Uji Rata-Rata Waktu Tempuh Mahasiswa ITERA dan UNILA</a></li>
+  <li><a href="#toc-buku-kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa" id="toc-toc-buku-kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa">Studi Kasus 8.4: Uji Proporsi Pengguna Sepeda Motor Mahasiswa ITERA dan UNILA</a></li>
+  <li><a href="#toc-buku-latihan-uji-hipotesis-dua-populasi-1" id="toc-toc-buku-latihan-uji-hipotesis-dua-populasi-1" class="nav-link" data-scroll-target="#toc-buku-latihan-uji-hipotesis-dua-populasi-1">Soal Latihan 8.1</a></li>
+  </ul></li>
+  <li><a href="#uji-hipotesis-parameter-dua-populasi-berpasangan" id="toc-uji-hipotesis-parameter-dua-populasi-berpasangan" class="nav-link" data-scroll-target="#uji-hipotesis-parameter-dua-populasi-berpasangan"><span class="header-section-number">8.4</span> Uji Hipotesis Parameter Dua Populasi Berpasangan</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum" id="toc-toc-buku-kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum">Studi Kasus 8.5: Uji Beda Biaya Perjalanan Mahasiswa Sebelum dan Sesudah Pemberlakuan Sistem Angkutan Umum Kampus</a></li>
+  <li><a href="#toc-buku-latihan-uji-hipotesis-dua-populasi-2" id="toc-toc-buku-latihan-uji-hipotesis-dua-populasi-2" class="nav-link" data-scroll-target="#toc-buku-latihan-uji-hipotesis-dua-populasi-2">Soal Latihan 8.2</a></li>
+  </ul></li>
+  <li><a href="#uji-hipotesis-parameter-lebih-dari-dua-populasi" id="toc-uji-hipotesis-parameter-lebih-dari-dua-populasi" class="nav-link" data-scroll-target="#uji-hipotesis-parameter-lebih-dari-dua-populasi"><span class="header-section-number">8.5</span> Uji Hipotesis Parameter Lebih dari Dua Populasi</a>
+  <ul class="collapse">
+  <li><a href="#konsep-analysis-of-variance-anova" id="toc-konsep-analysis-of-variance-anova" class="nav-link" data-scroll-target="#konsep-analysis-of-variance-anova"><span class="header-section-number">8.5.1</span> Konsep <em>Analysis of Variance</em> (ANOVA)</a></li>
+  <li><a href="#sec-hipotesis-kosong-alternatif-anova" id="toc-sec-hipotesis-kosong-alternatif-anova" class="nav-link" data-scroll-target="#sec-hipotesis-kosong-alternatif-anova"><span class="header-section-number">8.5.2</span> Hipotesis Kosong dan Alternatif ANOVA</a></li>
+  <li><a href="#langkah-pengujian-hipotesis-dengan-anova" id="toc-langkah-pengujian-hipotesis-dengan-anova" class="nav-link" data-scroll-target="#langkah-pengujian-hipotesis-dengan-anova"><span class="header-section-number">8.5.3</span> Langkah Pengujian Hipotesis dengan ANOVA</a></li>
+  <li><a href="#toc-buku-kasus-uji-anova-biaya-perjalanan-tiga-kampus" id="toc-toc-buku-kasus-uji-anova-biaya-perjalanan-tiga-kampus" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-anova-biaya-perjalanan-tiga-kampus">Studi Kasus 8.6: Uji ANOVA Biaya Perjalanan Tiga Kampus</a></li>
+  <li><a href="#toc-buku-kasus-lanjutan-studi-kasus-uji-anova-biaya" id="toc-toc-buku-kasus-lanjutan-studi-kasus-uji-anova-biaya" class="nav-link" data-scroll-target="#toc-buku-kasus-lanjutan-studi-kasus-uji-anova-biaya">Studi Kasus 8.7: Lanjutan Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus</a></li>
+  <li><a href="#toc-buku-latihan-uji-hipotesis-dua-populasi-3" id="toc-toc-buku-latihan-uji-hipotesis-dua-populasi-3" class="nav-link" data-scroll-target="#toc-buku-latihan-uji-hipotesis-dua-populasi-3">Soal Latihan 8.3</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-uji-hipotesis-dua-populasi" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-uji-hipotesis-dua-populasi">Capaian Pembelajaran Bab 8</h2>
+<div id="capaian-uji-hipotesis-dua-populasi" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan mampu memaknai hasil dari pengujian hipotesis parameter dua populasi atau lebih pada suatu kasus <span class="capaian">STP-7.1</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-konsep-dasar-uji-hipotesis-dua-populasi" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-konsep-dasar-uji-hipotesis-dua-populasi"><span class="header-section-number">8.1</span> Konsep Dasar Uji Hipotesis Parameter Dua Populasi Atau Lebih</h2>
+<p>Pengertian <em>lebih dari satu populasi</em> mengacu pada dua sudut pandang, yaitu:</p>
+<ol type="1">
+<li><p><strong>Cakupan populasi yang kita definisikan pada penelitian kita</strong>. Jika satu populasi pada penelitian kita adalah <em>“seluruh mahasiswa ITERA”</em>, maka dua populasi dapat menjadi <em>“seluruh mahasiswa ITERA”</em> dan <em>“seluruh mahasiswa UIN RIL”</em>, dan sebagainya.</p>
+<p>Akan ada hal yang kita bandingkan dari kedua ataupun seluruh populasi tersebut. Dalam hal ini, kita akan membuktikan bahwa <em>“ada atau tidaknya perbedaan karakteristik dari mahasiswa ITERA dan mahasiswa UIN RIL”</em>. Perbedaan karakteristik ini dapat berupa parameter tertentu, seperti rata-rata, median, atau proporsi pada dua atau lebih populasi yang diujikan.</p></li>
+</ol>
+<section id="toc-buku-kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi">Studi Kasus 8.1: Batasan Cakupan Sebagai Dasar Penentuan Populasi</h3>
+<div id="kasus-batasan-cakupan-sebagai-dasar-penentuan-populasi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.1: Batasan Cakupan Sebagai Dasar Penentuan Populasi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cakupan populasi sangat bergantung pada batasan penelitian. Mari bandingkan dua situasi berikut:</p>
+<ul>
+<li><strong>Situasi 1</strong>: Penelitian mengamati mahasiswa di suatu kampus tingkat universitas, misalnya UBL. Dalam hal ini, seluruh mahasiswa UBL adalah <strong>satu populasi</strong>. Jika kita membandingkannya dengan kampus lain, maka mahasiswa kampus lain tersebut (misalnya UIN RIL) akan menjadi <strong>populasi kedua</strong>.</li>
+<li><strong>Situasi 2</strong>: Penelitian mengamati seluruh mahasiswa di Kota Bandar Lampung. Dalam kasus ini, mahasiswa UBL dan mahasiswa UIN RIL melebur menjadi <strong>satu populasi yang sama</strong>, yaitu populasi mahasiswa Kota Bandar Lampung. Populasi kedua, misalnya, bisa jadi adalah <em>seluruh mahasiswa di <strong>Kota Metro</strong></em>.</li>
+</ul>
+<p>Sebagai kesimpulan, penentuan “satu populasi” dapat berubah menyesuaikan lingkup pengamatan yang ditetapkan.</p>
+</div>
+</div>
+</div>
+<ol start="2" type="1">
+<li><strong>Waktu pengambilan data</strong>. Jika kita mengambil data dari suatu populasi pada dua tahap yang berbeda, misalnya sebelum dan sesudah suatu program, kita dapat menganggap populasi sebelum program sebagai populasi pertama, dan populasi setelah program sebagai populasi kedua.</li>
+</ol>
+</section>
+<section id="toc-buku-kasus-waktu-pengambilan-data-sebagai-dasar-penentuan" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-waktu-pengambilan-data-sebagai-dasar-penentuan">Studi Kasus 8.2: Waktu Pengambilan Data Sebagai Dasar Penentuan Populasi</h3>
+<div id="kasus-waktu-pengambilan-data-sebagai-dasar-penentuan" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.2: Waktu Pengambilan Data Sebagai Dasar Penentuan Populasi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Batasan populasi juga dapat dibedakan berdasarkan waktu. Sebagai contoh, kita ingin mengevaluasi dampak pembangunan jalan layang (<em>flyover</em>) terhadap waktu tempuh mahasiswa UBL menuju kampus.</p>
+<ul>
+<li><strong>Populasi 1</strong>: Waktu tempuh perjalanan seluruh mahasiswa UBL <strong>sebelum</strong> adanya <em>flyover</em>.</li>
+<li><strong>Populasi 2</strong>: Waktu tempuh perjalanan seluruh mahasiswa UBL <strong>sesudah</strong> <em>flyover</em> tersebut beroperasi.</li>
+</ul>
+<p>Meski kelompok subjek yang diamati sama (mahasiswa UBL), perbedaan waktu pengambilan data (sebelum dan sesudah) secara praktis membagi kelompok tersebut menjadi <strong>dua populasi</strong>.</p>
+</div>
+</div>
+</div>
+<p>Sudut pandang pertama juga bisa dibagi lagi menjadi dua populasi <strong>berpasangan</strong> dan <strong>independen</strong>. Populasi berpasangan adalah dua populasi yang terikat hubungan satu sama lain secara logis. Misalnya, kita mengambil data suami dan istri dalam suatu kelurahan. Dalam hal tersebut, suami adalah populasi pertama, sementara istri adalah populasi kedua. Sudut pandang kedua juga kita bisa katakan sebagai populasi yang berpasangan.</p>
+<p>Dengan demikian, berdasarkan sudut pandangnya, penjelasan uji hipotesis lebih dari satu populasi ini dapat dikelompokkan ke dalam tiga bentuk kasus, yaitu <strong>dua populasi tidak berpasangan</strong>, <strong>dua populasi berpasangan</strong>, dan <strong>lebih dari dua populasi</strong>. Berdasarkan statistiknya, parameter yang diuji adalah <strong>rata-rata</strong> dan <strong>proporsi</strong>.</p>
+</section>
+</section>
+<section id="tahapan-pengujian-hipotesis-parameter-dua-populasi-atau-lebih" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="tahapan-pengujian-hipotesis-parameter-dua-populasi-atau-lebih"><span class="header-section-number">8.2</span> Tahapan Pengujian Hipotesis Parameter Dua Populasi atau Lebih</h2>
+<p>Secara umum, tahapan pengujian hipotesis parameter dua populasi atau lebih <strong>tidak berbeda jauh</strong> dengan tahapan pengujian hipotesis parameter satu populasi (subbab <a href="07-uji-hipotesis-satu-populasi.html#sec-langkah-pengujian-hipotesis" class="quarto-xref"><span>Bagian 7.6</span></a>. Perbedaannya hanya terletak pada <strong>bentuk hipotesis</strong> yang akan diuji dan <strong>cara menghitung statistik ujinya</strong>.</p>
+<p>Untuk menyegarkan ingatan kita, berikut adalah langkah-langkah dalam pengujian hipotesis parameter satu populasi:</p>
+<ol type="1">
+<li>Menyatakan asumsi awal</li>
+<li>Menetapkan hipotesis kosong dan alternatif</li>
+<li>Menetapkan wilayah kritis dari signifikansi</li>
+<li>Mencari nilai titik kritis</li>
+<li>Mencari nilai statistik uji</li>
+<li>Membandingkan nilai statistik uji dan titik kritis</li>
+<li>Menarik kesimpulan dan memaknai hasil pengujian.</li>
+</ol>
+<p>Langkah-langkah ini juga akan kita gunakan dalam melakukan uji hipotesis parameter dua populasi atau lebih.</p>
+</section>
+<section id="uji-hipotesis-parameter-dua-populasi-independen" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3</span> Uji Hipotesis Parameter Dua Populasi Independen</h2>
+<p>Dua hal yang membedakan uji hipotesis parameter dua populasi atau lebih dari uji hipotesis parameter satu populasi adalah <strong>perumusan hipotesis kosong dan alternatif</strong> serta <strong>perhitungan statistik ujinya</strong>.</p>
+<section id="hipotesis-kosong-dan-alternatif-uji-hipotesis-parameter-dua-populasi-independen" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="hipotesis-kosong-dan-alternatif-uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3.1</span> Hipotesis Kosong dan Alternatif Uji Hipotesis Parameter Dua Populasi Independen</h3>
+<p>Pada uji hipotesis dua populasi independen, hanya terdapat <strong>dua populasi</strong> yang diujikan. Dua populasi ini adalah populasi yang <strong>berbeda satu sama lain/tidak saling berkaitan</strong>. Dalam uji ini, hipotesis kosong (<span class="math inline">\(H_0\)</span>) yang menunjukkan kondisi netral dapat dirumuskan sebagai <strong>tidak adanya perbedaan parameter antara kedua populasi yang dibandingkan</strong>. Bentuk penulisan hipotesis kosong ini dapat dilihat pada <a href="#tbl-hipotesis-kosong-dua-populasi" class="quarto-xref">Tabel&nbsp;<span>8.1</span></a> berikut.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-hipotesis-kosong-dua-populasi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hipotesis-kosong-dua-populasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;8.1: Bentuk Hipotesis Kosong Dua Populasi
+</figcaption>
+<div aria-describedby="tbl-hipotesis-kosong-dua-populasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Bentuk</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Parameter Rata-rata</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Parameter Proporsi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Bentuk Umum</td>
+<td style="text-align: center;">$H_0: \mu_A = \mu_B$</td>
+<td style="text-align: center;">$H_0: P_A = P_B$</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bentuk Selisih</td>
+<td style="text-align: center;">$H_0: \mu_A - \mu_B = 0$</td>
+<td style="text-align: center;">$H_0: P_A - P_B = 0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dalam <a href="#tbl-hipotesis-kosong-dua-populasi" class="quarto-xref">Tabel&nbsp;<span>8.1</span></a>, kita dapat melihat bahwa hipotesis kosong ini dapat dirumuskan dengan dua bentuk, yaitu <strong>bentuk umum</strong> dan <strong>bentuk selisih</strong>. Kedua bentuk ini sebenarnya memiliki arti yang sama, yaitu tidak adanya perbedaan antara kedua populasi yang dibandingkan. Hanya saja, bentuk selisih lebih mudah diterapkan ketika <strong>kita hanya berfokus pada perbedaan nilai parameter antara kedua populasi tersebut</strong> alih-alih nilai absolut parameter-parameternya.</p>
+<p>Sementara itu, hipotesis alternatif (<span class="math inline">\(H_1\)</span>) menunjukkan kondisi <strong>adanya perbedaan antara kedua populasi tersebut</strong> — baik perbedaan yang memiliki arah (lebih besar atau lebih kecil), maupun yang tidak memiliki arah (tidak sama dengan). Perhatikan <a href="#tbl-hipotesis-alternatif-dua-populasi" class="quarto-xref">Tabel&nbsp;<span>8.2</span></a> berikut.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-hipotesis-alternatif-dua-populasi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hipotesis-alternatif-dua-populasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;8.2: Bentuk Hipotesis Alternatif Dua Populasi
+</figcaption>
+<div aria-describedby="tbl-hipotesis-alternatif-dua-populasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Bentuk</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Parameter Rata-rata</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Parameter Proporsi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Bentuk Umum</td>
+<td style="text-align: center;">$H_1: \mu_A \ne \mu_B$<br>
+$H_1: \mu_A &gt; \mu_B$<br>
+$H_1: \mu_A &lt; \mu_B$</td>
+<td style="text-align: center;">$H_1: P_A \ne P_B$<br>
+$H_1: P_A &gt; P_B$<br>
+$H_1: P_A &lt; P_B$</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bentuk Selisih</td>
+<td style="text-align: center;">$H_1: \mu_A - \mu_B \ne 0$<br>
+$H_1: \mu_A - \mu_B &gt; 0$<br>
+$H_1: \mu_A - \mu_B &lt; 0$</td>
+<td style="text-align: center;">$H_1: P_A - P_B \ne 0$<br>
+$H_1: P_A - P_B &gt; 0$<br>
+$H_1: P_A - P_B &lt; 0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="perhitungan-statistik-uji-dalam-uji-hipotesis-parameter-dua-populasi-independen" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="perhitungan-statistik-uji-dalam-uji-hipotesis-parameter-dua-populasi-independen"><span class="header-section-number">8.3.2</span> Perhitungan Statistik Uji dalam Uji Hipotesis Parameter Dua Populasi Independen</h3>
+<p>Secara matematis, perhitungan statistik uji pada beda dua rata-rata independen diawali dengan membandingkan selisih rata-rata dari kedua sampel (<span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>) terhadap hipotesis selisih dari kedua rata-rata populasinya (<span class="math inline">\(\mu_1 - \mu_2\)</span>), untuk kemudian dibagikan dengan standar <em>error</em>-nya.</p>
+<p>Untuk <strong>parameter rata-rata</strong>, statistik uji yang digunakan adalah sebagai berikut:</p>
+<p><span id="eq-statistik-uji-dua-populasi-independen"><span class="math display">\[
+Z_{hitung} = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)}{SE_{\bar{x}_1 - \bar{x}_2}}
+\tag{8.1}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(\bar{x}_1, \bar{x}_2\)</span> = Rata-rata sampel 1 dan sampel 2</li>
+<li><span class="math inline">\(\mu_1, \mu_2\)</span> = Rata-rata populasi 1 dan populasi 2</li>
+<li><span class="math inline">\(SE_{\bar{x}_1 - \bar{x}_2}\)</span> = Standar <em>error</em> dari selisih rata-rata sampel 1 dan sampel 2</li>
+</ul>
+<p>Perlu diperhatikan bahwa <span class="math inline">\((\mu_1 - \mu_2)\)</span> pada <a href="#eq-statistik-uji-dua-populasi-independen" class="quarto-xref">Persamaan&nbsp;<span>8.1</span></a> mencerminkan <strong>nilai hipotesis selisih rata-rata kedua populasi</strong>. Dalam pengujian hipotesis, nilai tersebut ditetapkan sesuai dengan hipotesis kosong (<span class="math inline">\(H_0\)</span>). Karena <span class="math inline">\(H_0\)</span> pada umumnya menyatakan tidak adanya perbedaan antar populasi (yakni <span class="math inline">\(\mu_1 - \mu_2 = 0\)</span>), maka suku <span class="math inline">\((\mu_1 - \mu_2)\)</span> ini <strong>bernilai nol dan gugur dari perhitungan</strong>.</p>
+<p>Perhitungan <em>standard error</em> dari selisih rata-rata sampel 1 dan sampel 2 adalah sebagai berikut:</p>
+<p><span id="eq-standard-error-dua-populasi-independen"><span class="math display">\[
+SE_{\bar{x}_1 - \bar{x}_2} = \sqrt{ \frac{s_1^2}{N_1 - 1} + \frac{s_2^2}{N_2 - 1} }
+\tag{8.2}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(s_1^2, s_2^2\)</span> = Varians (standar deviasi yang dikuadratkan) dari sampel 1 dan sampel 2</li>
+<li><span class="math inline">\(N_1, N_2\)</span> = Jumlah total masing-masing observasi sampel 1 dan sampel 2</li>
+</ul>
+<p>Dengan demikian, menggabungkan <a href="#eq-statistik-uji-dua-populasi-independen" class="quarto-xref">Persamaan&nbsp;<span>8.1</span></a> dan <a href="#eq-standard-error-dua-populasi-independen" class="quarto-xref">Persamaan&nbsp;<span>8.2</span></a>, perhitungan statistik uji beda dua rata-rata independen menjadi:</p>
+<p><span id="eq-statistik-uji-dua-populasi-independen-2"><span class="math display">\[
+Z_{hitung} = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{ \frac{s_1^2}{N_1 - 1} + \frac{s_2^2}{N_2 - 1} }}
+\tag{8.3}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(\bar{x}_1, \bar{x}_2\)</span> = Rata-rata sampel 1 dan sampel 2</li>
+<li><span class="math inline">\(s_1^2, s_2^2\)</span> = Varians (standar deviasi yang dikuadratkan) dari sampel 1 dan sampel 2</li>
+<li><span class="math inline">\(N_1, N_2\)</span> = Jumlah total masing-masing observasi sampel 1 dan sampel 2</li>
+</ul>
+<p>Sementara itu, untuk <strong>parameter proporsi</strong>, statistik uji untuk beda dua proporsi independen dihitung dengan cara yang mirip dengan beda dua rata-rata, yaitu membandingkan selisih proporsi sampel (<span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>) terhadap nilai nol (karena <span class="math inline">\(H_0: P_1 - P_2 = 0\)</span>), dikalibrasi dengan <em>standard error</em>-nya:</p>
+<p><span id="eq-statistik-uji-proporsi-dua-populasi"><span class="math display">\[
+Z_{hitung} = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\dfrac{1}{N_1} + \dfrac{1}{N_2}\right)}}
+\tag{8.4}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(\hat{p}_1, \hat{p}_2\)</span> = Proporsi sampel dari populasi 1 dan populasi 2</li>
+<li><span class="math inline">\(N_1, N_2\)</span> = Jumlah total observasi sampel populasi 1 dan populasi 2</li>
+<li><span class="math inline">\(\hat{p}\)</span> = Proporsi gabungan (<em>pooled proportion</em>), dihitung sebagai:</li>
+</ul>
+<p><span id="eq-proporsi-gabungan"><span class="math display">\[
+\hat{p} = \frac{x_1 + x_2}{N_1 + N_2} = \frac{N_1 \hat{p}_1 + N_2 \hat{p}_2}{N_1 + N_2}
+\tag{8.5}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(x_1\)</span> dan <span class="math inline">\(x_2\)</span> adalah jumlah observasi yang memenuhi kategori yang diuji pada masing-masing sampel</li>
+<li><span class="math inline">\(N_1\)</span> dan <span class="math inline">\(N_2\)</span> adalah jumlah observasi sampel 1 dan sampel 2</li>
+<li><span class="math inline">\(\hat{p}_1\)</span> dan <span class="math inline">\(\hat{p}_2\)</span> adalah proporsi sampel 1 dan sampel 2</li>
+</ul>
+<p>Perlu dicatat bahwa pada <a href="#eq-statistik-uji-proporsi-dua-populasi" class="quarto-xref">Persamaan&nbsp;<span>8.4</span></a>, standar <em>error</em> dihitung menggunakan <strong>proporsi gabungan</strong> (<span class="math inline">\(\hat{p}\)</span>) — bukan proporsi masing-masing sampel. Ini dilakukan karena, di bawah asumsi <span class="math inline">\(H_0\)</span> (bahwa kedua proporsi populasi sesungguhnya adalah sama), kita memiliki basis yang lebih kuat jika mengestimasi proporsi populasi tersebut dari kedua sampel secara bersamaan.</p>
+<p>Aturan pengambilan keputusan untuk uji proporsi ini sama dengan yang berlaku pada uji rata-rata, yakni: jika statistik uji <strong>jatuh di dalam wilayah kritis</strong>, kita tolak <span class="math inline">\(H_0\)</span>; sebaliknya, kita <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>.</p>
+<p>Setelah memperoleh nilai dari hitungan statistik ujinya, tugas selanjutnya adalah membandingkannya terhadap nilai titik kritis (<span class="math inline">\(Z_{kritis}\)</span>) dari tabel distribusi di tingkat signifikansi (<span class="math inline">\(\alpha\)</span>) tertentu. Aturan pengambilan keputusannya senantiasa mengikuti kaidah berikut ini:</p>
+<ul>
+<li>Jika nilai statistik uji <strong>jatuh di dalam wilayah kritis</strong>, maka hasil pengujian kita adalah hipotesis kosong dapat ditolak (<strong>tolak <span class="math inline">\(H_0\)</span></strong>). Ini berarti statistik yang telah dihitung ternyata memiliki bukti yang cukup untuk menyimpulkan telah terjadi perbedaan yang signifikan antara keadaan rata-rata kedua populasi tersebut.</li>
+<li>Sebaliknya, jika nilai statistik uji <strong>tidak jatuh ke dalam wilayah kritis</strong>, maka hasil pengujian kita adalah hipotesis kosong gagal ditolak (<strong>gagal tolak <span class="math inline">\(H_0\)</span></strong>). Ini mengindikasikan bahwa data yang dihasilkan nyatanya belum memiliki cukup kekuatan meyakinkan untuk menolak dugaan ketiadaan perbedaan kondisi dari rata-rata kedua populasinya.</li>
+</ul>
+</section>
+<section id="toc-buku-kasus-uji-rata-rata-waktu-tempuh-mahasiswa" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-rata-rata-waktu-tempuh-mahasiswa">Studi Kasus 8.3: Uji Rata-Rata Waktu Tempuh Mahasiswa ITERA dan UNILA</h3>
+<div id="kasus-uji-rata-rata-waktu-tempuh-mahasiswa" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.3: Uji Rata-Rata Waktu Tempuh Mahasiswa ITERA dan UNILA
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dinas Perhubungan ingin mengetahui apakah rata-rata waktu tempuh perjalanan menuju kampus bagi mahasiswa ITERA berbeda dengan mahasiswa UNILA. Survei taktis pun dilakukan kepada mahasiswa kedua kampus dan berhasil menghimpun sampel sebanyak 428 mahasiswa ITERA yang menghasilkan rata-rata dan simpangan baku, berturut-turut, 5,01 km dan 2,82 km. Sampel mahasiswa UNILA juga berhasil dikumpulkan, yakni sebanyak 394 orang, menghasilkan rata-rata dan simpangan baku, berturut-turut, 2,78 km dan 2,53 km.</p>
+<p>Dari data tersebut, menggunakan tingkat kepercayaan 90%, kita akan mencari tahu apakah:</p>
+<ol type="a">
+<li>nilai rata-rata jarak tempuh ke kampus masing-masing, sebesar 5,01 km dan 2,78 km, benar-benar berbeda satu sama lain?</li>
+<li>Jika ya, bagaimana pernyataan ““<em>mahasiswa UNILA secara keseluruhan lebih dekat jarak tempuh ke kampus mereka sendiri ketimbang mahasiswa ITERA?“</em></li>
+</ol>
+<p><strong>Jawaban:</strong></p>
+<p>Kita menjalankan langkah-langkah pengujian hipotesis parameter dua populasi independen untuk memutuskan hal tersebut:</p>
+<ol type="a">
+<li><p><strong>Menyatakan Asumsi Awal</strong><br>
+Pengujian ini mensyaratkan bahwa kelompok data observasi mahasiswa ITERA dan UNILA adalah <strong>independen</strong> satu sama lain. Selain itu, tingkat pengukurannya adalah rasio (variabel yang diujikan: jarak tempuh) dan ukuran sampel keduanya memadai (ukuran besar, 428 dan 394) sehingga distribusi statistiknya mendekati <strong>normal</strong>.</p></li>
+<li><p><strong>Menetapkan Hipotesis Kosong dan Alternatif (<span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>)</strong> Dalam kasus ini, kita akan menguji apakah rata-rata waktu tempuh mahasiswa ITERA dan UNILA <strong>berbeda</strong> satu sama lain. Setelah itu, jika berbeda, kita akan menguji apakah rata-rata waktu tempuh mahasiswa UNILA <strong>lebih kecil</strong> dari mahasiswa ITERA. Dengan demikian, kita menggunakan hipotesis alternatif bentuk <strong>tidak berarah</strong> dan <strong>berarah</strong> secara berurutan.</p>
+<p>Karena kita berurusan dengan dua populasi, kita misalkan populasi ITERA = 1 dan UNILA = 2. Dengan demikian, kita dapat menuliskan hipotesis alternatif sebagai berikut:</p>
+<p><strong>Bentuk tidak berarah:</strong></p>
+<ul>
+<li><strong>Hipotesis Kosong</strong> (<span class="math inline">\(H_0: \mu_1 = \mu_2\)</span>): Rata-rata waktu tempuh mahasiswa ITERA dan UNILA adalah sama. (Kondisi dasar netral/tidak ada perbedaan).</li>
+<li><strong>Hipotesis Alternatif</strong> (<span class="math inline">\(H_1: \mu_1 \ne \mu_2\)</span>): Rata-rata waktu tempuh mahasiswa ITERA dan UNILA berbeda. (Kondisi terdapat perbedaan).</li>
+</ul>
+<p><strong>Bentuk berarah:</strong></p>
+<ul>
+<li><strong>Hipotesis Kosong</strong> (<span class="math inline">\(H_0: \mu_1 = \mu_2\)</span>): Rata-rata waktu tempuh mahasiswa ITERA dan UNILA adalah sama.</li>
+<li><strong>Hipotesis Alternatif</strong> (<span class="math inline">\(H_1: \mu_1 &gt; \mu_2\)</span>): Rata-rata waktu tempuh mahasiswa ITERA lebih besar dari mahasiswa UNILA.</li>
+</ul></li>
+<li><p><strong>Menetapkan Wilayah Kritis dari Signifikansi</strong><br>
+Untuk hipotesis alternatif <strong>bentuk tidak berarah</strong>, wilayah penolakan <strong>terbagi sama rata di dua unjung kurva penolakan</strong> (uji dua ekor/ <em>two-tailed</em>). Sementara itu, untuk hipotesis alternatif <strong>bentuk berarah</strong>, wilayah penolakan berada di salah satu ujung kurva penolakan (uji satu ekor/ <em>one-tailed</em>).</p>
+<p>Karena kita menggunakan bentuk pertidaksamaan “lebih besar”, posisi wilayah kritis kita ada di <strong>kanan</strong> kurva distribusi statisik kita.</p>
+<p>Kita diberi tahu bahwa tingkat kepercayaan yang digunakan adalah 90%, sehingga tingkat signifikansi <span class="math inline">\(\alpha\)</span> adalah 10% atau 0,10. Dengan demikian, kita dapat menentukan wilayah kritis sebagai berikut:</p></li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-wilayah-kritis-dua-vs-satu-ekor" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wilayah-kritis-dua-vs-satu-ekor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-uji-hipotesis-dua-populasi_files/figure-html/fig-wilayah-kritis-dua-vs-satu-ekor-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wilayah-kritis-dua-vs-satu-ekor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;8.1: Ilustrasi wilayah kritis: uji dua ekor (kiri) dan uji satu ekor kanan (kanan) pada tingkat signifikansi <span class="math inline">\(\alpha\)</span> = 10%
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="4" type="a">
+<li><p><strong>Mencari Nilai Titik Kritis</strong><br>
+Berdasarkan tingkat signifikansi yang ditetapkan (<span class="math inline">\(\alpha = 10\% = 0,10\)</span>) dan bentuk hipotesis alternatif kita (tidak berarah &amp; berarah), nilai titik kritis kita:</p>
+<ul>
+<li>Uji dua ekor: <span class="math inline">\(Z_{kritis} = \pm 1,64\)</span></li>
+<li>Uji satu ekor kanan: <span class="math inline">\(Z_{kritis} = 1,28\)</span></li>
+</ul></li>
+<li><p><strong>Mencari Nilai Statistik Uji</strong><br>
+Perhitungan nilai statistik uji (misalnya <span class="math inline">\(Z_{hitung}\)</span>) dieksekusi berdasarkan selisih jarak proporsi rata-rata kedua sampel waktu tempuh tersebut setelah dikalibrasi oleh gabungan <em>standard error</em> dari beda rata-rata independen (<a href="#eq-statistik-uji-dua-populasi-independen-2" class="quarto-xref">Persamaan&nbsp;<span>8.3</span></a>).</p>
+<p><span class="math display">\[
+\begin{aligned}
+Z_{hitung} &amp;= \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{ \dfrac{s_1^2}{N_1 - 1} + \dfrac{s_2^2}{N_2 - 1} }} \\
+           &amp;= \frac{5{,}01 - 2{,}78}{\sqrt{ \dfrac{2{,}82^2}{428 - 1} + \dfrac{2{,}53^2}{394 - 1} }} \\
+           &amp;= \frac{2{,}23}{\sqrt{ \dfrac{7{,}9524}{427} + \dfrac{6{,}4009}{393} }} \\
+           &amp;= \frac{2{,}23}{\sqrt{0{,}01863 + 0{,}01629}} \\
+           &amp;= \frac{2{,}23}{\sqrt{0{,}03492}} \\
+           &amp;= \frac{2{,}23}{0{,}1869} \\
+           &amp;\approx 11{,}93
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>Membandingkan Nilai Statistik Uji dan Titik Kritis</strong><br>
+Setelah nilainya statistik uji kita peroleh, kita bandingkan posisinya di dalam kurva dengan titik:</p>
+<ul>
+<li>Bila <span class="math inline">\(Z_{hitung}\)</span> <strong>melampaui titik kritis</strong> sehingga jatuh di dalam <strong>wilayah kritis</strong>, maka keputusannya kita <strong>menolak <span class="math inline">\(H_0\)</span></strong>.</li>
+<li>Sebaliknya, jika tidak, kita <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>.</li>
+</ul>
+<p>Berdasarkan hasil perhitungan statistik uji yang telah kita lakukan, nilainya adalah <span class="math inline">\(+11{,}93\)</span>. Karena nilai ini berada jauh di sebelah <strong>kanan</strong> titik kritis, maka ia jatuh <strong>di dalam wilayah kritis</strong>. Bahkan, jika kita perhatikan <a href="#fig-hasil-pengujian-dua-vs-satu-ekor" class="quarto-xref">Gambar&nbsp;<span>8.2</span></a>, posisi statistik uji kita berada jauh sekali sampai di luar grafik.</p></li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-hasil-pengujian-dua-vs-satu-ekor" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hasil-pengujian-dua-vs-satu-ekor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-uji-hipotesis-dua-populasi_files/figure-html/fig-hasil-pengujian-dua-vs-satu-ekor-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hasil-pengujian-dua-vs-satu-ekor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;8.2: Hasil pengujian hipotesis populasi ITERA dan UNILA
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="7" type="a">
+<li><strong>Menarik Kesimpulan dan Memaknai Hasil</strong><br>
+Hasil perhitungan statistik uji kita jelas menunjukkan bahwa posisinya berada di dalam wilayah kritis, oleh karena kitu, kesimpulan kita adalah kita dapat <strong>menolak <span class="math inline">\(H_0\)</span></strong>. Kesimpulannya, sampel observasi cukup untuk membuktikan perbedaan rata-rata waktu tempuh kedua kampus secara kuat (signifikan). Artinya, rata-rata jarak tempuh mahasiswa UNILA ke kampus dibandingkan dengan mahasiswa ITERA <strong>memang lebih pendek</strong>.</li>
+</ol>
+<p><strong>Interpretasi ke dalam bidang PWK:</strong> rata-rata jarak tempuh mahasiswa UNILA yang lebih pendek mengindikasikan bahwa kampus UNILA mempunyai struktur ruang yang lebih kompak <em>(kompak)</em> dibandingkan ITERA. Ini dapat dikaitkan dengan pola jaringan jalan yang dimiliki lingkungan di sekitar UNILA yang berbentuk <em>grid</em> sehingga banyak blok-blok guna lahan di sekitarnya yang dapat dimanfaatkan sebagai tempat tinggal.</p>
+<p>Lain halnya dengan ITERA, pola jarinagan jalan di sekitar ITERA adalah satu jalan raya memanjang, Jalan Terusan Ryacudu, yang di sekitarnya lebih tersebar <em>(disepersed)</em>, mengakibatkan tempat tinggal di sekitarnya juga jadi berjauhan.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-perbandingan-itera-unila" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-perbandingan-itera-unila-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/perbandingan-itera-unila.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="656">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perbandingan-itera-unila-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;8.3: Gambaran Struktur Ruang ITERA <em>(dispersed)</em> vs.&nbsp;UNILA <em>(compact)</em>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Simak juga kasus untuk uji hipotesis parameter proporsi untuk dua populasi independen berikut.</p>
+</section>
+<section id="toc-buku-kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa">Studi Kasus 8.4: Uji Proporsi Pengguna Sepeda Motor Mahasiswa ITERA dan UNILA</h3>
+<div id="kasus-uji-proporsi-pengguna-sepeda-motor-mahasiswa" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.4: Uji Proporsi Pengguna Sepeda Motor Mahasiswa ITERA dan UNILA
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dinas Perhubungan ingin mengetahui apakah proporsi mahasiswa yang menggunakan <strong>sepeda motor pribadi</strong> sebagai kendaraan utama menuju kampus berbeda antara mahasiswa ITERA dan mahasiswa UNILA. Dari data observasi yang ada, tercatat bahwa dari 428 mahasiswa ITERA, sebanyak 260 orang menggunakan sepeda motor, sementara dari 394 mahasiswa UNILA, sebanyak 230 orang juga menggunakan sepeda motor.</p>
+<p>Dengan menggunakan <strong>tingkat kepercayaan 90%</strong>, kita akan menguji apakah proporsi pengguna sepeda motor dari kedua kampus tersebut berbeda secara signifikan.</p>
+<p><strong>Jawaban:</strong></p>
+<p>Kita jalankan langkah-langkah pengujian hipotesis proporsi dua populasi independen:</p>
+<ol type="a">
+<li><p><strong>Menyatakan Asumsi Awal</strong><br>
+Data yang diamati merupakan dua kelompok sampel yang <strong>independen</strong> — tidak ada hubungan berpasangan antara mahasiswa ITERA dan UNILA. Variabel yang diuji adalah <strong>kategorikal dikotomis</strong> (menggunakan sepeda motor atau tidak), dan ukuran sampel keduanya cukup besar sehingga memenuhi syarat distribusi normal untuk proporsi.</p></li>
+<li><p><strong>Menetapkan Hipotesis Kosong dan Alternatif (<span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>)</strong><br>
+Kita misalkan populasi ITERA = 1 dan UNILA = 2. Karena kita ingin mengetahui apakah ada perbedaan (tanpa menentukan arah), kita gunakan hipotesis alternatif <strong>tidak berarah</strong>:</p>
+<ul>
+<li><strong>Hipotesis Kosong</strong> (<span class="math inline">\(H_0: P_1 = P_2\)</span>): Proporsi pengguna sepeda motor mahasiswa ITERA dan UNILA adalah sama.</li>
+<li><strong>Hipotesis Alternatif</strong> (<span class="math inline">\(H_1: P_1 \ne P_2\)</span>): Proporsi pengguna sepeda motor mahasiswa ITERA dan UNILA berbeda.</li>
+</ul></li>
+<li><p><strong>Menetapkan Wilayah Kritis dari Signifikansi</strong><br>
+Karena hipotesis alternatif kita <strong>tidak berarah</strong>, ini merupakan <strong>uji dua ekor</strong> (<em>two-tailed</em>). Tingkat kepercayaan 90% berarti tingkat signifikansi <span class="math inline">\(\alpha = 0{,}10\)</span>, sehingga masing-masing ujung kurva memuat luas <span class="math inline">\(\alpha/2 = 0{,}05\)</span>.</p></li>
+<li><p><strong>Mencari Nilai Titik Kritis</strong><br>
+Berdasarkan tabel distribusi normal standar dengan <span class="math inline">\(\alpha/2 = 0{,}05\)</span>:</p>
+<p><span class="math display">\[Z_{kritis} = \pm 1{,}645\]</span></p></li>
+<li><p><strong>Mencari Nilai Statistik Uji</strong><br>
+Terlebih dahulu kita hitung proporsi masing-masing sampel dan proporsi gabungannya (<a href="#eq-proporsi-gabungan" class="quarto-xref">Persamaan&nbsp;<span>8.5</span></a>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{p}_1 &amp;= \frac{260}{428} \approx 0{,}607 \\
+\hat{p}_2 &amp;= \frac{230}{394} \approx 0{,}584 \\
+\hat{p}   &amp;= \frac{260 + 230}{428 + 394} = \frac{490}{822} \approx 0{,}596
+\end{aligned}
+\]</span></p>
+<p>Kemudian kita hitung nilai statistik ujinya (<a href="#eq-statistik-uji-proporsi-dua-populasi" class="quarto-xref">Persamaan&nbsp;<span>8.4</span></a>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+Z_{hitung} &amp;= \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\dfrac{1}{N_1} + \dfrac{1}{N_2}\right)}} \\
+           &amp;= \frac{0{,}607 - 0{,}584}{\sqrt{0{,}596 \times 0{,}404 \times \left(\dfrac{1}{428} + \dfrac{1}{394}\right)}} \\
+           &amp;= \frac{0{,}023}{\sqrt{0{,}2408 \times 0{,}00487}} \\
+           &amp;= \frac{0{,}023}{\sqrt{0{,}001173}} \\
+           &amp;= \frac{0{,}023}{0{,}0343} \\
+           &amp;\approx 0{,}69
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>Membandingkan Nilai Statistik Uji dan Titik Kritis</strong><br>
+Nilai <span class="math inline">\(Z_{hitung} \approx 0{,}69\)</span> berada <strong>di antara <span class="math inline">\(-1{,}645\)</span> dan <span class="math inline">\(+1{,}645\)</span></strong>, sehingga ia <strong>tidak jatuh ke dalam wilayah kritis</strong> di kedua ujung kurva.</p></li>
+<li><p><strong>Menarik Kesimpulan dan Memaknai Hasil</strong><br>
+Karena statistik uji tidak berada di dalam wilayah kritis, keputusan kita adalah <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>. Artinya, data yang tersedia <strong>belum cukup untuk membuktikan</strong> adanya perbedaan yang signifikan antara proporsi pengguna sepeda motor mahasiswa ITERA dan UNILA pada tingkat kepercayaan 90%.</p>
+<p><strong>Interpretasi ke dalam bidang PWK:</strong> meskipun proporsi pengguna sepeda motor di ITERA (≈60,7%) tampak lebih tinggi dari UNILA (≈58,4%), selisih tersebut tidak cukup signifikan secara statistik. Ini menunjukkan bahwa <strong>budaya penggunaan kendaraan bermotor pribadi cenderung serupa</strong> di kedua kampus. Dalam konteks perencanaan transportasi, hal ini mengindikasikan bahwa intervensi kebijakan untuk mendorong moda transportasi alternatif — seperti angkutan umum atau sepeda — kemungkinan perlu diformulasikan secara bersamaan untuk kedua kawasan kampus tersebut.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-uji-hipotesis-dua-populasi-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-uji-hipotesis-dua-populasi-1">Soal Latihan 8.1</h3>
+<div id="latihan-uji-hipotesis-dua-populasi-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 8.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Gilang ingin mengetahui apakah selisih rata-rata usia antara seluruh Dosen dengan Tenaga Kependidikan di ITERA sama dengan 1 tahun atau sebenarnya lebih. Dari 73 sampel Dosen, Gilang mendapatkan rata-rata usianya yaitu 30 tahun, sementara dari 69 sampel Tenaga Kependidikan, rata-rata usianya 29 tahun. Simpangan baku sampel Dosen dan Tenaga Kependidikan yang didapatkan Gilang adalah 2,9 tahun dan 2,5 tahun secara berturut-turut. Dengan galat 10%, bantulah Gilang menganalisis hipotesis tersebut. <span class="capaian">STP-7.1</span></li>
+<li>Masih dari data yang sama, Gilang juga ingin mengetahui apakah proporsi Dosen yang sudah menikah di ITERA <strong>lebih besar</strong> dari proporsi Tenaga Kependidikan yang sudah menikah. Dari 73 sampel Dosen, sebanyak 54 orang sudah menikah, sementara dari 69 sampel Tenaga Kependidikan, sebanyak 38 orang sudah menikah. Dengan tingkat kepercayaan 95%, bantulah Gilang menganalisis hipotesis tersebut. <span class="capaian">STP-7.1</span></li>
+</ol>
+<p>Untuk kedua nomor:</p>
+<ol type="a">
+<li>Nyatakan formulasi hipotesis kosong dan alternatifnya</li>
+<li>Gambarkan distribusi statistiknya untuk menampilkan wilayah dan titik kritis</li>
+<li>Hitung nilai statistik uji. Gambarkan juga dalam distribusi statistik pada poin b.</li>
+<li>Tuliskan keputusan pemilihan hipotesis dan interpretasikan hasilnya.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="uji-hipotesis-parameter-dua-populasi-berpasangan" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="uji-hipotesis-parameter-dua-populasi-berpasangan"><span class="header-section-number">8.4</span> Uji Hipotesis Parameter Dua Populasi Berpasangan</h2>
+<p>Kasus dua populasi berpasangan merujuk pada kondisi di mana terdapat <strong>dua populasi yang sama dan saling berkaitan</strong>. Kedua populasi ini sebenarnya berasal dari satu populasi yang sama, tetapi diamati dalam dua kondisi yang berbeda, misalnya kondisi sebelum dan sesudah suatu intervensi kebijakan. Atau juga bisa merujuk pada dua populasi yang berbeda namun memiliki karakteristik yang sama sehingga dapat dibandingkan, misalnya membandingkan usia suami dan istri.</p>
+<p>Oleh karena populasinya berpasangan, dalam kasus ini kita <strong>hanya bisa menghitung rata-rata dari selisih variabel kedua populasi</strong> tersebut. Selisih ini biasanya disimbolkan dengan <span class="math inline">\(D\)</span> <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>.</p>
+<p>Karena kita hanya mempunyai 1 angka tunggal, maka pernyataan hipotesis dan juga perhitungan statistik ujinya sama persis teknisnya dengan uji hipotesis satu populasi:</p>
+<p><span id="eq-statistik-uji-dua-populasi-berpasangan"><span class="math display">\[
+Z_{hitung} = \frac{\bar{D} - \mu_{D_0}}{s_D / \sqrt{n}}
+\tag{8.6}\]</span></span></p>
+<p>Di mana:</p>
+<ul>
+<li><span class="math inline">\(\bar{D}\)</span> = rata-rata selisih antara dua pengamatan berpasangan</li>
+<li><span class="math inline">\(\mu_{D_0}\)</span> = nilai hipotesis rata-rata selisih (bernilai 0 pada <span class="math inline">\(H_0\)</span>)</li>
+<li><span class="math inline">\(s_D\)</span> = simpangan baku dari selisih pengamatan</li>
+<li><span class="math inline">\(n\)</span> = jumlah pasangan pengamatan</li>
+</ul>
+<section id="toc-buku-kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum">Studi Kasus 8.5: Uji Beda Biaya Perjalanan Mahasiswa Sebelum dan Sesudah Pemberlakuan Sistem Angkutan Umum Kampus</h3>
+<div id="kasus-uji-beda-biaya-perjalanan-mahasiswa-sebelum" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.5: Uji Beda Biaya Perjalanan Mahasiswa Sebelum dan Sesudah Pemberlakuan Sistem Angkutan Umum Kampus
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pihak pengelola kampus ingin mengevaluasi efektivitas sistem angkutan umum kampus yang baru diluncurkan dalam menekan biaya transportasi harian mahasiswa. Untuk itu, dilakukan pengambilan data terhadap 35 mahasiswa mengenai biaya perjalanan harian mereka sebelum dan sesudah sistem tersebut beroperasi.</p>
+<p>Dari hasil survei, diperoleh rata-rata selisih penurunan biaya perjalanan (<span class="math inline">\(\bar{D}\)</span>) sebesar Rp5.300,00 dengan simpangan baku selisih (<span class="math inline">\(s_D\)</span>) sebesar Rp1.800,00. Dengan menggunakan <strong>tingkat kepercayaan 95%</strong>, apakah kita dapat menyimpulkan bahwa terdapat perbedaan biaya perjalanan yang signifikan akibat adanya sistem angkutan umum tersebut?</p>
+<p><strong>Jawaban:</strong></p>
+<p>Kita menjalankan langkah-langkah pengujian hipotesis dua populasi berpasangan:</p>
+<ol type="a">
+<li><p><strong>Menyatakan Asumsi Awal</strong><br>
+Data yang digunakan adalah <strong>berpasangan</strong> karena berasal dari subjek yang sama (35 mahasiswa yang sama) pada dua kondisi waktu yang berbeda. Diasumsikan selisih biaya perjalanan berdistribusi normal dengan ukuran sampel <span class="math inline">\(n = 35\)</span> yang mencukupi untuk pendekatan distribusi normal.</p></li>
+<li><p><strong>Menetapkan Hipotesis Kosong dan Alternatif (<span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>)</strong><br>
+Kita ingin menguji apakah terdapat perbedaan yang signifikan:</p>
+<ul>
+<li><strong>Hipotesis Kosong</strong> (<span class="math inline">\(H_0: \mu_D = 0\)</span>): Tidak terdapat perbedaan rata-rata biaya perjalanan mahasiswa antara sebelum dan sesudah adanya angkutan umum.</li>
+<li><strong>Hipotesis Alternatif</strong> (<span class="math inline">\(H_1: \mu_D \ne 0\)</span>): Terdapat perbedaan rata-rata biaya perjalanan mahasiswa antara sebelum dan sesudah adanya angkutan umum.</li>
+</ul></li>
+<li><p><strong>Menetapkan Wilayah Kritis dari Signifikansi</strong><br>
+Tingkat kepercayaan 95% berarti tingkat signifikansi <span class="math inline">\(\alpha = 0,05\)</span>. Karena uji dua ekor, maka wilayah penolakan berada di kedua ujung kurva dengan luas masing-masing <span class="math inline">\(\alpha/2 = 0,025\)</span>.</p></li>
+<li><p><strong>Mencari Nilai Titik Kritis</strong><br>
+Berdasarkan tabel distribusi normal standar (<span class="math inline">\(Z\)</span>):</p>
+<p><span class="math display">\[Z_{kritis} = \pm 1,96\]</span></p></li>
+<li><p><strong>Mencari Nilai Statistik Uji</strong><br>
+Kita menghitung nilai statistik uji <span class="math inline">\(Z_{hitung}\)</span> untuk data berpasangan:</p>
+<p><span id="eq-z-hitung-biaya-perjalanan"><span class="math display">\[
+\begin{aligned}
+Z_{hitung} &amp;= \frac{\bar{D} - \mu_{D_0}}{s_D / \sqrt{n}} \\
+           &amp;= \frac{5.300 - 0}{1.800 / \sqrt{35}} \\
+           &amp;= \frac{5.300}{1.800 / 5{,}916} \\
+           &amp;= \frac{5.300}{304{,}26} \\
+           &amp;\approx 17{,}42
+\end{aligned}
+\tag{8.7}\]</span></span></p></li>
+<li><p><strong>Membandingkan Nilai Statistik Uji dan Titik Kritis</strong><br>
+Nilai <span class="math inline">\(Z_{hitung} \approx 17{,}42\)</span> jauh lebih besar daripada <span class="math inline">\(+1,96\)</span>, sehingga statistik uji <strong>jatuh di dalam wilayah kritis</strong> sebelah kanan.</p></li>
+<li><p><strong>Menarik Kesimpulan dan Memaknai Hasil</strong><br>
+Karena statistik uji berada di wilayah kritis, maka kita <strong>menolak <span class="math inline">\(H_0\)</span></strong>. Ini berarti terdapat bukti statistik yang sangat kuat untuk menyatakan bahwa ada perbedaan biaya perjalanan mahasiswa yang signifikan setelah pemberlakuan sistem angkutan umum kampus.</p></li>
+</ol>
+<p><strong>Interpretasi ke dalam bidang PWK:</strong> Penurunan biaya perjalanan yang signifikan menunjukkan bahwa penyediaan infrastruktur transportasi umum yang terintegrasi di kawasan pendidikan efektif dalam meningkatkan efisiensi ekonomi bagi pengguna. Dalam perencanaan wilayah, keberhasilan ini dapat menjadi dasar untuk memperluas jangkauan layanan angkutan umum guna mendorong pergeseran moda (<em>modal shift</em>) dari kendaraan pribadi ke transportasi publik yang lebih berkelanjutan.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-uji-hipotesis-dua-populasi-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-uji-hipotesis-dua-populasi-2">Soal Latihan 8.2</h3>
+<div id="latihan-uji-hipotesis-dua-populasi-2" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 8.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kampus ITERA melakukan penilaian terhadap Program Bus Kampus, khusus untuk segmen pegawai dan Tenaga Kependidikan (Tendik). Sebanyak 120 orang pegawai dipilih secara acak dan diamati beberapa bulan sebelum dan setelah program berjalan. Hasilnya, rata-rata selisih biaya perjalanan harian (sesudah dikurangi sebelum) yang diperoleh adalah <span class="math inline">\(-\)</span>Rp250.000 dengan simpangan baku Rp120.000. Dengan galat 10%, buktikanlah apakah selisih tersebut signifikan secara statistik. <span class="capaian">STP-7.1</span></p>
+<ol type="a">
+<li>Nyatakan hipotesis nol dan hipotesis alternatif.</li>
+<li>Gambarkan distribusi statistiknya untuk menampilkan wilayah dan titik kritis.</li>
+<li>Hitung nilai statistik uji. Gambarkan juga dalam distribusi statistik pada poin b.</li>
+<li>Tuliskan keputusan pemilihan hipotesis dan interpretasikan hasilnya.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="uji-hipotesis-parameter-lebih-dari-dua-populasi" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="uji-hipotesis-parameter-lebih-dari-dua-populasi"><span class="header-section-number">8.5</span> Uji Hipotesis Parameter Lebih dari Dua Populasi</h2>
+<p>Selanjutnya, untuk kasus lebih dari dua populasi, konsep dasarnya <strong>sama seperti pada kasus dua populasi yang tidak saling berhubungan (independen)</strong>. Perbedaannya terletak pada <strong>jumlah populasi yang dibandingkan, yaitu lebih dari dua</strong> dan <strong>parameter yang dapat diujikan hanyalah rata-rata</strong>.</p>
+<p>Selain itu, dalam pengujian ini tidak ada istilah “bentuk hipotesis alternatif”, karena bentuk hipotesis alternatif dalam pengujian ini hanyalah “ada perbedaan”.</p>
+<section id="konsep-analysis-of-variance-anova" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="konsep-analysis-of-variance-anova"><span class="header-section-number">8.5.1</span> Konsep <em>Analysis of Variance</em> (ANOVA)</h3>
+<p>Pengujian hipotesis parameter lebih dari dua populasi menggunakan teknik yang disebut <strong>ANOVA (<em>Analysis of Variance</em>)</strong>. ANOVA merupakan metode statistik inferensial yang dirancang khusus <strong>untuk membandingkan rata-rata dari lebih dari dua populasi atau kelompok</strong>.</p>
+<p>Teknik ini digunakan untuk menentukan, berdasarkan satu variabel metrik (interval-rasio), apakah sampel-sampel berasal dari populasi yang memiliki rata-rata yang sama.</p>
+<p>Secara konsep, ANOVA membandingkan <strong>variasi antar kelompok</strong> (<em>between-group variance</em>) dengan <strong>variasi di dalam kelompok</strong> (<em>within-group variance</em>) untuk menilai apakah perbedaan rata-rata yang muncul bersifat signifikan secara statistik atau hanya terjadi karena faktor kebetulan (<em>random error</em>).</p>
+</section>
+<section id="sec-hipotesis-kosong-alternatif-anova" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="sec-hipotesis-kosong-alternatif-anova"><span class="header-section-number">8.5.2</span> Hipotesis Kosong dan Alternatif ANOVA</h3>
+<p>Bentuk hipotesis kosong dari uji hipoteis parameter lebih dari dua populasi adalah “tidak ada perbedaan rata-rata dalam populasi-populasi yang dibandingkan”.</p>
+<p><span class="math display">\[
+H_0: \mu_A = \mu_B = \mu_C = ...
+\]</span></p>
+<p>Sementara itu, bentuk hipotesis alternatifnya hanyalah <strong>“salah satu atau lebih dari dua populasi memiliki rata-rata yang berbeda”</strong>. Hal ini mengakibatkan tidak ada bentuk pernyataan hipotesis alternatif yang spesifik.</p>
+</section>
+<section id="langkah-pengujian-hipotesis-dengan-anova" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="langkah-pengujian-hipotesis-dengan-anova"><span class="header-section-number">8.5.3</span> Langkah Pengujian Hipotesis dengan ANOVA</h3>
+<p>Langkah-langkah pengujian hipotesis menggunakan prosedur ANOVA akan dijelaskan sebagai berikut.</p>
+<section id="menyatakan-asumsi-awal" class="level4" data-number="8.5.3.1">
+<h4 data-number="8.5.3.1" class="anchored" data-anchor-id="menyatakan-asumsi-awal"><span class="header-section-number">8.5.3.1</span> Menyatakan Asumsi Awal</h4>
+<p>Agar prosedur ANOVA dapat dilakukan, terdapat beberapa asumsi yang harus dipenuhi <span class="citation" data-cites="healey2021statistics devaus2014surveys">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>; <a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>)</span>, di antaranya</p>
+<ol type="a">
+<li>Sampel harus acak dan independen satu sama lain;</li>
+<li>Tingkat pengukuran variabel yang diuji adalah interval-rasio;</li>
+<li>Data terdistribusi normal. Pada dasarnya, ANOVA toleran terhadap beberapa pelanggaran, tetapi keberadaan <em>outlier</em> yang parah akan mengganggu hasil analisis sehingga akan lebih baik jika asumsi ini terpenuhi;</li>
+<li>Variansi kelompok harus kira-kira sama untuk semua populasi.</li>
+</ol>
+</section>
+<section id="merumuskan-hipotesis-kosong-dan-alternatif" class="level4" data-number="8.5.3.2">
+<h4 data-number="8.5.3.2" class="anchored" data-anchor-id="merumuskan-hipotesis-kosong-dan-alternatif"><span class="header-section-number">8.5.3.2</span> Merumuskan Hipotesis Kosong dan Alternatif</h4>
+<p>Pada dasarnya, hipotesis dalam prosedur ANOVA memiliki bentuk yang seragam. Peneliti hanya perlu menyesuaikan notasinya sesuai dengan konteks atau kebutuhan penelitian yang dilakukan. Adapun bentuk matematis dari hipotesis dalam analisis ANOVA telah dijelaskan dalam subbab <a href="#sec-hipotesis-kosong-alternatif-anova" class="quarto-xref"><span>Bagian 8.5.2</span></a>.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-uji-anova-biaya-perjalanan-tiga-kampus" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-anova-biaya-perjalanan-tiga-kampus">Studi Kasus 8.6: Uji ANOVA Biaya Perjalanan Tiga Kampus</h3>
+<div id="kasus-uji-anova-biaya-perjalanan-tiga-kampus" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.6: Uji ANOVA Biaya Perjalanan Tiga Kampus
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dinas Perhubungan melakukan survei biaya perjalanan per bulan (dalam ribu rupiah) dari mahasiswa di tiga kampus yang ada di Bandar Lampung: UIN RIL, UNILA, dan UBL. Ringkasan datanya dihimpun dalam metrik berikut:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Kampus</th>
+<th>Ukuran Sampel</th>
+<th>Rata-rata (ribu rupiah)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UINRIL</td>
+<td>400</td>
+<td>39,33</td>
+</tr>
+<tr class="even">
+<td>UNILA</td>
+<td>394</td>
+<td>74,00</td>
+</tr>
+<tr class="odd">
+<td>UBL</td>
+<td>378</td>
+<td>99,18</td>
+</tr>
+<tr class="even">
+<td>Tiga kampus</td>
+<td>1.172</td>
+<td>70,29</td>
+</tr>
+</tbody>
+</table>
+<p>Dengan tingkat signifikansi sebesar 5%, apakah perbedaan rata-rata biaya perjalanan di antara ketiga kampus tersebut nyata secara statistik?</p>
+<p><strong>Jawaban:</strong></p>
+<ol type="a">
+<li><p><strong>Menyatakan Asumsi Awal</strong><br>
+Setiap subjek beserta catatan biayanya dipilah ke dalam sampel pengamatan secara acak dari ketiga kampus tanpa saling mencampuri observasi lainnya (<strong>independen</strong>). Objek yang diteliti, yaitu biaya, berderajat numerik (<strong>interval-rasio</strong>). Mengingat besaran cakupan seluruh sampel melintasi rekomendasi kenormalan (&gt;100), sebaran statistik diyakini memadai asumsi berdistribusi <strong>normal</strong>. Disertai pula asusmi kesetaraan disparitas keberagaman nilainya di rentang proporsi populasi (<strong>homogenitas varians</strong>).</p></li>
+<li><p><strong>Menetapkan Hipotesis Kosong dan Alternatif (<span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>)</strong></p>
+<ul>
+<li><strong>Hipotesis Kosong</strong> (<span class="math inline">\(H_0: \mu_{UIN} = \mu_{UNILA} = \mu_{UBL}\)</span>): Tidak terdapat perbedaan signifikan dalam parameter rata-rata rasio biaya perjalanan populasi mahasiswa di ketiga kampus tersebut.</li>
+<li><strong>Hipotesis Alternatif</strong> (<span class="math inline">\(H_1\)</span>): Terdapat setidaknya kelompok dari salah satu kampus yang rata-rata biaya perjalanannya berlainan dibandingkan yang lain.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</div>
+<section id="menentukan-wilayah-dan-titik-kritis" class="level4" data-number="8.5.3.3">
+<h4 data-number="8.5.3.3" class="anchored" data-anchor-id="menentukan-wilayah-dan-titik-kritis"><span class="header-section-number">8.5.3.3</span> Menentukan Wilayah dan Titik Kritis</h4>
+<p>Dalam prosedur ANOVA, distribusi sampling yang digunakan adalah <strong>distribusi F</strong>. Distribusi ini memungkinkan peneliti untuk menguji hipotesis kosong (<span class="math inline">\(H_0\)</span>) mengenai <em>ada tidaknya perbedaan rata-rata di antara dua kelompok atau lebih</em>.</p>
+<p>Bentuk distribusi F bersifat asimetris (miring ke kanan) dan nilainya selalu positif (<a href="#fig-distribusi-f" class="quarto-xref">Gambar&nbsp;<span>8.4</span></a>). Hal ini karena nilai F diperoleh dari <strong>perbandingan antara dua parameter penting</strong>, yaitu <strong>variansi antar kelompok</strong> (<em>between groups</em>) dan <strong>variansi dalam kelompok</strong> (<em>within groups</em>).</p>
+<p><span id="eq-rumus-dasar-f"><span class="math display">\[
+F = \frac{Variansi\ Antar\ Kelompok}{Variansi\ Dalam\ Kelompok}
+\tag{8.8}\]</span></span></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-distribusi-f" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distribusi-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-uji-hipotesis-dua-populasi_files/figure-html/fig-distribusi-f-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distribusi-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;8.4: Bentuk Distribusi F dan Wilayah Kritisnya
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Makna nilai <span class="math inline">\(F\)</span> yang besar menunjukkan bahwa perbedaan rata-rata antarkelompok signifikan secara statistik, sedangkan nilai <span class="math inline">\(F\)</span> yang mendekati 1 menunjukkan bahwa perbedaan antarkelompok cenderung terjadi karena kebetulan.</p>
+<p>Menentukan <span class="math inline">\(F_{kritis}\)</span> dan wilayah kritis pada ANOVA membutuhkan 3 parameter penting: <strong>derajat kebebasan di dalam kelompok</strong> (<em>degree of freedom within group</em>, <span class="math inline">\(dfw\)</span>), <strong>derajat kebebasan di antara kelompok</strong> (<em>degree of freedom between group</em>, <span class="math inline">\(dfb\)</span>), dan <strong>tingkat signifikansi</strong> (<span class="math inline">\(\alpha\)</span>) sebagai <strong>wilayah kritis</strong>. Ketiga parameter tersebut menjadi penentu nilai <span class="math inline">\(F_{kritis}\)</span> dari <strong>tabel distribusi F</strong>.</p>
+<p>Nilai <span class="math inline">\(\alpha\)</span> menjadi variasi tabel, sementara itu di setiap tabel kita menentukan nilai <span class="math inline">\(F_{kritis}\)</span> berdasarkan nilai <strong><span class="math inline">\(dfw\)</span></strong> yang bertindak sebagai <strong>baris</strong> dan <strong><span class="math inline">\(dfb\)</span></strong> yang bertindak sebagai <strong>kolom</strong>.</p>
+<p>Tabel tersebut dapat kita lihat pada <a href="90-lampiran-tabel-statistik.html#tbl-distribusi-f-5persen-lampiran" class="quarto-xref">Tabel&nbsp;<span>A.5</span></a> untuk <span class="math inline">\(\alpha = 5\%\)</span> dan <a href="90-lampiran-tabel-statistik.html#tbl-distribusi-f-10persen" class="quarto-xref">Tabel&nbsp;<span>A.4</span></a> untuk <span class="math inline">\(\alpha = 10\%\)</span> di bagian Lampiran.</p>
+</section>
+<section id="menghitung-statistik-uji" class="level4" data-number="8.5.3.4">
+<h4 data-number="8.5.3.4" class="anchored" data-anchor-id="menghitung-statistik-uji"><span class="header-section-number">8.5.3.4</span> Menghitung Statistik Uji</h4>
+<p>Perhitungan statistik uji, dalam hal ini adalah nilai F dihitung dengan <a href="#eq-rumus-f-anova" class="quarto-xref">Persamaan&nbsp;<span>8.9</span></a> berikut yang merupakan penjabaran dari <a href="#eq-rumus-dasar-f" class="quarto-xref">Persamaan&nbsp;<span>8.8</span></a>.</p>
+<p><span id="eq-rumus-f-anova"><span class="math display">\[
+F = \frac{MSB}{MSW}
+\tag{8.9}\]</span></span></p>
+<p>Di mana <span class="math inline">\(MSB\)</span> adalah <em>Mean Square Between</em> atau variansi antar kelompok, dan <span class="math inline">\(MSW\)</span> adalah <em>Mean Square Within</em> atau variansi dalam kelompok.</p>
+<ul>
+<li><p>Untuk menghitung <span class="math inline">\(MSB\)</span> sendiri kita menggunakan persamaan berikut</p>
+<p><span id="eq-rumus-msb-anova"><span class="math display">\[
+MSB = \frac{SSB}{dfb}
+\tag{8.10}\]</span></span></p>
+<p><span class="math inline">\(SSB\)</span> sendiri kita hitung dengan persamaan berikut</p>
+<p><span id="eq-rumus-ssb-anova"><span class="math display">\[
+SSB = \sum_{i=1}^{k} n_i (\bar{x}_i - \bar{x})^2
+\tag{8.11}\]</span></span></p>
+<p>dengan</p>
+<ul>
+<li><span class="math inline">\(n_i\)</span> adalah ukuran sampel dari populasi ke-<span class="math inline">\(i\)</span></li>
+<li><span class="math inline">\(\bar{x}_i\)</span> adalah rata-rata sampel dari populasi ke-<span class="math inline">\(i\)</span></li>
+<li><span class="math inline">\(\bar{x}\)</span> adalah rata-rata gabungan sampel dari keseluruhan populasi</li>
+</ul></li>
+<li><p>Untuk menghitung <span class="math inline">\(MSW\)</span> kita menggunakan persamaan berikut</p>
+<p><span id="eq-rumus-msw-anova"><span class="math display">\[
+MSW = \frac{SSW}{dfw}
+\tag{8.12}\]</span></span></p>
+<p>Dalam prosedur ANOVA, variasi total dari seluruh skor dibagi menjadi dua komponen utama: variasi <strong>di dalam</strong> kelompok (<span class="math inline">\(SSW\)</span>) dan variasi <strong>antar</strong> kelompok (<span class="math inline">\(SSB\)</span>). Jika keduanya dijumlahkan, kita mendapatkan nilai variasi total (<em>Total Sum of Squares</em>, <span class="math inline">\(SST\)</span>) yang dinyatakan sebagai</p>
+<p><span id="eq-rumus-sst-anova"><span class="math display">\[
+SST = SSB + SSW
+\tag{8.13}\]</span></span></p>
+<p>sehingga <span class="math inline">\(SSW\)</span> dapat diperoleh dengan</p>
+<p><span id="eq-rumus-ssw-anova"><span class="math display">\[
+SSW = SST - SSB
+\tag{8.14}\]</span></span></p>
+<p><span class="math inline">\(SST\)</span> sendiri terlebih dahulu dihitung dengan persamaan</p>
+<p><span id="eq-rumus-sst-detail-anova"><span class="math display">\[
+SST = \sum x^2 - N\bar{x}^2
+\tag{8.15}\]</span></span></p>
+<p>dengan</p>
+<ul>
+<li><span class="math inline">\(\sum x^2\)</span> adalah jumlah dari kuadrat masing-masing skor observasi</li>
+<li><span class="math inline">\(N\)</span> adalah jumlah total observasi dari seluruh kelompok</li>
+<li><span class="math inline">\(\bar{x}\)</span> adalah rata-rata gabungan dari seluruh skor (<em>grand mean</em>)</li>
+</ul>
+<p><strong>Langkah-langkah menghitung SSW:</strong></p>
+<ol type="1">
+<li><p><em>Menghitung <span class="math inline">\(SST\)</span></em>: Kuadratkan setiap skor secara individual, lalu jumlahkan seluruh hasilnya untuk mendapatkan <span class="math inline">\(\sum x^2\)</span>. Selanjutnya, kuadratkan <em>grand mean</em> <span class="math inline">\(\bar{x}\)</span> dan kalikan dengan jumlah total observasi <span class="math inline">\(N\)</span>. Kurangkan hasil perkalian tersebut dari <span class="math inline">\(\sum x^2\)</span> untuk mendapatkan nilai <span class="math inline">\(SST\)</span>.</p></li>
+<li><p><em>Menghitung <span class="math inline">\(SSB\)</span></em>: Untuk setiap kelompok ke-<span class="math inline">\(i\)</span>, hitung selisih antara rata-rata kelompok <span class="math inline">\(\bar{x}_i\)</span> dan <em>grand mean</em> <span class="math inline">\(\bar{x}\)</span>, lalu kuadratkan. Kalikan deviasi yang telah dikuadratkan tersebut dengan jumlah sampel kelompok <span class="math inline">\(n_i\)</span>. Jumlahkan hasil perkalian dari seluruh kelompok untuk mendapatkan nilai <span class="math inline">\(SSB\)</span> (<a href="#eq-rumus-ssb-anova" class="quarto-xref">Persamaan&nbsp;<span>8.11</span></a>).</p></li>
+<li><p><em>Menghitung <span class="math inline">\(SSW\)</span></em>: Kurangkan nilai <span class="math inline">\(SSB\)</span> dari nilai <span class="math inline">\(SST\)</span>. Selisih inilah yang merupakan nilai <span class="math inline">\(SSW\)</span> (<a href="#eq-rumus-ssw-anova" class="quarto-xref">Persamaan&nbsp;<span>8.14</span></a>).</p></li>
+</ol></li>
+</ul>
+</section>
+<section id="menarik-kesimpulan" class="level4" data-number="8.5.3.5">
+<h4 data-number="8.5.3.5" class="anchored" data-anchor-id="menarik-kesimpulan"><span class="header-section-number">8.5.3.5</span> Menarik Kesimpulan</h4>
+<p>Penarikan kesimpulan dilakukan dengan membandingkan nilai statistik uji, yaitu nilai <span class="math inline">\(F\)</span> hasil perhitungan (<span class="math inline">\(F_{uji}\)</span>) terhadap nilai <span class="math inline">\(F_{kritis}\)</span> dari tabel. <span class="math inline">\(H_0\)</span> akan <strong>ditolak</strong> apabila nilai <strong><span class="math inline">\(F_{uji}\)</span> lebih besar dari nilai <span class="math inline">\(F_{kritis}\)</span></strong> atau <span class="math inline">\(F_{uji} &gt; F_{kritis}\)</span>, sementara apabila nilai <strong><span class="math inline">\(F_{uji} &lt; F_{kritis}\)</span></strong>, maka hasil pengujian <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>.</p>
+<p>Jika kita menggunakan pendekatan <em>p-value</em> yang digunakan di banyak perangkat lunak statistik seperti bahasa R atau SPSS, <em>p-value</em> &lt; signifikansi (<span class="math inline">\(\alpha\)</span>) berarti kita menolak <span class="math inline">\(H_0\)</span>, sementara jika <em>p-value</em> &gt; signifikansi (<span class="math inline">\(\alpha\)</span>) maka kita gagal menolak <span class="math inline">\(H_0\)</span>.</p>
+</section>
+</section>
+<section id="toc-buku-kasus-lanjutan-studi-kasus-uji-anova-biaya" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-lanjutan-studi-kasus-uji-anova-biaya">Studi Kasus 8.7: Lanjutan Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus</h3>
+<div id="kasus-lanjutan-studi-kasus-uji-anova-biaya" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 8.7: Lanjutan Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah menyatakan asumsi dan merumuskan hipotesis, langkah selanjutnya adalah menguji hipotesis tersebut dengan membandingkan <span class="math inline">\(F_{kritis}\)</span> atau <span class="math inline">\(F_{tabel}\)</span> dengan <span class="math inline">\(F_{hitung}\)</span> yang dilakukan sebagai berikut.</p>
+<ol start="3" type="a">
+<li><p><strong>Menetapkan Wilayah Kritis dan Titik Kritis</strong><br>
+Wilayah kritis kita adalah nilai <span class="math inline">\(\alpha\)</span> yang digunakan untuk pengujian, yakni 5%. Untuk mencari titik kritisnya, maka kita harus menggunakan Tabel <span class="math inline">\(F\)</span> dengan <span class="math inline">\(\alpha = 5\%\)</span>. Untuk menentukan titik kritisnya, kita menggunakan dua besaran derajat kebebasan <span class="math inline">\(dfb\)</span> dan <span class="math inline">\(dfw\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+dfb &amp;= K - 1 \\
+    &amp;= 3 - 1 \\
+    &amp;= 2 \\
+dfw &amp;= N - K \\
+    &amp;= 1.172 - 3 \\
+    &amp;= 1.169
+\end{aligned}
+\]</span></p>
+<p>Oleh karena nilai <span class="math inline">\(dfw\)</span> sangat besar, kita menggunakan angka tak hingga (<span class="math inline">\(\infty\)</span>). Dari nilai <span class="math inline">\(dfb\)</span> yang menjadi kolom dan <span class="math inline">\(dfw\)</span> yang menjadi baris, kita mendapatkan titik kritis kita sebesar 3,00.</p></li>
+<li><p><strong>Menghitung Statistik Uji</strong> Menghitung nilai <span class="math inline">\(F_{hitung}\)</span> (<a href="#eq-rumus-f-anova" class="quarto-xref">Persamaan&nbsp;<span>8.9</span></a>) memerlukan nilai <span class="math inline">\(MSB\)</span> dan <span class="math inline">\(MSW\)</span>. Nilai <span class="math inline">\(MSB\)</span> dan <span class="math inline">\(MSW\)</span> dihitung dengan <a href="#eq-rumus-msb-anova" class="quarto-xref">Persamaan&nbsp;<span>8.10</span></a> dan <a href="#eq-rumus-msw-anova" class="quarto-xref">Persamaan&nbsp;<span>8.12</span></a> yang dihasilkan dari nilai <span class="math inline">\(SSB\)</span> dan <span class="math inline">\(SSW\)</span> (<a href="#eq-rumus-ssb-anova" class="quarto-xref">Persamaan&nbsp;<span>8.11</span></a> dan <a href="#eq-rumus-ssw-anova" class="quarto-xref">Persamaan&nbsp;<span>8.14</span></a>).</p>
+<ul>
+<li><p><strong>Nilai Total Variasi (<span class="math inline">\(SST\)</span>)</strong>: Variansi ditelaah pada setiap individu responden untuk dikurangkan terhadap <em>grand mean</em> yang diketahui sebesar 70,29. Mengutip 5 nilai sampel pertama (diketahui berasal dari UNILA: 150, 150, 25, 25, 25), kita menghitung SST sesuai <a href="#eq-rumus-sst-anova" class="quarto-xref">Persamaan&nbsp;<span>8.13</span></a>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(x_i^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>150</td>
+<td>22.500</td>
+</tr>
+<tr class="even">
+<td>150</td>
+<td>22.500</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>625</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>625</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>625</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\dots\)</span></td>
+<td><span class="math inline">\(\dots\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\begin{aligned}
+\sum x_i^2 &amp;= 22.500 + 22.500 + 625 + 625 + 625 + \dots = 11.205.372 \\
+SST &amp;= \sum x_i^2 - N\bar{x}^2 \\
+&amp;= 11.205.372 - 1.172(70,29)^2 \\
+&amp;\approx \mathbf{5.414.663}
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>Nilai Variasi Antar-Kelompok (<span class="math inline">\(SSB\)</span>)</strong>: Variansi ini mengukur seberapa jauh perbedaan rata-rata tiap kampus (<span class="math inline">\(\bar{x}_j\)</span>) terhadap rata-rata gabungan keseluruhannya (<em>grand mean</em>). Karena jumlah sampel kita sangat banyak, perhitungannya bisa dipersingkat. Kita cukup mencari selisih rata-rata tiap kampus dengan <em>grand mean</em>, mengkuadratkannya, lalu mengalikannya dengan jumlah sampel di kampus tersebut (<span class="math inline">\(n_j\)</span>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 4%">
+<col style="width: 10%">
+<col style="width: 22%">
+<col style="width: 24%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kampus (<span class="math inline">\(j\)</span>)</th>
+<th><span class="math inline">\(n_j\)</span></th>
+<th><span class="math inline">\(\bar{x}_j\)</span></th>
+<th><span class="math inline">\((\bar{x}_j - \bar{x})\)</span></th>
+<th><span class="math inline">\((\bar{x}_j - \bar{x})^2\)</span></th>
+<th><span class="math inline">\(n_j(\bar{x}_j - \bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UINRIL</td>
+<td>400</td>
+<td>39,33</td>
+<td>-30,96</td>
+<td>958,52</td>
+<td><strong>383.408,6</strong></td>
+</tr>
+<tr class="even">
+<td>UNILA</td>
+<td>394</td>
+<td>74,00</td>
+<td>3,71</td>
+<td>13,76</td>
+<td><strong>5.423,1</strong></td>
+</tr>
+<tr class="odd">
+<td>UBL</td>
+<td>378</td>
+<td>99,18</td>
+<td>28,89</td>
+<td>834,63</td>
+<td><strong>315.490,9</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\begin{aligned}
+SSB &amp;= \sum n_j(\bar{x}_j - \bar{x})^2 \\
+&amp;= 383.408{,}6 + 5.423{,}1 + 315.490{,}9 \\
+&amp;= \mathbf{704.322{,}6} \approx \mathbf{704.352{,}5}
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>Nilai Variasi Dalam-Kelompok (<span class="math inline">\(SSW\)</span>)</strong>: Nilai ini mewakili variasi alami yang memang terjadi di dalam observasi masing-masing kelompok kampus. Alih-alih menghitung rumusnya dari awal satu per satu, kita bisa memanfaatkan sifat penjumlahan komponen variasi secara langsung. Kita cukup mengurangkan variasi total (<span class="math inline">\(SST\)</span>) dengan variasi antar-kelompok (<span class="math inline">\(SSB\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+SSW &amp;= SST - SSB \\
+    &amp;= 5.414.663 - 704.352{,}5 \\
+    &amp;= \mathbf{4.710.310{,}5}
+\end{aligned}
+\]</span></p>
+<p>Nilai variasi <span class="math inline">\(SSB\)</span> dan <span class="math inline">\(SSW\)</span> yang baru saja kita dapatkan belum bisa dibandingkan secara langsung. Kita harus menstandarkannya terlebih dahulu dengan membaginya menggunakan besaran derajat kebebasannya (<span class="math inline">\(df\)</span>) masing-masing untuk memperoleh nilai rata-rata kuadrat atau <em>Mean Square</em> (<span class="math inline">\(MSB\)</span> dan <span class="math inline">\(MSW\)</span>). Setelah itu, barulah kita bisa mendapatkan nilai <span class="math inline">\(F_{hitung}\)</span> dari pembagian antara <span class="math inline">\(MSB\)</span> dan <span class="math inline">\(MSW\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+MSB &amp;= \frac{SSB}{dfb} \\
+    &amp;= \frac{704.352{,}5}{2} \\
+    &amp;= 352.176{,}2 \\
+MSW &amp;= \frac{SSW}{dfw} \\
+    &amp;= \frac{4.710.310{,}5}{1.169} \\
+    &amp;= 4.029{,}3 \\
+F_{hitung} &amp;= \frac{MSB}{MSW} \\
+    &amp;= \frac{352.176{,}2}{4.029{,}3} \\
+    &amp;= \mathbf{87{,}4}
+\end{aligned}
+\]</span></p></li>
+</ul></li>
+<li><p><strong>Menarik Kesimpulan</strong><br>
+Nilai <span class="math inline">\(F_{hitung}\)</span> yang kita peroleh sebesar 87,4 jauh melampaui rentang nilai penerimaan wajar karena nilainya lebih besar daripada nilai <span class="math inline">\(F_{kritis}\)</span> sebesar 3,00 (<span class="math inline">\(F_{hitung} &gt; F_{kritis}\)</span>). Dengan jatuhnya nilai statistik uji ini ke dalam wilayah kritis, keputusan akhir kita adalah <strong>menolak hipotesis kosong (<span class="math inline">\(H_0\)</span>)</strong>.</p></li>
+<li><p><strong>Membahas Interpretasi</strong><br>
+Ditolaknya hipotesis kosong menunjukkan bahwa, secara komparatif statistik probabilitas, dapat disimpulkan bahwa <strong>terdapat perbedaan rata-rata biaya perjalanan yang nyata (signifikan)</strong> minimal untuk salah satu populasi mahasiswa di ketiga kampus tersebut. Asumsi netral (<span class="math inline">\(H_0\)</span>) bahwa beban pengeluaran transportasi mahasiswa sama berapapun biayanya di setiap kampus kita tolak.</p>
+<p>Secara realita di lapangan, perbedaan ini bisa menunjukkan adanya karakteristik khas dari kampus tertentu yang membuat mahasiswanya butuh biaya keseharian transportasi mobilitas lebih tinggi (misalnya terkait kepemilikan dan pilihan moda kendaraan pribadi yang lebih mahal, atau keterpencilan lokasi). Bagi instansi pemerintah dan perencana transportasi, pembuktian kesenjangan aksesibilitas ekonomi antarwilayah kampus ini dapat menjadi basis dasar analitik dalam merumuskan penyediaan infrastruktur transportasi massal, program penyediaan <em>bus school</em>, atau kebijakan tarif subsidi publik yang tepat sasaran.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-uji-hipotesis-dua-populasi-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-uji-hipotesis-dua-populasi-3">Soal Latihan 8.3</h3>
+<div id="latihan-uji-hipotesis-dua-populasi-3" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 8.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sebagai bagian dari upaya peningkatan keselamatan di lingkungan kampus, mahasiswa ITERA diwajibkan mematuhi peraturan berkendara, salah satunya adalah menggunakan helm saat mengendarai kendaraan bermotor, termasuk ketika berpindah antar gedung untuk mengikuti perkuliahan.</p>
+<p>Rektorat berhipotesis bahwa tingkat kepatuhan mahasiswa terhadap peraturan berkendara, khususnya pemakaian helm, berbeda antar tingkat perkuliahan. Untuk menguji hipotesis tersebut, dilakukan survei selama 30 hari dengan memasang kamera pengawas di beberapa ttiik strategis. Plat nomor motor setiap mahasiswa didata dan dicocokkan dengan identitas mahasiswa yang terdaftar. Algoritma pengenalan plat nomor kendaraan dan pemakaian helm dari rekaman video pun dikembangkan untuk memudahkan pendataan pelanggar. Setiap pelanggar per hari dicatat dan rata-rata jumlah pelanggar dihitung untuk setiap tingkat perkuliahan. Hasil surveinya adalah sebagai berikut</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tingkat Perkuliahan</th>
+<th>Jumlah Sampel</th>
+<th>Rata-rata Jumlah Pelanggar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tahun Pertama</td>
+<td>200</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Tahun Kedua</td>
+<td>220</td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td>Tahun Ketiga</td>
+<td>310</td>
+<td>59</td>
+</tr>
+<tr class="even">
+<td>Tahun Keempat</td>
+<td>175</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p>Dari data tersebut diperoleh SST sebesar 36.193.660 dan SSB sebesar 153.660. Dengan tingkat signifikansi 0,05 tentukan apakah hipotesis rektorat tersebut berlaku? <span class="capaian">STP-7.1</span></p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-devaus2014surveys" class="csl-entry" role="listitem">
+<span class="nocase">de Vaus, D.</span> 2014. <em>Surveys in Social Research</em>. 6th Edition. Routledge.
+</div>
+<div id="ref-healey2021statistics" class="csl-entry" role="listitem">
+Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+</div>
+<div id="ref-tjokropandojo2021pengantar" class="csl-entry" role="listitem">
+Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./07-uji-hipotesis-satu-populasi.html" class="pagination-link" aria-label="Uji Hipotesis Parameter Satu Populasi">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./10-korelasi-nominal.html" class="pagination-link" aria-label="Korelasi Antarvariabel Nominal">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

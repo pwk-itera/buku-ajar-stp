@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Korelasi Antarvariabel Metrik – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./13-regresi-sederhana.html" rel="next">
+<link href="./11-korelasi-ordinal.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-korelasi-metrik.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-korelasi-metrik" id="toc-toc-buku-capaian-korelasi-metrik" class="nav-link active" data-scroll-target="#toc-buku-capaian-korelasi-metrik">Capaian Pembelajaran Bab 11</a></li>
+  <li><a href="#koefisien-korelasi-rho-spearman" id="toc-koefisien-korelasi-rho-spearman" class="nav-link" data-scroll-target="#koefisien-korelasi-rho-spearman"><span class="header-section-number">11.1</span> Koefisien Korelasi <span class="math inline">\(\rho\)</span> Spearman</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman" id="toc-toc-buku-kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman" class="nav-link" data-scroll-target="#toc-buku-kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman">Studi Kasus 11.1: Mengukur Asosiasi Antarvariabel Metrik dengan <span class="math inline">\(\rho\)</span> Spearman</a></li>
+  </ul></li>
+  <li><a href="#koefisien-korelasi-r-pearson" id="toc-koefisien-korelasi-r-pearson" class="nav-link" data-scroll-target="#koefisien-korelasi-r-pearson"><span class="header-section-number">11.2</span> Koefisien Korelasi <span class="math inline">\(r\)</span> Pearson</a>
+  <ul class="collapse">
+  <li><a href="#dari-variansi-ke-kovariansi" id="toc-dari-variansi-ke-kovariansi" class="nav-link" data-scroll-target="#dari-variansi-ke-kovariansi"><span class="header-section-number">11.2.1</span> Dari Variansi ke Kovariansi</a></li>
+  <li><a href="#masalah-pada-kovariansi-skala-dan-unit" id="toc-masalah-pada-kovariansi-skala-dan-unit" class="nav-link" data-scroll-target="#masalah-pada-kovariansi-skala-dan-unit"><span class="header-section-number">11.2.2</span> Masalah pada Kovariansi: Skala dan Unit</a></li>
+  <li><a href="#toc-buku-kasus-masalah-skala-dan-unit-pada-kovariansi" id="toc-toc-buku-kasus-masalah-skala-dan-unit-pada-kovariansi" class="nav-link" data-scroll-target="#toc-buku-kasus-masalah-skala-dan-unit-pada-kovariansi">Studi Kasus 11.2: Masalah Skala dan Unit pada Kovariansi</a></li>
+  <li><a href="#standardisasi-kovariansi-dengan-koefisien-korelasi-r-pearson" id="toc-standardisasi-kovariansi-dengan-koefisien-korelasi-r-pearson" class="nav-link" data-scroll-target="#standardisasi-kovariansi-dengan-koefisien-korelasi-r-pearson"><span class="header-section-number">11.2.3</span> Standardisasi Kovariansi dengan Koefisien Korelasi <span class="math inline">\(r\)</span> Pearson</a></li>
+  <li><a href="#toc-buku-kasus-menghitung-korelasi-pearson" id="toc-toc-buku-kasus-menghitung-korelasi-pearson" class="nav-link" data-scroll-target="#toc-buku-kasus-menghitung-korelasi-pearson">Studi Kasus 11.3: Menghitung Korelasi Pearson</a></li>
+  </ul></li>
+  <li><a href="#sec-pola-hubungan-data-metrik" id="toc-sec-pola-hubungan-data-metrik" class="nav-link" data-scroll-target="#sec-pola-hubungan-data-metrik"><span class="header-section-number">11.3</span> Pola Hubungan Data Metrik</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-pola-hubungan-jarak-dengan-iku" id="toc-toc-buku-kasus-pola-hubungan-jarak-dengan-iku" class="nav-link" data-scroll-target="#toc-buku-kasus-pola-hubungan-jarak-dengan-iku">Studi Kasus 11.4: Pola Hubungan Jarak dengan IKU</a></li>
+  <li><a href="#toc-buku-latihan-korelasi-metrik-1" id="toc-toc-buku-latihan-korelasi-metrik-1" class="nav-link" data-scroll-target="#toc-buku-latihan-korelasi-metrik-1">Soal Latihan 11.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-korelasi-metrik" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-korelasi-metrik">Capaian Pembelajaran Bab 11</h2>
+<div id="capaian-korelasi-metrik" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan mampu memaknai hasil analisis korelasi pasangan variabel bertingkat pengukuran metrik dengan tepat <span class="capaian">STP-11.1</span></p>
+</div>
+</div>
+</div>
+<p>Setelah korelasi antara dua variabel nominal dan ordinal, bentuk pengujian asosiasi yang lebih kompleks adalah pengujian pada pasangan variabel berjenis <strong>metrik</strong>. Variabel metrik mencakup data dengan skala pengukuran <strong>interval</strong> maupun <strong>rasio</strong>. Variabel jenis ini <strong>memiliki nilai yang beragam</strong> dan <strong>bersifat numerik</strong>, sehingga <strong>dapat langsung diolah secara matematis</strong>.</p>
+<p>Dalam analisis asosiasi, pengujian hubungan antarvariabel metrik dapat memberikan informasi yang lebih lengkap, meliputi (1) kekuatan hubungan, (2) arah hubungan (positif/searah atau negatif/berlawanan arah), dan (3) <strong>pola hubungan</strong> (linear atau non-linear).</p>
+<p>Untuk asosiasi antarvariabel metrik, digunakan dua koefisien, yaitu koefisien korelasi <span class="math inline">\(\rho\)</span> (rho) Spearman dan koefisien <span class="math inline">\(r\)</span> Pearson. Kedua ukuran ini didasarkan pada logika pengurangan kesalahan prediksi <strong>(Proportional Reduction of Error, PRE)</strong>, seperti halnya <span class="math inline">\(\lambda\)</span> pada ukuran asosiasi antarvariabel nominal dan pada ukuran-ukuran asosiasi antarvariabel ordinal. Artinya, pengujian dilakukan untuk melihat sejauh mana informasi dari satu variabel dapat mengurangi kesalahan prediksi terhadap nilai variabel lainnya.</p>
+</section>
+<section id="koefisien-korelasi-rho-spearman" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="koefisien-korelasi-rho-spearman"><span class="header-section-number">11.1</span> Koefisien Korelasi <span class="math inline">\(\rho\)</span> Spearman</h2>
+<p>Koefisien <span class="math inline">\(\rho\)</span> Spearman digunakan untuk mengukur tingkat asosiasi antara dua variabel interval (atau bisa salah satunya saja) dan <strong>tidak mensyaratkan distribusi data yang normal</strong>. Kondisi ini menjadikan pengukuran asosiasi menggunakan <span class="math inline">\(\rho\)</span> Spearman lebih fleksibel, karena dapat <strong>diterapkan tanpa perlu terlebih dahulu mengidentifikasi bentuk distribusi datanya</strong>.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ingat kembali perbedaan mendasar antara tingkat pengukuran variabel interval dan rasio, yakni bahwa variabel interval adalah <strong>variabel angka yang titik nolnya tidak absolut</strong>.</p>
+<p>Yang dimaksud dengan “tidak absolut” adalah <strong>tidak ada posisi nilai nol mutlak yang berarti untuk variabel tersebut</strong>. Contoh paling mudah adalah variabel <em>rating</em> yang memiliki rentang panjang, seperti 0 hingga 10 (apalagi jika menggunakan desimal).Tidak ada makna nol absolut dalam sebuah rating, karena rating bersifat subjektif tidak bisa dibuat titik nol universal.</p>
+<p>Contoh lain adalah temperatur/suhu, yang memiliki titik nol berbeda-beda tergantung dari termometernya, serta tahun, tergantung dari kalendernya</p>
+</div>
+</div>
+</div>
+<p>Secara konseptual, logika pengukuran <span class="math inline">\(\rho\)</span> Spearman serupa dengan koefisien <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(d\)</span> Sommer, maupun <span class="math inline">\(\tau_b\)</span> Kendall, yaitu dengan mempertimbangkan urutan (peringkat) pasangan kasus untuk mengetahui ada tidaknya hubungan antara dua variabel. Dalam analisis ini, nilai setiap variabel terlebih dahulu <strong>diubah menjadi peringkat</strong> sebelum dilakukan perhitungan asosiasinya.</p>
+<p>Koefisien <span class="math inline">\(\rho\)</span> Spearman ini dapat diukur dengan rumus:</p>
+<p><span id="eq-rumus-rho-spearman"><span class="math display">\[
+\rho = 1 - \frac{6 \sum D_i^2}{n(n^2 - 1)}
+\tag{11.1}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(D_i\)</span> adalah selisih peringkat antara dua variabel</li>
+<li><span class="math inline">\(n\)</span> adalah jumlah pasangan kasus</li>
+</ul>
+<p>Nilai koefisien <span class="math inline">\(\rho\)</span> Spearman berkisar <strong>antara 0 hingga 1</strong>, yang menggambarkan <strong>kekuatan hubungan</strong> antardua variabel (lihat <a href="10-korelasi-nominal.html#tbl-interpretasi-koefisien-nominal" class="quarto-xref">Tabel&nbsp;<span>9.13</span></a> untuk pedoman interpretasi kekuatan hubungan koefisien korelasi). Selain itu, nilai <span class="math inline">\(\rho\)</span> Spearman dapat bernilai positif (+) maupun negatif (−), yang menunjukkan <strong>arah hubungan</strong> antar kedua variabel.</p>
+<p>Hasil kuadrat dari koefisien <span class="math inline">\(\rho\)</span> Spearman (<span class="math inline">\(\rho^2\)</span>) menggambarkan <strong>besarnya kemampuan peningkatan keakuratan prediksi</strong> suatu variabel berdasarkan informasi dari variabel lainnya. Dengan kata lain, semakin besar nilai <span class="math inline">\(\rho^2\)</span>, semakin tinggi pula kemampuan satu variabel dalam menjelaskan variasi yang terjadi pada variabel pasangannya.</p>
+<p>Mari pelajari kasus berikut untuk lebih memahami penggunaan koefisien korelasi <span class="math inline">\(\rho\)</span> Spearman.</p>
+<section id="toc-buku-kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman">Studi Kasus 11.1: Mengukur Asosiasi Antarvariabel Metrik dengan <span class="math inline">\(\rho\)</span> Spearman</h3>
+<div id="kasus-mengukur-asosiasi-antarvariabel-metrik-dengan-spearman" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 11.1: Mengukur Asosiasi Antarvariabel Metrik dengan <span class="math inline">\(\rho\)</span> Spearman
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Agar proses perhitungan <span class="math inline">\(\rho\)</span> Spearman lebih mudah dipahami, kita akan menggunakan data sampel berukuran kecil. Dari 12 mahasiswa, kita mendapatkan data berupa jarak tempuh tempat tinggal ke kampus (dalam km) dan skor kepuasan berkuliah dari 0 sampai 20. Datanya ditampilkan dalam <a href="#tbl-data-sampel-rho-spearman" class="quarto-xref">Tabel&nbsp;<span>11.1</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-data-sampel-rho-spearman" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-sampel-rho-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.1: Data Sampel Jarak Tempuh dan Skor Kepuasan Berkuliah
+</figcaption>
+<div aria-describedby="tbl-data-sampel-rho-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak Tempuh (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Skor Kepuasan Berkuliah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Langkah awal untuk menghitung koefisien <span class="math inline">\(\rho\)</span> Spearman adalah dengan memberikan <strong>peringkat</strong> pada setiap nilai dari masing-masing variabel yang akan diuji. Dalam hal ini, seluruh nilai pada <strong>kedua variabel</strong> diberi peringkat berdasarkan urutannya, dari nilai terkecil hingga terbesar.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-data-sampel-rho-spearman-ranking" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-sampel-rho-spearman-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.2: Data Sampel Jarak Tempuh dan Skor Kepuasan Berkuliah Beserta Peringkatnya
+</figcaption>
+<div aria-describedby="tbl-data-sampel-rho-spearman-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak Tempuh (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Peringkat Jarak</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Skor Kepuasan Berkuliah</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Peringkat Skor Kepuasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Setelah proses pemberian peringkat dilakukan, langkah berikutnya adalah menghitung selisih peringkat (<span class="math inline">\(D\)</span>) antara kedua variabel untuk setiap responden. Untuk meringkas demonstrasi, kolom nilai asli disembunyikan sehingga kita fokus pada peringkat dan selisihnya.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-data-sampel-rho-spearman-selisih" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-sampel-rho-spearman-selisih-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.3: Pengolahan Data untuk Menghitung Koefisien Korelasi <span class="math inline">\(\rho\)</span> Spearman
+</figcaption>
+<div aria-describedby="tbl-data-sampel-rho-spearman-selisih-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Peringkat Jarak</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Peringkat Skor Kepuasan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Selisih Peringkat (D)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kuadrat Selisih Peringkat (D^2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">-9</td>
+<td style="text-align: center;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">-3</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">-7</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">-11</td>
+<td style="text-align: center;">121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">121</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">81</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">-5</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dari <a href="#tbl-data-sampel-rho-spearman-selisih" class="quarto-xref">Tabel&nbsp;<span>11.3</span></a> kolom terakhir, dapat kita hitung bahwa total kuadrat selisih peringkat (<span class="math inline">\(\sum D^2\)</span>) adalah sebesar <strong>572</strong>. Dengan <a href="#eq-rumus-rho-spearman" class="quarto-xref">Persamaan&nbsp;<span>11.1</span></a>, maka koefisien korelasi <span class="math inline">\(\rho\)</span> Spearman dapat dihitung sebagai berikut.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\rho &amp;= 1 - \frac{6 \sum D_i^2}{n(n^2 - 1)} \\
+&amp;= 1 - \frac{6 \times 572}{12(12^2 - 1)} \\
+&amp;= 1 - \frac{3432}{12(144 - 1)} \\
+&amp;= 1 - \frac{3432}{12(143)} \\
+&amp;= 1 - \frac{3432}{1716} \\
+&amp;= 1 - 2 \\
+&amp;= -1
+\end{aligned}
+\]</span></p>
+<p>Berdasarkan hasil perhitungan, diketahui bahwa nilai <span class="math inline">\(\rho = -1{,}00\)</span> yang menunjukkan <strong>hubungan sempurna antara jarak tempuh dan tingkat kepuasan</strong>. Nilai koefisien ini juga bernilai <strong>negatif</strong> yang menunjukkan <strong>arah yang berlawanan</strong> antara kedua variabel tersebut. Interpretasinya adalah <strong>apabila jarak perjalanan semakin jauh maka tingkat kepuasan akan semakin rendah</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="koefisien-korelasi-r-pearson" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="koefisien-korelasi-r-pearson"><span class="header-section-number">11.2</span> Koefisien Korelasi <span class="math inline">\(r\)</span> Pearson</h2>
+<p>Sebelum mempelajari lebih lanjut tentang koefisien korelasi <span class="math inline">\(r\)</span> Pearson, mari kita pahami terlebih dahulu konsep dari <strong>kovariansi</strong>. Perlu dipahami terlebih dahulu bahwa kovariansi digunakan untuk mengukur <strong>hubungan antara dua variabel dengan skala interval maupun rasio</strong> <span class="citation" data-cites="chan2021introduction">(<a href="#ref-chan2021introduction" role="doc-biblioref">Chan 2021</a>)</span>. Dalam hubungan antara dua variabel metrik, kita menilai bahwa ada hubungan antara kedua variabel tersebut berdasarkan adanya <strong>kovariansi</strong> (<em>covariance</em>).</p>
+<section id="dari-variansi-ke-kovariansi" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="dari-variansi-ke-kovariansi"><span class="header-section-number">11.2.1</span> Dari Variansi ke Kovariansi</h3>
+<p>Untuk memahami kovariansi, ingatlah kembali konsep varians. Varians mengukur sejauh mana data dalam satu variabel menyebar dari nilai rata-ratanya. Jika kita memiliki variabel <span class="math inline">\(X\)</span>, maka varians (<span class="math inline">\(s^2\)</span>) dihitung dengan menjumlahkan kuadrat selisih antara setiap data (<span class="math inline">\(x_i\)</span>) dengan rata-ratanya (<span class="math inline">\(\bar{x}\)</span>):</p>
+<p><span class="math display">\[
+s^2_x = \frac{\sum (x_i - \bar{x})^2}{n-1}
+\]</span></p>
+<p>Sekarang, bayangkan kita memiliki dua variabel, <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>. Kita ingin tahu apakah ketika <span class="math inline">\(x\)</span> menyimpang dari rata-ratanya, <span class="math inline">\(y\)</span> juga cenderung menyimpang dalam arah yang sama atau berlawanan. Konsep ini disebut <strong>kovariansi</strong>.</p>
+<p>Secara matematis, alih-alih menguadratkan selisih satu variabel, kita mengalikan selisih <span class="math inline">\(x\)</span> dengan selisih <span class="math inline">\(y\)</span>:</p>
+<p><span id="eq-rumus-kovariansi"><span class="math display">\[
+cov(x, y) = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n-1}
+\tag{11.2}\]</span></span></p>
+<p>Logika kovariansi:</p>
+<ol type="1">
+<li><strong>Positif</strong>: Jika saat <span class="math inline">\(x\)</span> berada di atas rata-rata, <span class="math inline">\(y\)</span> juga cenderung berada di atas rata-rata, maka hasil perkaliannya positif. Jika keduanya di bawah rata-rata, hasil perkaliannya juga positif. Ini menunjukkan hubungan searah.</li>
+<li><strong>Negatif</strong>: Jika saat <span class="math inline">\(x\)</span> di atas rata-rata, <span class="math inline">\(y\)</span> justru di bawah rata-rata, hasil perkaliannya menjadi negatif. Ini menunjukkan hubungan berlawanan arah.</li>
+<li><strong>Mendekati Nol</strong>: Jika tidak ada pola yang konsisten, nilai positif dan negatif akan saling meniadakan saat dijumlahkan, menghasilkan kovariansi yang mendekati nol.</li>
+</ol>
+</section>
+<section id="masalah-pada-kovariansi-skala-dan-unit" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="masalah-pada-kovariansi-skala-dan-unit"><span class="header-section-number">11.2.2</span> Masalah pada Kovariansi: Skala dan Unit</h3>
+<p>Kovariansi sangat berguna untuk mengetahui arah hubungan, namun ia memiliki kelemahan besar: besaran nilainya sangat bergantung pada unit pengukuran.</p>
+<p>Jika kita mengukur jarak dalam meter alih-alih kilometer, <strong>nilai kovariansinya akan melonjak drastis meskipun hubungan aslinya tidak berubah</strong>. Hal ini membuat kita sulit menentukan seberapa “kuat” hubungan tersebut hanya dengan melihat angka kovariansi.</p>
+</section>
+<section id="toc-buku-kasus-masalah-skala-dan-unit-pada-kovariansi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-masalah-skala-dan-unit-pada-kovariansi">Studi Kasus 11.2: Masalah Skala dan Unit pada Kovariansi</h3>
+<div id="kasus-masalah-skala-dan-unit-pada-kovariansi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 11.2: Masalah Skala dan Unit pada Kovariansi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Seorang perencana ingin menguji hubungan antara Jarak ke Taman Kota (<span class="math inline">\(x\)</span>) dan Indeks Kualitas Udara (<span class="math inline">\(y\)</span>) di 5 lokasi. Data awalnya adalah sebagai berikut:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-jarak-iku" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-jarak-iku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.4: Data Jarak ke Taman dan Kualitas Udara
+</figcaption>
+<div aria-describedby="tbl-jarak-iku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Lokasi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kualitas Udara (Indeks)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">0,5</td>
+<td style="text-align: center;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">2,5</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">3,0</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">4,5</td>
+<td style="text-align: center;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Perhitungan kovariansi untuk data tersebut kita mulai dengan perhitungan rata-rata dari masing-masing variabel. Untuk variabel jarak tempuh dalam kilometer, rata-ratanya adalah <span class="math inline">\(\bar{x} = \frac{0{,}5 + 1{,}2 + 2{,}5 + 3{,}0 + 4{,}5}{5} = 2,34\)</span> kilometer. Sementara itu, rata-rata kualitas udara adalah <span class="math inline">\(\bar{y} = \frac{80 + 75 + 60 + 55 + 40}{5} = 62\)</span>.</p>
+<p>Sekarang kita akan menghitung kovariansinya menggunakan <a href="#eq-rumus-kovariansi" class="quarto-xref">Persamaan&nbsp;<span>11.2</span></a>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{cov}(X, Y) &amp;= \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{n-1} \\
+&amp;= \frac{(0{,}5 - 2,34)(80 - 62) + (1,2 - 2,34)(75 - 62) + \dots}{5-1} \\
+&amp;= \frac{-100,4}{4} \\
+&amp;= -25,1
+\end{aligned}
+\]</span></p>
+<p>Bagaimana jika kita mengubah satuan jarak tempuh dari kilometer menjadi meter? Berikut adalah dataset yang kita miliki:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-jarak-iku-meter" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-jarak-iku-meter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.5: Data Jarak ke Taman dan Kualitas Udara (Satuan Meter)
+</figcaption>
+<div aria-describedby="tbl-jarak-iku-meter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Lokasi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak (meter)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kualitas Udara (Indeks)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">500</td>
+<td style="text-align: center;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">1.200</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">2.500</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">4.500</td>
+<td style="text-align: center;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Rata-rata jarak tempuh dalam meter sekarang adalah <span class="math inline">\(2.340\)</span> meter. Dan ketika kita menghitung kovariansinya, nilainya menjadi:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{cov}(X, Y) &amp;= \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{n-1} \\
+&amp;= \frac{(500 - 2.340)(80 - 62) + (1200 - 2.340)(75 - 62) + \dots}{5-1} \\
+&amp;= \frac{-100.400}{4} \\
+&amp;= -25.100
+\end{aligned}
+\]</span></p>
+<p>Karena nilai selisih <span class="math inline">\((x_i - \bar{x})\)</span> membesar 1000 kali lipat, maka nilai total kovariansi juga akan membesar 1000 kali lipat. Hal ini menunjukkan bahwa kovariansi <strong>tidak stabil terhadap perubahan unit pengukuran</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="standardisasi-kovariansi-dengan-koefisien-korelasi-r-pearson" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="standardisasi-kovariansi-dengan-koefisien-korelasi-r-pearson"><span class="header-section-number">11.2.3</span> Standardisasi Kovariansi dengan Koefisien Korelasi <span class="math inline">\(r\)</span> Pearson</h3>
+<p>Untuk mengatasi masalah unit tersebut, Karl Pearson <span class="citation" data-cites="pearson1895note">(<a href="#ref-pearson1895note" role="doc-biblioref">1895</a>)</span> mengusulkan agar kovariansi “distandarisasi”. Caranya adalah dengan membagi kovariansi dengan hasil kali standar deviasi kedua variabel (<span class="math inline">\(s_x\)</span> dan <span class="math inline">\(s_y\)</span>). Indeks hasil standardisasi ini dikenal sebagai <strong>Koefisien Korelasi Pearson</strong> (<span class="math inline">\(r\)</span>):</p>
+<p><span id="eq-rumus-korelasi-pearson"><span class="math display">\[
+r = \frac{Cov(x,y)}{s_x s_y}
+\tag{11.3}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(Cov(x,y)\)</span> adalah kovariansi antara variabel x dan y</li>
+<li><span class="math inline">\(s_x\)</span> adalah simpangan baku variabel x</li>
+<li><span class="math inline">\(s_y\)</span> adalah simpangan baku variabel y</li>
+</ul>
+<p>atau jika kita nyatakan dalam bentuk variabel-variabel yang dianalisis, maka persamaannya adalah:</p>
+<p><span id="eq-rumus-korelasi-pearson-variabel"><span class="math display">\[
+r = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}
+\tag{11.4}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(x_i\)</span> adalah nilai variabel x ke-i</li>
+<li><span class="math inline">\(y_i\)</span> adalah nilai variabel y ke-i</li>
+<li><span class="math inline">\(\bar{x}\)</span> adalah rata-rata variabel x</li>
+<li><span class="math inline">\(\bar{y}\)</span> adalah rata-rata variabel y</li>
+<li><span class="math inline">\(n\)</span> adalah jumlah observasi</li>
+</ul>
+<p>Interpretasi dari nilai ini juga lebih sederhana: rentang nilai <span class="math inline">\(r\)</span> selalu berada di antara <span class="math inline">\(-1{,}00\)</span> sampai dengan <span class="math inline">\(+1{,}00\)</span>, yang berarti jika tandanya positif maka kedua variabel <strong>bergerak searah</strong>, sedangkan jika tandanya negatif maka kedua variabel <strong>bergerak berlawanan arah</strong>. Semakin mendekati nilai mutlak 1, maka <strong>semakin kuat hubungan antara kedua variabel tersebut</strong>.</p>
+</section>
+<section id="toc-buku-kasus-menghitung-korelasi-pearson" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-menghitung-korelasi-pearson">Studi Kasus 11.3: Menghitung Korelasi Pearson</h3>
+<div id="kasus-menghitung-korelasi-pearson" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 11.3: Menghitung Korelasi Pearson
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kita akan menggunakan kembali data Jarak ke Taman Kota (<span class="math inline">\(x\)</span>) dalam kilometer dan Indeks Kualitas Udara (<span class="math inline">\(y\)</span>) dari contoh sebelumnya. Kita telah mengetahui bahwa:</p>
+<ul>
+<li><span class="math inline">\(Cov(x,y) = -25,1\)</span><br>
+</li>
+<li><span class="math inline">\(\bar{x} = 2,34\)</span><br>
+</li>
+<li><span class="math inline">\(\bar{y} = 62\)</span><br>
+</li>
+<li><span class="math inline">\(s_x = 1,566206\)</span><br>
+</li>
+<li><span class="math inline">\(s_y = 16,04681\)</span></li>
+</ul>
+<p>Dengan menggunakan <a href="#eq-rumus-korelasi-pearson" class="quarto-xref">Persamaan&nbsp;<span>11.3</span></a>, kita dapat menghitung nilai korelasi sebagai berikut:</p>
+<p><span class="math display">\[
+\begin{aligned}
+r &amp;= \frac{Cov(x,y)}{s_x s_y} \\
+&amp;= \frac{-25,1}{1,566206 \times 16,04681} \\
+&amp;= \frac{-25,1}{25,1326} \\
+&amp;= -0,9987029
+\end{aligned}
+\]</span></p>
+<p>Bila dihitung menggunakan persamaan dalam bentuk variabel-variabel yang dianalisis seperti pada <a href="#eq-rumus-korelasi-pearson-variabel" class="quarto-xref">Persamaan&nbsp;<span>11.4</span></a>, maka hasilnya adalah:</p>
+<p><span class="math display">\[
+\begin{aligned}
+r &amp;= \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}} \\
+&amp;= \frac{(0{,}5 - 2,34)(80 - 62) + (1{,}2 - 2,34)(75 - 62) + \dots}{\sqrt{((0{,}5 - 2,34)^2 + (1{,}2 - 2,34)^2 + \dots)} \sqrt{((80 - 62)^2 + (75 - 62)^2 + \dots)}} \\
+&amp;= \frac{-0,9987029}{25,1326} \\
+&amp;= -0,9987029
+\end{aligned}
+\]</span></p>
+<p>Untuk memudahkan pengecekan, berikut adalah hasil pengolahan dari data mentah yang kita miliki:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-jarak-iku-2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-jarak-iku-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.6: Data Jarak ke Taman dan Kualitas Udara (diulang)
+</figcaption>
+<div aria-describedby="tbl-jarak-iku-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Lokasi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kualitas Udara (Indeks)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">0,5</td>
+<td style="text-align: center;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">2,5</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">3,0</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">4,5</td>
+<td style="text-align: center;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Nilai koefisien korelasi Pearson adalah -0,9987029, yang menunjukkan adanya hubungan linear negatif yang kuat antara jarak ke taman kota dan kualitas udara. Semakin jauh jarak ke taman kota, semakin rendah kualitas udaranya.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pola-hubungan-data-metrik" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-pola-hubungan-data-metrik"><span class="header-section-number">11.3</span> Pola Hubungan Data Metrik</h2>
+<p>Pola hubungan data metrik adalah <strong>bentuk visual</strong> dari <strong>titik-titik yang ada dalam <em>scatter plot</em></strong> antara variabel-variabel metrik yang kita analisis. Dari pola dalam <em>scatter plot</em> kita juga sebenarnya dapat menelaah elemen-elemen hubungan lainnya: <strong>keberadaan dan kekuatan</strong> serta <strong>arah hubungan</strong>. <a href="#fig-pola-hubungan" class="quarto-xref">Gambar&nbsp;<span>11.1</span></a> menjelaskan maksud hal tersebut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-pola-hubungan" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pola-hubungan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/pola-hubungan-metrik.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pola-hubungan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;11.1: Pola Hubungan Linear dan Ketiadaan Hubungan pada Scatter Plot
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Grafik (a) dan (b) menunjukkan <strong>pola hubungan linear</strong> karena sebaran titik-titik membentuk pola garis lurus yang berarti keberadaan hubungan antara variabel-variabel metrik yang dianalisis dapat dikonfirmasi. Sementara itu, <strong>ketiadaan hubungan</strong> diperlihatkan oleh grafik (c) dan (d) yang kumpulannya tidak membentuk pola apapun (tidak beraturan).</p>
+<p><strong>Kekuatan</strong> hubungan dilihat dari kerapatan titik-titik. Titik-titik yang mengumpul dengan <strong>rapat</strong> menandakan hubungan yang <strong>kuat</strong>, sementara hubungan yang <strong>lemah</strong> diperlihatkan oleh kumpulan titik-titik yang <strong>renggang</strong>.</p>
+<p><strong>Arah</strong> hubungan dilihat dari <strong>arah kemiringan</strong> garis. Kemiringan <strong>ke atas</strong> menandakan hubungan yang <strong>positif atau searah</strong>. Hal ini dapat dilihat dari titik-titik yang berada di bawah garis merah (horizontal)—lebih kecil—juga berada di kiri garis biru (vertikal)—lebih kecil juga. Di sisi lain, kemiringan <strong>ke bawah</strong> menandakan hubungan yang <strong>negatif atau berlawanan</strong>. Titik-titik yang berada di bawah garis merah (horizontal)—lebih kecil—berada di kanan garis biru (vertikal)—lebih besar.</p>
+<p>Pola hubungan lain adalah <strong>nonlinear</strong>. Hubungan nonlinear adalah hubungan yang, seperti namanya, tidak linear. Hubungan-hubungan nonlinear ini biasanya mengandung fungsi-fungsi matematis nonlinear seperti fungsi kuadrat (quadratic, <span class="math inline">\(x^2\)</span>), kubik (cubic, <span class="math inline">\(x^3\)</span>), eksponensial (exponential, <span class="math inline">\(e^x\)</span>) atau sinusoidal (<span class="math inline">\(sin(x)\)</span>). Hal ini diperjelas dengan ilustrasi yang ada di <a href="#fig-pola-hubungan-nonlinear" class="quarto-xref">Gambar&nbsp;<span>11.2</span></a> berikut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-pola-hubungan-nonlinear" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pola-hubungan-nonlinear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/pola-hubungan-nonlinear.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pola-hubungan-nonlinear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;11.2: Pola Hubungan Linear dan Ketiadaan Hubungan pada Scatter Plot
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<section id="toc-buku-kasus-pola-hubungan-jarak-dengan-iku" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-pola-hubungan-jarak-dengan-iku">Studi Kasus 11.4: Pola Hubungan Jarak dengan IKU</h3>
+<div id="kasus-pola-hubungan-jarak-dengan-iku" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 11.4: Pola Hubungan Jarak dengan IKU
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Untuk memahami gambaran hubungan antarvariabel metrik secara lebih luas, mari kita perhatikan hasil pengolahan data jarak ke taman dan kualitas udara dari 30 lokasi yang disajikan dalam <a href="#fig-scatter-jarak-iku-30" class="quarto-xref">Gambar&nbsp;<span>11.3</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-scatter-jarak-iku-30" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatter-jarak-iku-30-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="12-korelasi-metrik_files/figure-html/fig-scatter-jarak-iku-30-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-jarak-iku-30-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;11.3: Scatter Plot Hubungan Jarak ke Taman dengan IKU
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Berdasarkan pengamatan visual terhadap titik-titik koordinat tersebut, kita dapat menelaah elemen hubungan sebagai berikut:</p>
+<ol type="1">
+<li><strong>Keberadaan</strong>: Terdapat pola yang jelas di mana titik-titik tersebut tidak menyebar secara acak, melainkan mengikuti kecenderungan arah tertentu. Hal ini mengonfirmasi adanya hubungan antara jarak ke taman dan kualitas udara.</li>
+<li><strong>Kekuatan</strong>: Hubungan ini dapat dikategorikan cukup kuat hingga kuat karena kumpulan titik-titik tersebut mengelompok dengan relatif rapat mengikuti satu garis imajiner, bukan menyebar luas secara berjauhan.</li>
+<li><strong>Arah</strong>: Hubungan bersifat negatif atau berlawanan arah. Hal ini ditunjukkan oleh kemiringan pola yang menurun dari kiri atas ke kanan bawah, yang berarti semakin jauh jarak ke taman (nilai <span class="math inline">\(x\)</span> membesar), maka kualitas udara cenderung semakin rendah (nilai <span class="math inline">\(y\)</span> mengecil).</li>
+<li><strong>Pola</strong>: Secara visual, sebaran titik-titik tersebut lebih mendekati bentuk garis lurus (linear) daripada bentuk melengkung (nonlinear). Oleh karena itu, kita dapat menyimpulkan bahwa hubungan kedua variabel ini mengikuti pola hubungan linear.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-korelasi-metrik-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-korelasi-metrik-1">Soal Latihan 11.1</h3>
+<div id="latihan-korelasi-metrik-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 11.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perhatikan tabel terkait jarak rumah ke fasilitas kesehatan, frekuensi kunjungan per tahun, dan tingkat kepuasan terhadap fasilitas kesehatan berikut. Lakukanlah pengujian asosiasi pada masing-masing variabel berikut: (i) jarak dan frekuensi kunjungan; dan (ii) frekuensi kunjungan dan kepuasan.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-evaluasi-13" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-evaluasi-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;11.7: Data Jarak ke Taman dan Kualitas Udara (diulang)
+</figcaption>
+<div aria-describedby="tbl-evaluasi-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Responden</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi Kunjungan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Tingkat Kepuasan terhadap Faskes (0-20)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2,5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3,8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5,0</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,8</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4,5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6,2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">2,0</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">3,2</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">5,5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">7,0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">1,0</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">4,0</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">6,8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">3,5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<ol type="a">
+<li>Tentukan koefisien yang pas digunakan untuk menyatakan korelasi kedua variabel pada masing-masing pasangan korelasi variabel (i, ii) (<span class="math inline">\(\rho\)</span> Spearman atau <span class="math inline">\(r\)</span> Pearson).</li>
+<li>Hitung dan interpretasikan nilai-nilai tersebut sesuai makna koefisien tersebut dalam konsepnya (Tuliskan langkah-langkah sesuai penjelasan pada bagian konsep).</li>
+<li>Apa yang bisa kita simpulkan dari hasil perhitungan koefisien-koefisien tersebut?</li>
+</ol>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chan2021introduction" class="csl-entry" role="listitem">
+Chan, Stanley H. 2021. <em>Introduction to Probability for Data Science</em>. Michigan Publishing. <a href="https://probability4datascience.com/">https://probability4datascience.com/</a>.
+</div>
+<div id="ref-pearson1895note" class="csl-entry" role="listitem">
+Pearson, Karl. 1895. <span>“Note on Regression and Inheritance in the Case of Two Parents.”</span> <em>Proceedings of the Royal Society of London</em> 58: 240–42. <a href="https://doi.org/10.1098/rspl.1895.0041">https://doi.org/10.1098/rspl.1895.0041</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./11-korelasi-ordinal.html" class="pagination-link" aria-label="Korelasi Antarvariabel Ordinal">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./13-regresi-sederhana.html" class="pagination-link" aria-label="Kausalitas dengan Regresi Linear Sederhana">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

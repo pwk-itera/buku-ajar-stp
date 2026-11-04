@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Analisis Statistik Deskriptif – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-visualisasi-data.html" rel="next">
+<link href="./02-data-terstruktur.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-statistik-deskriptif" id="toc-toc-buku-capaian-statistik-deskriptif" class="nav-link active" data-scroll-target="#toc-buku-capaian-statistik-deskriptif">Capaian Pembelajaran Bab 3</a></li>
+  <li><a href="#makna-analisis-statistik-deskriptif" id="toc-makna-analisis-statistik-deskriptif" class="nav-link" data-scroll-target="#makna-analisis-statistik-deskriptif"><span class="header-section-number">3.1</span> Makna Analisis Statistik Deskriptif</a></li>
+  <li><a href="#ukuran-frekuensi" id="toc-ukuran-frekuensi" class="nav-link" data-scroll-target="#ukuran-frekuensi"><span class="header-section-number">3.2</span> Ukuran Frekuensi</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil" id="toc-toc-buku-kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil" class="nav-link" data-scroll-target="#toc-buku-kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil">Studi Kasus 3.1: Penerapan Ukuran Frekuensi dari Dataset Hasil Survei</a></li>
+  <li><a href="#persentase-dan-proporsi" id="toc-persentase-dan-proporsi" class="nav-link" data-scroll-target="#persentase-dan-proporsi"><span class="header-section-number">3.2.1</span> Persentase dan Proporsi</a></li>
+  <li><a href="#toc-buku-kasus-penerapan-persentase-dan-proporsi" id="toc-toc-buku-kasus-penerapan-persentase-dan-proporsi" class="nav-link" data-scroll-target="#toc-buku-kasus-penerapan-persentase-dan-proporsi">Studi Kasus 3.2: Penerapan Persentase dan Proporsi</a></li>
+  <li><a href="#laju-rate" id="toc-laju-rate" class="nav-link" data-scroll-target="#laju-rate"><span class="header-section-number">3.2.2</span> Laju <em>(Rate)</em></a></li>
+  <li><a href="#toc-buku-kasus-perhitungan-laju" id="toc-toc-buku-kasus-perhitungan-laju" class="nav-link" data-scroll-target="#toc-buku-kasus-perhitungan-laju">Studi Kasus 3.3: Perhitungan Laju</a></li>
+  <li><a href="#rasio" id="toc-rasio" class="nav-link" data-scroll-target="#rasio"><span class="header-section-number">3.2.3</span> Rasio</a></li>
+  <li><a href="#toc-buku-kasus-perhitungan-rasio-penggunaan-kendaraan" id="toc-toc-buku-kasus-perhitungan-rasio-penggunaan-kendaraan" class="nav-link" data-scroll-target="#toc-buku-kasus-perhitungan-rasio-penggunaan-kendaraan">Studi Kasus 3.4: Perhitungan Rasio Penggunaan Kendaraan</a></li>
+  <li><a href="#perubahan-persentase-percentage-change" id="toc-perubahan-persentase-percentage-change" class="nav-link" data-scroll-target="#perubahan-persentase-percentage-change"><span class="header-section-number">3.2.4</span> Perubahan Persentase (<em>Percentage Change</em>)</a></li>
+  <li><a href="#toc-buku-kasus-perubahan-persentase-penggunaan-transportasi-online" id="toc-toc-buku-kasus-perubahan-persentase-penggunaan-transportasi-online" class="nav-link" data-scroll-target="#toc-buku-kasus-perubahan-persentase-penggunaan-transportasi-online">Studi Kasus 3.5: Perubahan Persentase Penggunaan Transportasi Online</a></li>
+  <li><a href="#toc-buku-kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak" id="toc-toc-buku-kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak" class="nav-link" data-scroll-target="#toc-buku-kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak">Studi Kasus 3.6: Kesalahan Umum dalam Menafsirkan Kenaikan Pajak</a></li>
+  </ul></li>
+  <li><a href="#ukuran-kecenderungan-pemusatan-measure-central-tendency" id="toc-ukuran-kecenderungan-pemusatan-measure-central-tendency" class="nav-link" data-scroll-target="#ukuran-kecenderungan-pemusatan-measure-central-tendency"><span class="header-section-number">3.3</span> Ukuran Kecenderungan Pemusatan (<em>Measure Central Tendency</em>)</a>
+  <ul class="collapse">
+  <li><a href="#rata-rata-mean" id="toc-rata-rata-mean" class="nav-link" data-scroll-target="#rata-rata-mean"><span class="header-section-number">3.3.1</span> Rata-rata (<em>mean</em>)</a></li>
+  <li><a href="#median" id="toc-median" class="nav-link" data-scroll-target="#median"><span class="header-section-number">3.3.2</span> Median</a></li>
+  <li><a href="#toc-buku-kasus-mean-dan-median-pada-data-dengan" id="toc-toc-buku-kasus-mean-dan-median-pada-data-dengan" class="nav-link" data-scroll-target="#toc-buku-kasus-mean-dan-median-pada-data-dengan">Studi Kasus 3.7: Mean dan Median pada Data dengan Pencilan</a></li>
+  <li><a href="#modus" id="toc-modus" class="nav-link" data-scroll-target="#modus"><span class="header-section-number">3.3.3</span> Modus</a></li>
+  <li><a href="#toc-buku-kasus-analisis-modus" id="toc-toc-buku-kasus-analisis-modus" class="nav-link" data-scroll-target="#toc-buku-kasus-analisis-modus">Studi Kasus 3.8: Analisis Modus</a></li>
+  </ul></li>
+  <li><a href="#ukuran-penyebaran-measure-of-dispersion" id="toc-ukuran-penyebaran-measure-of-dispersion" class="nav-link" data-scroll-target="#ukuran-penyebaran-measure-of-dispersion"><span class="header-section-number">3.4</span> Ukuran Penyebaran (<em>Measure of Dispersion</em>)</a>
+  <ul class="collapse">
+  <li><a href="#indeks-variasi-kualitatif-index-of-qualitative-variance-iqv" id="toc-indeks-variasi-kualitatif-index-of-qualitative-variance-iqv" class="nav-link" data-scroll-target="#indeks-variasi-kualitatif-index-of-qualitative-variance-iqv"><span class="header-section-number">3.4.1</span> Indeks Variasi Kualitatif (<em>Index of Qualitative Variance</em>, IQV)</a></li>
+  <li><a href="#toc-buku-kasus-keberagaman-distribusi-mahasiswa-antar-fakultas" id="toc-toc-buku-kasus-keberagaman-distribusi-mahasiswa-antar-fakultas" class="nav-link" data-scroll-target="#toc-buku-kasus-keberagaman-distribusi-mahasiswa-antar-fakultas">Studi Kasus 3.9: Keberagaman Distribusi Mahasiswa Antar Fakultas</a></li>
+  <li><a href="#rentang-range" id="toc-rentang-range" class="nav-link" data-scroll-target="#rentang-range"><span class="header-section-number">3.4.2</span> Rentang (<em>Range</em>)</a></li>
+  <li><a href="#toc-buku-kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa" id="toc-toc-buku-kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa" class="nav-link" data-scroll-target="#toc-buku-kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa">Studi Kasus 3.10: Perbandingan Rentang Biaya Perjalanan Mahasiswa</a></li>
+  <li><a href="#kuartil-desil-dan-persentil" id="toc-kuartil-desil-dan-persentil" class="nav-link" data-scroll-target="#kuartil-desil-dan-persentil"><span class="header-section-number">3.4.3</span> Kuartil, Desil, dan Persentil</a></li>
+  <li><a href="#toc-buku-kasus-analisis-posisi-data-dengan-kuartil" id="toc-toc-buku-kasus-analisis-posisi-data-dengan-kuartil" class="nav-link" data-scroll-target="#toc-buku-kasus-analisis-posisi-data-dengan-kuartil">Studi Kasus 3.11: Analisis Posisi Data dengan Kuartil</a></li>
+  <li><a href="#variansi-variance-dan-simpangan-baku-standard-deviation" id="toc-variansi-variance-dan-simpangan-baku-standard-deviation" class="nav-link" data-scroll-target="#variansi-variance-dan-simpangan-baku-standard-deviation"><span class="header-section-number">3.4.4</span> Variansi (<em>Variance</em>) dan Simpangan Baku (<em>Standard Deviation</em>)</a></li>
+  <li><a href="#toc-buku-kasus-menghitung-variansi-dan-simpangan-baku-biaya" id="toc-toc-buku-kasus-menghitung-variansi-dan-simpangan-baku-biaya" class="nav-link" data-scroll-target="#toc-buku-kasus-menghitung-variansi-dan-simpangan-baku-biaya">Studi Kasus 3.12: Menghitung Variansi dan Simpangan Baku Biaya Perjalanan</a></li>
+  <li><a href="#rangkuman-teknik-analisis-statistik-deskriptif" id="toc-rangkuman-teknik-analisis-statistik-deskriptif" class="nav-link" data-scroll-target="#rangkuman-teknik-analisis-statistik-deskriptif"><span class="header-section-number">3.4.5</span> Rangkuman Teknik Analisis Statistik Deskriptif</a></li>
+  <li><a href="#toc-buku-latihan-statistik-deskriptif-1" id="toc-toc-buku-latihan-statistik-deskriptif-1" class="nav-link" data-scroll-target="#toc-buku-latihan-statistik-deskriptif-1">Soal Latihan 3.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab-3-analisis-statistik-deskriptif" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-statistik-deskriptif" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-statistik-deskriptif">Capaian Pembelajaran Bab 3</h2>
+<div id="capaian-statistik-deskriptif" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan:</p>
+<ol type="1">
+<li>mampu memilih statistik deskriptif yang tepat sesuai dengan variabel yang akan disajikan dan informasi yang ingin disampaikan <span class="capaian">STP-2.2</span></li>
+<li>mampu menginterpretasikan informasi dari persentase/proporsi, rasio, laju, ukuran pemusatan, dan ukuran penyebaran suatu data kuantiatif sesuai dengan konteks kasusnya <span class="capaian">STP-2.3</span></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="makna-analisis-statistik-deskriptif" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="makna-analisis-statistik-deskriptif"><span class="header-section-number">3.1</span> Makna Analisis Statistik Deskriptif</h2>
+<p>Statistik deskriptif adalah metode analisis untuk mendeskripsikan data dari sampel atau populasi. Metode ini digunakan untuk membantu kita menghasilkan informasi yang bermakna dan bernilai dari sekadar data mentah. Perlu dicatat bahwa analisis statistik deskriptif dapat digunakan pada data mentah entah berupa sampel atau populasi. Dengan demikian, statistik deskriptif sangat bergantung pada kondisi data mentah yang kita miliki.</p>
+<p>Berdasarkan teknik yang digunakan, statistik deskriptif dapat dibagi menjadi 4 kategori: <strong>ukuran frekuensi</strong>, <strong>ukuran kecenderungan memusat</strong>, <strong>ukuran penyebaran</strong>, dan <strong>tabel silang</strong>. Setiap kategori teknik memiliki tingkat pengukuran yang sesuai untuk variabel yang akan dianalisi. Makna yang dihasilkan juga akan berbeda tergantung pada teknik yang digunakan.</p>
+<div class="buku-callout">
+<div class="buku-penting callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Bahaya</span>Penting
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Di sinilah letak krusialnya menentukan tingkat pengukuran variabel, karena akan menentukan teknik analisis statistik deskriptif apa yang akan digunakan. Sebagai contoh, kita tidak bisa menggunakan mean untuk mengukur variabel nominal.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ukuran-frekuensi" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="ukuran-frekuensi"><span class="header-section-number">3.2</span> Ukuran Frekuensi</h2>
+<p>Ukuran frekuensi adalah cara paling sederhana untuk memaknai satu variabel. Ukuran ini menyatakan frekuensi relatif objek-objek dilihat dari suatu variabel kategorik. Objek-objek dikelompokkan ke dalam kategori-kategori dan dihitung jumlahnya dan dibandingkan dengan jumlah keseluruhan objek tersebut. Untuk dapat menggunakan teknik ini, kita perlu melakukan pengolahan pada data mentah berupa variabel kategorik, yakni mengelompokkan objek berdasarkan kategori-kategori yang ada pada variabel tersebut dan menghitung frekuensi dari setiap kategori tersebut.</p>
+<p>Secara matematis, ukuran frekuensi dapat dinyatakan sebagai berikut:</p>
+<p><span id="eq-konsep-frekuensi-relatif"><span class="math display">\[
+\text{FR} = \frac{f}{n}
+\tag{3.1}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(FR\)</span> = Frekuensi Relatif</li>
+<li><span class="math inline">\(f\)</span> = Frekuensi suatu kategori</li>
+<li><span class="math inline">\(n\)</span> = Jumlah Observasi</li>
+</ul>
+<p>Makna yang dihasilkan dari teknik ini adalah seberapa besar perbandingan jumlah objek pada suatu kategori relatif terhadap jumlah keseluruhan objeknya. Dari besar perbandingan tersebut, kita dapat mengetahui dominasi kategori tertentu pada objek-objek yang diamati serta perbandingan yang adil antar kumpulan objek dengan kategorisasi yang sama.</p>
+<p>Karena rumus perhitungan frekuensi relatif melibatkan penghitungan frekuensi atau jumlah objek (<a href="#eq-konsep-frekuensi-relatif" class="quarto-xref">Persamaan&nbsp;<span>3.1</span></a>), maka teknik ini hanya dapat digunakan pada data nominal dan ordinal. Teknik ini tidak dapat digunakan pada data interval dan rasio karena data interval dan rasio tidak memiliki kategori.</p>
+<section id="toc-buku-kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil">Studi Kasus 3.1: Penerapan Ukuran Frekuensi dari Dataset Hasil Survei</h3>
+<div id="kasus-penerapan-ukuran-frekuensi-dari-dataset-hasil" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.1: Penerapan Ukuran Frekuensi dari Dataset Hasil Survei
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Studi kasus ini memakai set data (<em>dataset</em>) pola pergerakan mahasiswa ITERA. Untuk kepentingan kelengkapan ulasan, variabelnya kita tambah dengan satu variabel ordinal: tingkat tahun kuliah (<code>tingkat</code>).</p>
+<p>Berikut adalah contoh set data hasil kuesioner yang sudah disebarkan beserta metadatanya:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-kasus-dataset" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-kasus-dataset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.1: Contoh Set Data Hasil Kuesioner
+</figcaption>
+<div aria-describedby="tbl-bab-3-kasus-dataset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">ID</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">kend</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">tingkat</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">jarak</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">perjalanan_senin</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">biaya_pekan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">117</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2,34</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">118</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2,66</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">119</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3,84</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3,64</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">121</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3,17</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">138</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3,84</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">139</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3,84</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">161</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3,52</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Metadata:</strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-kasus-metadata" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-kasus-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.2: Metadata Variabel
+</figcaption>
+<div aria-describedby="tbl-bab-3-kasus-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variabel</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 20%; font-weight: bold;">ID</td>
+<td style="text-align: left; width: 80%;">Nomor urut responden</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 20%; font-weight: bold;">kend</td>
+<td style="text-align: left; width: 80%;">\makecell[l]{Jenis kendaraan yang digunakan\\1 = sepeda motor pribadi\\2 = mobil pribadi\\3 = layanan online\\4 = menumpang kawan\\5 = sepeda\\6 = berjalan kaki}</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 20%; font-weight: bold;">tingkat</td>
+<td style="text-align: left; width: 80%;">\makecell[l]{Tingkat semester kuliah\\1 = Tahun pertama\\2 = Tahun kedua\\3 = Tahun ketiga\\4 = Tahun keempat\\5 = Swasta (mahasiswa tingkat akhir)}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 20%; font-weight: bold;">jarak</td>
+<td style="text-align: left; width: 80%;">Jarak tempat tinggal mahasiswa dari kampus (kilometer)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 20%; font-weight: bold;">perjalanan_senin</td>
+<td style="text-align: left; width: 80%;">Frekuensi perjalanan di hari Senin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 20%; font-weight: bold;">biaya_pekan</td>
+<td style="text-align: left; width: 80%;">Biaya perjalanan selama sepekan (ribu rupiah)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Ukuran frekuensi dapat dilakukan pada variabel kategorik (tingkat pengukuran nominal atau ordinal), seperti <code>kend</code> dan <code>tingkat</code>. Untuk dapat menghitung analisis ini kita harus membuat terlebih dahulu tabel frekuensi untuk kedua variabel ini. Kemudian, barulah kita dapat menghitung frekuensi relatifnya menggunakan <a href="#eq-konsep-frekuensi-relatif" class="quarto-xref">Persamaan&nbsp;<span>3.1</span></a></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-tabel-frekuensi-kend" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-tabel-frekuensi-kend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.3: Tabel Distribusi Frekuensi Untuk Variabel <code>kend</code>
+</figcaption>
+<div aria-describedby="tbl-bab-3-tabel-frekuensi-kend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">kend</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jenis kendaraan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi Relatif</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Sepeda motor pribadi</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">Mobil pribadi</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Layanan online</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Menumpang kawan</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">Sepeda</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">Berjalan kaki</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">Total</td>
+<td style="text-align: center; font-weight: bold;"></td>
+<td style="text-align: center; font-weight: bold;">8</td>
+<td style="text-align: center; font-weight: bold;">1,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-tabel-frekuensi-tingkat" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-tabel-frekuensi-tingkat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.4: Tabel Distribusi Frekuensi Untuk Variabel <code>tingkat</code>
+</figcaption>
+<div aria-describedby="tbl-bab-3-tabel-frekuensi-tingkat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">tingkat</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Tingkat kuliah</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi Relatif</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Tahun pertama</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">Tahun kedua</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,125</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Tahun ketiga</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0,250</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Tahun keempat</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,625</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">Swasta (tingkat akhir)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">Total</td>
+<td style="text-align: center; font-weight: bold;"></td>
+<td style="text-align: center; font-weight: bold;">8</td>
+<td style="text-align: center; font-weight: bold;">1,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Teknik-teknik analisis statistik deskriptif yang termasuk ke dalam kelompok ukuran frekuensi di antaranya adalah <strong>persentase/proporsi</strong>, <strong>laju</strong>, <strong>rasio</strong>, dan <strong>perubahan persentase</strong>. Silakan pelajari cara penggunaan masing-masing teknik disertai kasus penerapannya.</p>
+</section>
+<section id="persentase-dan-proporsi" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="persentase-dan-proporsi"><span class="header-section-number">3.2.1</span> Persentase dan Proporsi</h3>
+<p>Dua jenis ukuran frekuensi yang paling sering dipakai adalah persentase dan proporsi <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Kedua teknik ini menghasilkan nilai yang sama, hanya saja dinyatakan dalam skala yang berbeda. Persentase dinyatakan dalam skala 0-100 dengan satuan persen (%), sedangkan proporsi dinyatakan dalam skala 0-1. Dengan demikian, dapat dikatakan bahwa sebenarnya <a href="#eq-konsep-frekuensi-relatif" class="quarto-xref">Persamaan&nbsp;<span>3.1</span></a> adalah proporsi dan persentase adalah proporsi yang dikalikan dengan 100.</p>
+<p><span id="eq-konsep-persentase"><span class="math display">\[
+\text{Persentase} = \frac{f}{n} \times 100\%
+\tag{3.2}\]</span></span></p>
+<p>Makna yang bisa kita dapatkan dari analisis ini adalah dominansi suatu kategori terhadap kategori lainnya. Selain itu, ketika membandingkan dua kelompok yang jumlah totalnya berbeda, kita bisa membandingkan satu kategori yang sama pada kelompok tersebut secara adil.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Selain persen (per 100), ada juga satuan ‘permil’ (per 1000) dengan simbol ‰, yang biasa digunakan pada perhitungan-perhitungan yang melibatkan bilangan yang sangat kecil.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-kasus-penerapan-persentase-dan-proporsi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-penerapan-persentase-dan-proporsi">Studi Kasus 3.2: Penerapan Persentase dan Proporsi</h3>
+<div id="kasus-penerapan-persentase-dan-proporsi" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.2: Penerapan Persentase dan Proporsi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Salah satu keunggulan persentase adalah kemampuannya untuk membandingkan dominansi suatu kategori pada dua kelompok yang memiliki jumlah total berbeda secara adil. Mari kita bandingkan penggunaan sepeda motor pribadi sebagai kendaraan utama di dua perguruan tinggi: ITERA dan UBL.</p>
+<p>Berdasarkan survei pola mobilitas mahasiswa, diperoleh data sebagai berikut:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-perbandingan-kampus" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-perbandingan-kampus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.5: Data Pengguna Sepeda Motor Pribadi di ITERA dan UBL
+</figcaption>
+<div aria-describedby="tbl-bab-3-perbandingan-kampus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kampus</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total Responden</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pengguna Sepeda Motor Pribadi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">ITERA</td>
+<td style="text-align: center;">429</td>
+<td style="text-align: center;">276</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">UBL</td>
+<td style="text-align: center;">380</td>
+<td style="text-align: center;">195</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Perbandingan Menggunakan Frekuensi Absolut:</strong></p>
+<p>Jika kita hanya membandingkan jumlah absolut, ITERA memiliki 276 pengguna sepeda motor sedangkan UBL memiliki 195 pengguna. Apakah ini berarti penggunaan sepeda motor lebih dominan di ITERA? <strong>Belum tentu</strong>, karena total responden di kedua kampus berbeda.</p>
+<p><strong>Perbandingan Menggunakan Persentase:</strong></p>
+<p>Mari kita hitung persentase pengguna sepeda motor di masing-masing kampus menggunakan <a href="#eq-konsep-persentase" class="quarto-xref">Persamaan&nbsp;<span>3.2</span></a>:</p>
+<p><strong>ITERA:</strong></p>
+<p><span class="math display">\[
+\text{Persentase sepeda motor ITERA} = \frac{276}{429} \times 100\% = 64,3\%
+\]</span></p>
+<p><strong>UBL:</strong> <span class="math display">\[
+\text{Persentase sepeda motor UBL} = \frac{195}{380} \times 100\% = 51,3\%
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-hasil-perbandingan" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-hasil-perbandingan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.6: Perbandingan Proporsi dan Persentase Pengguna Sepeda Motor
+</figcaption>
+<div aria-describedby="tbl-bab-3-hasil-perbandingan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kampus</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total Responden</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pengguna Motor</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Proporsi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Persentase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">ITERA</td>
+<td style="text-align: center;">429</td>
+<td style="text-align: center;">276</td>
+<td style="text-align: center;">0,643</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">64,3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">UBL</td>
+<td style="text-align: center;">380</td>
+<td style="text-align: center;">195</td>
+<td style="text-align: center;">0,513</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">51,3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Interpretasi:</strong></p>
+<p>Dengan menggunakan persentase, kita dapat membandingkan kedua kampus secara adil meskipun jumlah respondennya berbeda:</p>
+<ol type="1">
+<li><strong>Dominansi di ITERA</strong>: Sebanyak 64,3% mahasiswa ITERA menggunakan sepeda motor pribadi sebagai kendaraan utama</li>
+<li><strong>Dominansi di UBL</strong>: Sebanyak 51,3% mahasiswa UBL menggunakan sepeda motor pribadi sebagai kendaraan utama</li>
+<li><strong>Kesimpulan</strong>: Penggunaan sepeda motor lebih dominan di ITERA dibandingkan UBL, dengan selisih 13 poin persentase</li>
+</ol>
+<p>Tanpa persentase, kita akan salah menyimpulkan hanya berdasarkan jumlah absolut (276 vs 195). Persentase memberikan ukuran yang adil untuk membandingkan dominansi kategori pada kelompok dengan ukuran berbeda.</p>
+<p><strong>Implikasi untuk Perencanaan:</strong></p>
+<p>Informasi ini penting bagi perencana transportasi kampus untuk: - ITERA perlu menyediakan area parkir motor yang lebih luas (minimal 64% dari kapasitas mahasiswa) - UBL dapat mengalokasikan lebih banyak ruang untuk moda transportasi alternatif karena dominansi motor lebih rendah</p>
+</div>
+</div>
+</div>
+</section>
+<section id="laju-rate" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="laju-rate"><span class="header-section-number">3.2.2</span> Laju <em>(Rate)</em></h3>
+<p>Hampir sama dengan persentase, laju juga merupakan ukuran frekuensi relatif. Perbedaan dengan persentase terletak pada ide dari pembagi (denominator) yang digunakan. Persentase digunakan pada kondisi jumlah keseluruhan objek tidak berubah atau statis. Sementara laju digunakan pada kondisi jumlah keseluruhan objek berubah atau dinamis.</p>
+<p><span id="eq-konsep-laju"><span class="math display">\[
+\text{Laju} = \frac{f}{n_i} \times 100\%
+\tag{3.3}\]</span></span></p>
+<p>Pada <a href="#eq-konsep-laju" class="quarto-xref">Persamaan&nbsp;<span>3.3</span></a>, <em>subscript</em> <span class="math inline">\(i\)</span> ditambahkan untuk menandakan bahwa jumlah keseluruhan yang menjadi denominator adalah jumlah yang bersifat dinamis.</p>
+<p>Makna yang kita dapatkan dari hasil analisis ini sama persis seperti persentase dan proporsi, yakni perbandingan adil suatu kategori dari sejumlah kelompok yang berbeda. Perbedaannya hanya terletak pada ide dari jumlah pembagi yang bisa berubah-ubah sepanjang waktu.</p>
+</section>
+<section id="toc-buku-kasus-perhitungan-laju" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-perhitungan-laju">Studi Kasus 3.3: Perhitungan Laju</h3>
+<div id="kasus-perhitungan-laju" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.3: Perhitungan Laju
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Konsep laju sangat penting dalam analisis transportasi, terutama untuk memahami dinamika perubahan pola pergerakan dari waktu ke waktu. Berbeda dengan persentase yang mengukur bagian dari total yang statis, laju mengukur tingkat perubahan relatif terhadap populasi yang berubah.</p>
+<p>Misalkan kita memiliki data survei pola mobilitas mahasiswa dari tiga perguruan tinggi di Lampung (UBL, ITERA, dan UNILA) yang dilakukan pada dua periode berbeda: 2023 dan 2024. Kita tertarik untuk mengetahui laju pertumbuhan penggunaan sepeda motor pribadi sebagai moda transportasi utama.</p>
+<p><strong>Data Tahun 2023:</strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-laju-2023" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-laju-2023-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.7: Data Pengguna Sepeda Motor Tahun 2023
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-laju-2023-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kampus</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pengguna Sepeda Motor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">UBL</td>
+<td style="text-align: center;">8500</td>
+<td style="text-align: center;">5100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ITERA</td>
+<td style="text-align: center;">5200</td>
+<td style="text-align: center;">3380</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">UNILA</td>
+<td style="text-align: center;">12000</td>
+<td style="text-align: center;">7800</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Data Tahun 2024:</strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-laju-2024" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-laju-2024-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.8: Data Pengguna Sepeda Motor Tahun 2024
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-laju-2024-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kampus</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pengguna Sepeda Motor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">UBL</td>
+<td style="text-align: center;">9200</td>
+<td style="text-align: center;">6072</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ITERA</td>
+<td style="text-align: center;">5800</td>
+<td style="text-align: center;">4350</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">UNILA</td>
+<td style="text-align: center;">13500</td>
+<td style="text-align: center;">9450</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dengan menggunakan <a href="#eq-konsep-laju" class="quarto-xref">Persamaan&nbsp;<span>3.3</span></a>, kita dapat menghitung laju penggunaan sepeda motor untuk masing-masing kampus:</p>
+<p><strong>Perhitungan untuk UBL:</strong></p>
+<p><span class="math display">\[
+\text{Laju 2023} = \frac{5.100}{8.500} \times 100\% = 60,0\%
+\]</span></p>
+<p><span class="math display">\[
+\text{Laju 2024} = \frac{6.072}{9.200} \times 100\% = 66,0\%
+\]</span></p>
+<p><strong>Perhitungan untuk ITERA:</strong></p>
+<p><span class="math display">\[
+\text{Laju 2023} = \frac{3.380}{5.200} \times 100\% = 65,0\%
+\]</span></p>
+<p><span class="math display">\[
+\text{Laju 2024} = \frac{4.350}{5.800} \times 100\% = 75,0\%
+\]</span></p>
+<p><strong>Perhitungan untuk UNILA:</strong></p>
+<p><span class="math display">\[
+\text{Laju 2023} = \frac{7.800}{12.000} \times 100\% = 65,0\%
+\]</span></p>
+<p><span class="math display">\[
+\text{Laju 2024} = \frac{9.450}{13.500} \times 100\% = 70,0\%
+\]</span></p>
+<p><strong>Interpretasi:</strong></p>
+<p>Hasil perhitungan menunjukkan bahwa laju penggunaan sepeda motor meningkat di semua kampus. ITERA mengalami peningkatan laju tertinggi (10 poin persentase, dari 65% menjadi 75%), diikuti oleh UBL (6 poin persentase) dan UNILA (5 poin persentase).</p>
+<p>Perhatikan bahwa meskipun jumlah mahasiswa di setiap kampus bertambah dari tahun 2023 ke 2024, kita tetap dapat membandingkan laju penggunaan sepeda motor karena denominatornya disesuaikan dengan jumlah mahasiswa pada setiap periode. Ini berbeda dengan persentase biasa yang menggunakan denominator tetap.</p>
+<p>Informasi laju ini sangat berguna bagi perencana transportasi untuk memahami tren penggunaan moda transportasi dan merencanakan infrastruktur yang sesuai, seperti area parkir kendaraan bermotor di kampus.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="rasio" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="rasio"><span class="header-section-number">3.2.3</span> Rasio</h3>
+<p>Jika frekuensi relatif di awal membandingkan frekuensi objek pada suatu kategori dengan jumlah objek keseluruhan, rasio membandingkan frekuensi objek pada suatu kategori <strong>terhadap kategori lain</strong>.</p>
+<p><span id="eq-konsep-rasio"><span class="math display">\[
+\text{Rasio} = \frac{n_i}{n_j}
+\tag{3.4}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(n_i\)</span> = Jumlah objek pada kategori i</li>
+<li><span class="math inline">\(n_j\)</span> = Jumlah objek pada kategori j</li>
+</ul>
+<p>Makna yang bisa kita hasilkan dari perhitungan ini adalah ketimpangan dari dua kategori yang dibandingkan. Biasanya dinyatakan dalam bentuk perbandingan “1:n” yang berarti “setiap 1 objek kategori x terdapat n objek kategori y”.</p>
+</section>
+<section id="toc-buku-kasus-perhitungan-rasio-penggunaan-kendaraan" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-perhitungan-rasio-penggunaan-kendaraan">Studi Kasus 3.4: Perhitungan Rasio Penggunaan Kendaraan</h3>
+<div id="kasus-perhitungan-rasio-penggunaan-kendaraan" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.4: Perhitungan Rasio Penggunaan Kendaraan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Rasio sangat berguna untuk membandingkan dua kategori yang berbeda dalam suatu variabel. Dalam studi transportasi, kita sering ingin membandingkan penggunaan berbagai jenis moda transportasi untuk memahami preferensi dan pola mobilitas.</p>
+<p>Mari kita gunakan data mahasiswa ITERA untuk menghitung rasio penggunaan kendaraan bermotor terhadap kendaraan non-bermotor. Berdasarkan data survei pola mobilitas mahasiswa ITERA, kita dapat mengelompokkan jenis kendaraan menjadi dua kategori besar:</p>
+<p><strong>Kendaraan Bermotor:</strong> - Sepeda Motor Pribadi - Mobil Pribadi<br>
+</p>
+<ul>
+<li>Transportasi Online - Kendaraan Bermotor (menumpang dengan keluarga/teman)</li>
+</ul>
+<p><strong>Kendaraan Non-Bermotor:</strong> - Sepeda - Berjalan Kaki</p>
+<p>Dari dataset yang berisi 429 responden mahasiswa ITERA, diperoleh distribusi sebagai berikut:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-rasio-itera" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-rasio-itera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.9: Distribusi Penggunaan Kendaraan Mahasiswa ITERA
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-rasio-itera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kategori Kendaraan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Persentase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Kendaraan Bermotor</td>
+<td style="text-align: center;">398</td>
+<td style="text-align: center;">92,8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Kendaraan Non-Bermotor</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">7,2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">Total</td>
+<td style="text-align: center; font-weight: bold;">429</td>
+<td style="text-align: center; font-weight: bold;">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Detail per jenis kendaraan:</strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-detail-kendaraan-itera" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-detail-kendaraan-itera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.10: Detail Jenis Kendaraan yang Digunakan
+</figcaption>
+<div aria-describedby="tbl-bab-3-detail-kendaraan-itera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jenis Kendaraan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kategori</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Sepeda Motor Pribadi</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Bermotor</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">276</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Mobil Pribadi</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Bermotor</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Transportasi Online</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Bermotor</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Menumpang (Kendaraan Bermotor)</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">Bermotor</td>
+<td style="text-align: center; background-color: rgba(232, 244, 248, 255) !important;">43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">Sepeda</td>
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">Non-Bermotor</td>
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">Berjalan Kaki</td>
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">Non-Bermotor</td>
+<td style="text-align: center; background-color: rgba(248, 249, 232, 255) !important;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Menggunakan <a href="#eq-konsep-rasio" class="quarto-xref">Persamaan&nbsp;<span>3.4</span></a>, kita dapat menghitung rasio penggunaan kendaraan bermotor terhadap kendaraan non-bermotor:</p>
+<p><span class="math display">\[
+\text{Rasio} = \frac{n_{\text{bermotor}}}{n_{\text{non-bermotor}}} = \frac{398}{31} = 12,84
+\]</span></p>
+<p><strong>Interpretasi:</strong></p>
+<p>Rasio 12,84 berarti bahwa untuk setiap 1 mahasiswa yang menggunakan kendaraan non-bermotor (sepeda atau berjalan kaki), terdapat sekitar 13 mahasiswa yang menggunakan kendaraan bermotor. Nilai rasio ini dapat juga dinyatakan sebagai <strong>12,84:1</strong> atau dibulatkan menjadi <strong>13:1</strong>.</p>
+<p>Rasio yang tinggi ini menunjukkan dominasi penggunaan kendaraan bermotor di kalangan mahasiswa ITERA. Informasi ini penting bagi perencana kampus untuk:</p>
+<ol type="1">
+<li>Merencanakan kapasitas area parkir kendaraan bermotor yang memadai</li>
+<li>Mempertimbangkan program promosi penggunaan kendaraan non-bermotor demi keberlanjutan</li>
+<li>Merancang infrastruktur jalur sepeda dan pejalan kaki yang aman</li>
+</ol>
+<p>Kita juga dapat menghitung rasio antar jenis kendaraan bermotor. Misalnya, rasio penggunaan sepeda motor pribadi terhadap mobil pribadi:</p>
+<p><span class="math display">\[
+\text{Rasio motor:mobil} = \frac{276}{47} = 5,87 \approx 6:1
+\]</span></p>
+<p>Artinya, untuk setiap 1 mahasiswa yang menggunakan mobil pribadi, terdapat sekitar 6 mahasiswa yang menggunakan sepeda motor pribadi.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="perubahan-persentase-percentage-change" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="perubahan-persentase-percentage-change"><span class="header-section-number">3.2.4</span> Perubahan Persentase (<em>Percentage Change</em>)</h3>
+<p>Mengukur perubahan sosial dalam berbagai bentuknya merupakan tugas penting dalam ilmu-ilmu sosial <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Salah satu statistik yang sangat berguna untuk tujuan ini adalah <strong>perubahan persentase</strong> (<em>percentage change</em>), yang menunjukkan seberapa besar suatu variabel telah meningkat atau menurun selama periode waktu tertentu.</p>
+<p>Untuk menghitung perubahan persentase, kita memerlukan nilai suatu variabel pada dua titik waktu yang berbeda. Nilai-nilai tersebut dapat berupa frekuensi, laju, atau persentase itu sendiri. Perubahan persentase akan memberitahu kita seberapa besar perubahan yang terjadi pada waktu kemudian relatif terhadap waktu sebelumnya.</p>
+<p>Rumus perubahan persentase adalah:</p>
+<p><span id="eq-konsep-percentage-change"><span class="math display">\[
+\text{Perubahan Persentase} = \left(\frac{f_2 - f_1}{f_1}\right) \times 100\%
+\tag{3.5}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(f_1\)</span> = Nilai pertama (waktu awal), frekuensi, atau nilai</li>
+<li><span class="math inline">\(f_2\)</span> = Nilai kedua (waktu kemudian), frekuensi, atau nilai</li>
+</ul>
+<p>Makna yang dihasilkan dari analisis ini adalah magnitud (besar nilai) dan arah perubahan yang terjadi. Tanda positif menunjukkan peningkatan, sedangkan tanda negatif menunjukkan penurunan.</p>
+</section>
+<section id="toc-buku-kasus-perubahan-persentase-penggunaan-transportasi-online" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-perubahan-persentase-penggunaan-transportasi-online">Studi Kasus 3.5: Perubahan Persentase Penggunaan Transportasi Online</h3>
+<div id="kasus-perubahan-persentase-penggunaan-transportasi-online" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.5: Perubahan Persentase Penggunaan Transportasi Online
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mari kita analisis perubahan pola mobilitas mahasiswa ITERA dari waktu ke waktu. Berdasarkan data survei yang dilakukan pada dua periode berbeda, kita tertarik untuk mengetahui perubahan persentase penggunaan transportasi online sebagai moda transportasi utama.</p>
+<p><strong>Data Survei Periode 1 (Semester Ganjil 2023):</strong> - Total responden: 200 mahasiswa - Pengguna transportasi online: 24 mahasiswa</p>
+<p><strong>Data Survei Periode 2 (Semester Ganjil 2024):</strong> - Total responden: 429 mahasiswa<br>
+</p>
+<ul>
+<li>Pengguna transportasi online: 32 mahasiswa</li>
+</ul>
+<p>Pertama, kita hitung persentase penggunaan transportasi online pada masing-masing periode:</p>
+<p><strong>Periode 1:</strong></p>
+<p><span class="math display">\[
+\text{Persentase TO Periode 1} = \frac{24}{200} \times 100\% = 12,0\%
+\]</span></p>
+<p><strong>Periode 2:</strong></p>
+<p><span class="math display">\[
+\text{Persentase TO Periode 2} = \frac{32}{429} \times 100\% = 7,5\%
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-percentage-change" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-percentage-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.11: Data Penggunaan Transportasi Online di ITERA
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-percentage-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Periode</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total Responden</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pengguna Transportasi Online</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Persentase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Semester Ganjil 2023</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(248, 244, 232, 255) !important;">12,0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Semester Ganjil 2024</td>
+<td style="text-align: center;">429</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(248, 244, 232, 255) !important;">7,5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Sekarang kita hitung perubahan persentase menggunakan <a href="#eq-konsep-percentage-change" class="quarto-xref">Persamaan&nbsp;<span>3.5</span></a>:</p>
+<p><span class="math display">\[
+\text{Perubahan Persentase} = \left(\frac{7,5 - 12,0}{12,0}\right) \times 100\% = \left(\frac{-4,5}{12,0}\right) \times 100\% = -37,5\%
+\]</span></p>
+<p><strong>Interpretasi:</strong></p>
+<p>Terjadi <strong>penurunan sebesar 37,5%</strong> dalam penggunaan transportasi online sebagai moda transportasi utama mahasiswa ITERA dari Semester Ganjil 2023 ke Semester Ganjil 2024.</p>
+<p>Perhatikan bahwa meskipun jumlah absolut pengguna transportasi online meningkat dari 24 menjadi 32 orang, magnitudnya justru menurun dari 12,0% menjadi 7,5%. Ini terjadi karena:</p>
+<ol type="1">
+<li>Total responden meningkat signifikan (dari 200 ke 429 mahasiswa)</li>
+<li>Pertumbuhan jumlah pengguna transportasi online (8 orang) tidak sebanding dengan pertumbuhan total populasi (229 orang)</li>
+</ol>
+<p><strong>Implikasi untuk Perencanaan:</strong></p>
+<p>Penurunan 37,5% ini mengindikasikan bahwa: - Mahasiswa lebih memilih moda transportasi lain seperti sepeda motor pribadi - Kebijakan kampus tentang akses transportasi online mungkin perlu dievaluasi - Perlu investigasi lebih lanjut tentang faktor-faktor yang menyebabkan penurunan ini (biaya, ketersediaan, kenyamanan, dll.)</p>
+</div>
+</div>
+</div>
+<p>Simak juga pembahasan kasus terkait perubahan persentase yang sempat hangat di pertengahan tahun 2025, yakni kenaikan tarif pajak pertambahan nilai (PPN) dari 11% hingga 12%.</p>
+</section>
+<section id="toc-buku-kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak">Studi Kasus 3.6: Kesalahan Umum dalam Menafsirkan Kenaikan Pajak</h3>
+<div id="kasus-kesalahan-umum-dalam-menafsirkan-kenaikan-pajak" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.6: Kesalahan Umum dalam Menafsirkan Kenaikan Pajak
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perhatikan pernyataan berikut yang sering kita dengar di media massa atau percakapan sehari-hari:</p>
+<blockquote class="blockquote">
+<p>“Pemerintah menaikkan tarif pajak penghasilan (PPh) dari 11% menjadi 12%. Kenaikannya hanya 1% saja, tidak terlalu signifikan.”</p>
+</blockquote>
+<p>Benarkah kenaikannya “hanya 1%”? Mari kita analisis dengan cermat menggunakan konsep perubahan persentase.</p>
+<p><strong>Data:</strong> - Tarif pajak awal (<span class="math inline">\(f_1\)</span>) = 11% - Tarif pajak baru (<span class="math inline">\(f_2\)</span>) = 12% - Selisih absolut = 12% - 11% = 1 poin persentase</p>
+<p><strong>Analisis yang Keliru:</strong></p>
+<p>Banyak orang menyimpulkan bahwa kenaikannya “hanya 1%” karena melihat selisih absolut. Namun, ini adalah <strong>kesalahan interpretasi yang fatal</strong>.</p>
+<p><strong>Analisis yang Benar:</strong></p>
+<p>Kita harusnya menghitung perubahan persentase menggunakan <a href="#eq-konsep-percentage-change" class="quarto-xref">Persamaan&nbsp;<span>3.5</span></a>:</p>
+<p><span class="math display">\[
+\text{Perubahan Persentase} = \left(\frac{12 - 11}{11}\right) \times 100\% = \left(\frac{1}{11}\right) \times 100\% = 9,09\%
+\]</span></p>
+<p><strong>Sebenarnya, kenaikan pajak tersebut adalah 9,09%, bukan 1%!</strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-kasus-pajak" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-kasus-pajak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.12: Perbandingan Interpretasi Kenaikan Pajak
+</figcaption>
+<div aria-describedby="tbl-bab-3-kasus-pajak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jenis Interpretasi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Perhitungan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Makna</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; background-color: rgba(255, 232, 232, 255) !important;">Selisih Absolut (KELIRU)</td>
+<td style="text-align: center; background-color: rgba(255, 232, 232, 255) !important;">12% - 11% = 1 poin persentase</td>
+<td style="text-align: center; background-color: rgba(255, 232, 232, 255) !important;">Terkesan kenaikan kecil</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; background-color: rgba(232, 248, 232, 255) !important;">Perubahan Persentase (BENAR)</td>
+<td style="text-align: center; background-color: rgba(232, 248, 232, 255) !important;">(12% - 11%) / 11% × 100% = 9,09%</td>
+<td style="text-align: center; background-color: rgba(232, 248, 232, 255) !important;">Kenaikan hampir 10% dari beban pajak awal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Dampak Fatal Kesalahan Interpretasi:</strong></p>
+<p>Mari kita lihat dampak nyata pada ekonomi rumah tangga. Misalkan seorang pekerja dengan penghasilan Rp 10.000.000 per bulan:</p>
+<p><strong>Beban Pajak Sebelum Kenaikan:</strong></p>
+<p><span class="math display">\[
+\text{Pajak lama} = 11\% \times \text{Rp 10.000.000} = \text{Rp 1.100.000}
+\]</span></p>
+<p><strong>Beban Pajak Setelah Kenaikan:</strong></p>
+<p><span class="math display">\[
+\text{Pajak baru} = 12\% \times \text{Rp 10.000.000} = \text{Rp 1.200.000}
+\]</span></p>
+<p><strong>Tambahan Beban Pajak per Bulan:</strong></p>
+<p><span class="math display">\[
+\text{Tambahan} = \text{Rp 1.200.000} - \text{Rp 1.100.000} = \text{Rp 100.000}
+\]</span></p>
+<p><strong>Tambahan Beban Pajak per Tahun:</strong></p>
+<p><span class="math display">\[
+\text{Tambahan tahunan} = \text{Rp 100.000} \times 12 = \text{Rp 1.200.000}
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-dampak-ekonomi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-dampak-ekonomi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.13: Dampak Kenaikan Pajak pada Penghasilan Rp 10 Juta/Bulan
+</figcaption>
+<div aria-describedby="tbl-bab-3-dampak-ekonomi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Periode</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pajak Lama (11%)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Pajak Baru (12%)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Tambahan Beban</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Perubahan %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Per Bulan</td>
+<td style="text-align: center;">Rp 1.100.000</td>
+<td style="text-align: center;">Rp 1.200.000</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">Rp 100.000</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">9,09%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Per Tahun</td>
+<td style="text-align: center;">Rp 13.200.000</td>
+<td style="text-align: center;">Rp 14.400.000</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">Rp 1.200.000</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">9,09%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Kesimpulan dan Implikasi:</strong></p>
+<ol type="1">
+<li><strong>Kesalahan Persepsi</strong>: Mengatakan “hanya naik 1%” membuat masyarakat meremehkan dampak kebijakan tersebut</li>
+<li><strong>Dampak Riil</strong>: Kenaikan 9,09% berarti beban pajak meningkat hampir sepersepuluh dari beban awal</li>
+<li><strong>Akumulasi Tahunan</strong>: Tambahan Rp 1.200.000 per tahun adalah beban yang signifikan bagi rumah tangga</li>
+<li><strong>Kesalahan Kebijakan Publik</strong>: Jika pembuat kebijakan atau masyarakat salah memahami magnitud perubahan ini, bisa terjadi kesalahan dalam:
+<ul>
+<li>Perencanaan anggaran rumah tangga</li>
+<li>Evaluasi dampak kebijakan fiskal</li>
+<li>Negosiasi upah dan tunjangan</li>
+<li>Pengambilan keputusan investasi</li>
+</ul></li>
+</ol>
+<p><strong>Pelajaran Penting:</strong></p>
+<p>Dalam analisis ekonomi dan kebijakan publik, <strong>selalu gunakan perubahan persentase</strong>, bukan selisih absolut, untuk memahami magnitud perubahan yang sebenarnya. Kesalahan interpretasi bisa berakibat fatal pada perencanaan ekonomi baik di tingkat individu, rumah tangga, maupun negara.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ukuran-kecenderungan-pemusatan-measure-central-tendency" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="ukuran-kecenderungan-pemusatan-measure-central-tendency"><span class="header-section-number">3.3</span> Ukuran Kecenderungan Pemusatan (<em>Measure Central Tendency</em>)</h2>
+<p>Ukuran kecenderungan pemusatan adalah ukuran yang menerangkan <em>bagaimana karakteristik yang mewakili kebanyakan objek yang kita kumpulkan</em>. Secara matematis ini disebut juga <em>kecenderungan pusat dari distribusi nilai objek</em>.</p>
+<p>Makna yang dihasilkan dari analisis kecenderungan memusat adalah <em>karakteristik kebanyakan untuk kumpulan objek kita</em>. Karakteristik tersebut ditunjukkan oleh nilai dari teknik ukuran kencenderungan pemusatan yang dipilih. Oleh karena itu, satuan nilai kecenderungan pemusatan ini akan <strong>sama dengan satuan variabelnya</strong>.</p>
+<p>Teknik-teknik analisis statistik deskriptif yang termasuk ke dalam kelompok ukuran ukuran kecenderungan pemusatan terdiri atas <strong>rata-rata (<em>mean</em>)</strong>, <strong>median</strong>, dan <strong>modus (<em>mode</em>)</strong>. Penggunaan setiap teknik harus <strong>memperhatikan tingkat pengukuran variabelnya</strong>.</p>
+<section id="rata-rata-mean" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="rata-rata-mean"><span class="header-section-number">3.3.1</span> Rata-rata (<em>mean</em>)</h3>
+<p>Rata-rata menjumlahkan seluruh nilai yang ada di objek kita lalu membaginya dengan jumlah objek tersebut. Rata-rata hanya dapat dikenakan pada variabel dengan <strong>tingkat pengukuran metrik (interval/rasio) saja</strong> karena rumusnya melibatkan pembagian.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Terminologi (pengistilahan) “rasio” pada tingkat pengukuran variabel juga merujuk pada sifat nilai dengan tingkat pengukuran variabel ini yang selalu konstan jika dibandingkan (dirasiokan). Ini adalah sifat dari angka sebenarnya, yang juga merupakan nilai numerik.</p>
+</div>
+</div>
+</div>
+<p>Rumus rata-rata adalah sebagai berikut.</p>
+<p><span id="eq-konsep-mean"><span class="math display">\[
+\bar{x} = \frac{\sum_{i=1}^{n} X_i}{n} = \frac{X_1 + X_2 + ... + X_n}{n}
+\tag{3.6}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(\bar{x}\)</span> = Rata-rata sampel</li>
+<li><span class="math inline">\(X_i\)</span> = Nilai observasi ke-<span class="math inline">\(i\)</span></li>
+<li><span class="math inline">\(n\)</span> = Jumlah observasi</li>
+<li><span class="math inline">\(\sum_{i=1}^{n} X_i\)</span> = Jumlah seluruh nilai (<span class="math inline">\(X_1 + X_2 + ... + X_n\)</span>)</li>
+</ul>
+<p>Makna yang dihasilkan teknik analisis ini adalah <strong>pusat dari distribusi nilai variabel sekumpulan objek</strong>. Artinya, nilai rata-rata adalah nilai yang paling mewakili nilai-nilai lainnya dalam distribusi tersebut. Atau dengan kata lain, nilai yang menyatakan “kebanyakan” nilai suatu variabel dalam distribusi tersebut.</p>
+</section>
+<section id="median" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="median"><span class="header-section-number">3.3.2</span> Median</h3>
+<p>Median sering disebut juga sebagai “nilai tengah” suatu variabel karena nilai median adalah nilai yang menjadi pembagi kumpulan objek kita menjadi dua kumpulan dengan jumlah yang sama (50%-50%).</p>
+<p>Cara menghitung nilai median adalah dengan mengurutkan nilai variabel dari objek-objek yang dianalisis dari yang terkecil hingga yang terbesar, kemudian:</p>
+<ul>
+<li>jika jumlah objek ganjil, maka median adalah nilai yang berada tepat di tengah, yakni objek ke <span class="math inline">\(\frac{n+1}{2}\)</span></li>
+<li>jika jumlah objek genap, maka median adalah rata-rata dari dua nilai yang berada di tengah, yakni objek ke <span class="math inline">\(\frac{n}{2}\)</span> dan <span class="math inline">\(\frac{n}{2}+1\)</span></li>
+</ul>
+<p>Median digunakan pada data yang berurutan, dengan demikian tingkat pengukuran <em>paling rendah</em> yang bisa menggunakan adalah <strong>ordinal</strong>. Variabel dengan tingkat pengukuran nominal tidak bisa menggunakan median karena tidak memiliki urutan.</p>
+<p>Makna yang dihasilkan teknik analisis ini sama saja dengan <em>mean</em>, yakni <strong>pusat dari distribusi nilai variabel sekumpulan objek</strong>. Akan tetapi, median sering disandingkan dengan <em>mean</em> karena tidak seperti <em>mean</em>, median tidak terpengaruh oleh nilai ekstrem (<em>outlier</em>).</p>
+</section>
+<section id="toc-buku-kasus-mean-dan-median-pada-data-dengan" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-mean-dan-median-pada-data-dengan">Studi Kasus 3.7: Mean dan Median pada Data dengan Pencilan</h3>
+<div id="kasus-mean-dan-median-pada-data-dengan" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.7: Mean dan Median pada Data dengan Pencilan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perhatikan data biaya perjalanan sepekan (ribu rupiah) dari 8 mahasiswa ITERA:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-biaya-awal" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-biaya-awal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.14: Biaya Perjalanan Sepekan (Ribu Rupiah)
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-biaya-awal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Biaya (Rp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mhs 1</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 2</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 3</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 4</td>
+<td style="text-align: center;">65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 5</td>
+<td style="text-align: center;">70</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 6</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 7</td>
+<td style="text-align: center;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 8</td>
+<td style="text-align: center;">85</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Perhitungan Mean:</strong></p>
+<p><span class="math display">\[
+\bar{x} = \frac{50 + 55 + 60 + 65 + 70 + 75 + 80 + 85}{8} = \frac{540}{8} = 67,5
+\]</span></p>
+<p><strong>Perhitungan Median:</strong></p>
+<p>Data sudah terurut, <span class="math inline">\(n=8\)</span> (genap), maka median adalah rata-rata nilai ke-4 dan ke-5:</p>
+<p><span class="math display">\[
+\text{Median} = \frac{65 + 70}{2} = 67,5
+\]</span></p>
+<p>Sekarang misalkan Mhs 8 memiliki biaya ekstrem Rp 500.000 (menggunakan layanan <em>premium</em>):</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-biaya-outlier" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-biaya-outlier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.15: Biaya Perjalanan dengan Pencilan
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-biaya-outlier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Biaya (Rp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mhs 1</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 2</td>
+<td style="text-align: center;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 3</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 4</td>
+<td style="text-align: center;">65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 5</td>
+<td style="text-align: center;">70</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mhs 6</td>
+<td style="text-align: center;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mhs 7</td>
+<td style="text-align: center;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 232, 232, 255) !important;">Mhs 8</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 232, 232, 255) !important;">500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Perhitungan Mean Baru:</strong></p>
+<p><span class="math display">\[
+\bar{x} = \frac{50 + 55 + 60 + 65 + 70 + 75 + 80 + 500}{8} = \frac{955}{8} = 119,4
+\]</span></p>
+<p><strong>Perhitungan Median Baru:</strong></p>
+<p><span class="math display">\[
+\text{Median} = \frac{65 + 70}{2} = 67,5
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-perbandingan-mean-median" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-perbandingan-mean-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.16: Perbandingan Mean dan Median
+</figcaption>
+<div aria-describedby="tbl-bab-3-perbandingan-mean-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kondisi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mean</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Median</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Δ Mean</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Δ Median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Tanpa Pencilan</td>
+<td style="text-align: center;">67,5</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 248, 232, 255) !important;">67,5</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 248, 232, 255) !important;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dengan Pencilan</td>
+<td style="text-align: center;">119,4</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 248, 232, 255) !important;">67,5</td>
+<td style="text-align: center;">+51,9</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 248, 232, 255) !important;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Interpretasi:</strong></p>
+<p>Mean terpengaruh drastis oleh pencilan (naik 77%), sedangkan median tetap 67,5. Median lebih representatif untuk data dengan pencilan karena menunjukkan nilai tengah mayoritas mahasiswa. Ini penting dalam perencanaan: jika menggunakan mean (Rp 119.400), estimasi subsidi transportasi akan terlalu tinggi dan tidak mencerminkan kebutuhan kebanyakan mahasiswa.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="modus" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="modus"><span class="header-section-number">3.3.3</span> Modus</h3>
+<p>Modus adalah nilai suatu variabel yang sering muncul dalam set data. Cara perhitungannya tidak rumit sama sekali, kita hanya cukup membuat tabel frekuensi dari data yang kita miliki, kemudian mencari nilai dengan frekuensi terbesar (yang paling sering muncul). Nilai itulah modusnya.</p>
+<p>Makna dari analisis modus adalah nilai yang menjadi tren atau paling umum dalam suatu distribusi data.</p>
+<p>Modus biasanya digunakan pada <strong>data kategoris</strong>, seperti variabel nominal dan ordinal. Untuk variabel metrik, modus agak sulit dilakukan karena nilai yang sama persis sangat jarang muncul. Kecuali sifat nilainya <strong>diskret</strong>, seperti usia atau jumlah perjalanan.</p>
+<p>Modus dapat berjumlah lebih dari satu dalam sebuah set data. Set data dengan satu modus disebut <strong>unimodal</strong>, set data dengan dua modus disebut <strong>bimodal</strong>, dan set data dengan lebih dari dua modus disebut <strong>multimodal</strong>.</p>
+</section>
+<section id="toc-buku-kasus-analisis-modus" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-analisis-modus">Studi Kasus 3.8: Analisis Modus</h3>
+<div id="kasus-analisis-modus" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.8: Analisis Modus
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Modus sangat berguna untuk mengidentifikasi nilai yang paling umum dalam data kategoris maupun numerik diskret. Mari kita gunakan data pola mobilitas mahasiswa ITERA untuk menganalisis modus pada dua tipe variabel berbeda.</p>
+<p><strong>Variabel 1: Jenis Kendaraan (<code>kend</code>) - Kategoris Nominal</strong></p>
+<p>Dari dataset 8 mahasiswa yang telah digunakan sebelumnya, kita dapat membuat tabel frekuensi untuk variabel <code>kend</code>:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-modus-kend" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-modus-kend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.17: Distribusi Frekuensi Jenis Kendaraan
+</figcaption>
+<div aria-describedby="tbl-bab-3-modus-kend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kode</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jenis Kendaraan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">1</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">Sepeda motor pribadi</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Layanan online</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">Sepeda</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Hasil:</strong></p>
+<p>Modus untuk variabel <code>kend</code> adalah <strong>sepeda motor pribadi</strong> (kode 1) dengan frekuensi 4. Artinya, jenis kendaraan yang paling umum digunakan mahasiswa adalah sepeda motor pribadi.</p>
+<p><strong>Variabel 2: Frekuensi Perjalanan Senin (<code>perjalanan_senin</code>) - Numerik Diskret</strong></p>
+<p>Variabel ini menunjukkan berapa kali mahasiswa melakukan perjalanan di hari Senin. Mari kita buat tabel frekuensinya:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-modus-perjalanan" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-modus-perjalanan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.18: Distribusi Frekuensi Perjalanan di Hari Senin
+</figcaption>
+<div aria-describedby="tbl-bab-3-modus-perjalanan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jumlah Perjalanan</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">2</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">3</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(255, 244, 232, 255) !important;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Hasil:</strong></p>
+<p>Data ini <strong>bimodal</strong> karena terdapat dua nilai yang sama-sama memiliki frekuensi tertinggi (3): mahasiswa yang melakukan <strong>2 kali perjalanan</strong> dan <strong>3 kali perjalanan</strong>. Artinya, pola yang paling umum adalah mahasiswa melakukan 2-3 kali perjalanan per hari Senin.</p>
+<p><strong>Interpretasi untuk Perencanaan:</strong></p>
+<ol type="1">
+<li><strong>Jenis Kendaraan</strong>: Dominasi sepeda motor pribadi (modus) mengindikasikan perlunya penyediaan area parkir motor yang memadai</li>
+<li><strong>Frekuensi Perjalanan</strong>: Pola bimodal 2-3 kali perjalanan menunjukkan bahwa kebanyakan mahasiswa melakukan perjalanan pulang-pergi ditambah satu perjalanan tambahan (ke kantin, perpustakaan, dll). Informasi ini berguna untuk merencanakan jadwal layanan transportasi kampus pada jam-jam tertentu</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ukuran-penyebaran-measure-of-dispersion" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="ukuran-penyebaran-measure-of-dispersion"><span class="header-section-number">3.4</span> Ukuran Penyebaran (<em>Measure of Dispersion</em>)</h2>
+<p>Lain halnya dengan ukuran pemusatan, ukuran penyebaran memberikan informasi tentang <strong>keberagaman nilai</strong> suatu kumpulan objek. Dua set data dapat memiliki ukuran pemusatan yang sama, naman belum tentu variasi atau keberagamannya juga sama. Oleh karena itu kita perlu menyajikan ukuran penyebaran di samping ukuran pemusatannya.</p>
+<p>Seperti halnya ukuran kecenderungan memusat, ukuran penyebaran juga dapat digunakan pada seluruh tingkat pengukuran. Tentu saja, untuk setiap tingkat pengukuran terdapat teknik yang berbeda. Teknik-teknik analisis deskriptif yang termasuk ke dalam ukuran penyebaran di antaranya adalah indeks variasi kualitatif (<em>index of qualitative variance</em>, IQV), rentang (<em>range</em>), variansi (<em>variance</em>), dan simpangan baku (<em>standard deviation</em>).</p>
+<section id="indeks-variasi-kualitatif-index-of-qualitative-variance-iqv" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="indeks-variasi-kualitatif-index-of-qualitative-variance-iqv"><span class="header-section-number">3.4.1</span> Indeks Variasi Kualitatif (<em>Index of Qualitative Variance</em>, IQV)</h3>
+<p>IQV adalah satu-satunya ukuran penyebaran yang dapat digunakan untuk variabel nominal <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Meskipun demikian, IQV juga dapat digunakan pada variabel dengan tingkat pengukuran apa pun selama sudah dikelompokkan ke dalam distribusi frekuensi.</p>
+<p>IQV pada dasarnya adalah rasio antara jumlah variasi yang benar-benar teramati dalam distribusi data dengan variasi maksimum yang mungkin ada dalam distribusi tersebut. Makna dari nilai IQV adalah sebagai berikut:</p>
+<ul>
+<li>IQV = 0,00: Tidak ada variasi dalam distribusi data sama sekali, semua objek benar-benar seragam</li>
+<li>IQV = 1,00: Variasi maksimum dalam distribusi data, semua objek benar-benar berbeda satu sama lain</li>
+</ul>
+<p>Perhitungan IQV dilakukan dengan rumus:</p>
+<p><span id="eq-konsep-iqv"><span class="math display">\[
+\text{IQV} = \frac{k(1 - \sum p_i^2)}{k - 1}
+\tag{3.7}\]</span></span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(k\)</span> = Jumlah kategori</li>
+<li><span class="math inline">\(p_i\)</span> = Proporsi pada kategori ke-<span class="math inline">\(i\)</span></li>
+</ul>
+</section>
+<section id="toc-buku-kasus-keberagaman-distribusi-mahasiswa-antar-fakultas" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-keberagaman-distribusi-mahasiswa-antar-fakultas">Studi Kasus 3.9: Keberagaman Distribusi Mahasiswa Antar Fakultas</h3>
+<div id="kasus-keberagaman-distribusi-mahasiswa-antar-fakultas" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.9: Keberagaman Distribusi Mahasiswa Antar Fakultas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Indeks Variasi Kualitatif (IQV) sangat berguna untuk mengukur tingkat keberagaman distribusi data kategoris. Mari kita gunakan data distribusi mahasiswa UIN Raden Intan Lampung berdasarkan fakultas untuk menghitung IQV.</p>
+<p>Dari set data hasil penyebaran kuesioner yang berisi 400 mahasiswa, kita dapat membuat tabel distribusi frekuensi untuk variabel <code>Fakultas</code>:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-iqv-fakultas" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-iqv-fakultas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.19: Distribusi Mahasiswa UIN Raden Intan Lampung Berdasarkan Fakultas
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-iqv-fakultas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fakultas</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Frekuensi</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Proporsi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Ekonomi dan Bisnis Islam</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">0,110</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Syariah</td>
+<td style="text-align: center;">118</td>
+<td style="text-align: center;">0,295</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ushuluddin dan Studi Agama</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">0,145</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dakwah dan Ilmu Komunikasi</td>
+<td style="text-align: center;">130</td>
+<td style="text-align: center;">0,325</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Tarbiyah dan Keguruan</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">0,038</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Sains dan Teknologi</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0,050</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ilmu Sosial dan Ilmu Politik</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0,025</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Adab</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,013</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Kita mengaplikasikan <a href="#eq-konsep-iqv" class="quarto-xref">Persamaan&nbsp;<span>3.7</span></a> dengan langkah-langkah seperti berikut. Simak dan bila perlu tulis ulang langkah-langkahnya oleh Anda.</p>
+<p><strong>Langkah 1: Hitung</strong> <span class="math inline">\(\sum p_i^2\)</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum p_i^2 &amp;= (0,110)^2 + (0,295)^2 + (0,145)^2 + (0,325)^2 + (0,038)^2 \\
+           &amp;\quad + (0,050)^2 + (0,025)^2 + (0,013)^2 \\
+           &amp;= 0,012 + 0,087 + 0,021 + 0,106 + 0,001 + 0,003 + 0,001 + 0,000 \\
+           &amp;= 0,231
+\end{aligned}
+\]</span></p>
+<p><strong>Langkah 2: Hitung IQV</strong></p>
+<p>Dengan <span class="math inline">\(k = 8\)</span> (jumlah fakultas):</p>
+<p><span class="math display">\[
+IQV = \frac{8(1 - 0,231)}{8 - 1} = \frac{8 \times 0,769}{7} = \frac{6,152}{7} = 0,879
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-hasil-iqv" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-hasil-iqv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.20: Hasil Perhitungan IQV
+</figcaption>
+<div aria-describedby="tbl-bab-3-hasil-iqv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Komponen</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Jumlah kategori (k)</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Σpᵢ²</td>
+<td style="text-align: center;">0,231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1 - Σpᵢ²</td>
+<td style="text-align: center;">0,769</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">IQV</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">0,879</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Interpretasi:</strong></p>
+<p>Nilai IQV = 0,879 menunjukkan tingkat keberagaman yang tinggi dalam distribusi mahasiswa antar fakultas. Nilai ini mendekati 1,00, yang berarti distribusi mahasiswa cukup merata di berbagai fakultas (tidak terlalu terkonsentrasi di satu fakultas saja).</p>
+<p>Meskipun ada fakultas dengan jumlah mahasiswa yang lebih banyak seperti Dakwah dan Ilmu Komunikasi (32,5%) dan Syariah (29,5%), distribusi secara keseluruhan masih menunjukkan variasi yang baik. Jika semua mahasiswa hanya berada di satu fakultas, maka IQV = 0,00 (tidak ada variasi sama sekali).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="rentang-range" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="rentang-range"><span class="header-section-number">3.4.2</span> Rentang (<em>Range</em>)</h3>
+<p>Rentang adalah selisih antara nilai tertinggi (maksimum) dan nilai terendah (minimum) dalam suatu distribusi data. Karena itu, rentang hanya dapat digunakan pada variabel interval dan rasio.</p>
+<p>Makna dari perhitungan rentang tidak banyak memberikan informasi terkait keberagaman data jika hanya dikenakan pada satu set data saja. Apabila dibandingkan, maka set data yang rentangnya lebih besar dapat dikatakan lebih beragam.</p>
+</section>
+<section id="toc-buku-kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa">Studi Kasus 3.10: Perbandingan Rentang Biaya Perjalanan Mahasiswa</h3>
+<div id="kasus-perbandingan-rentang-biaya-perjalanan-mahasiswa" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.10: Perbandingan Rentang Biaya Perjalanan Mahasiswa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Rentang dapat digunakan untuk membandingkan tingkat keberagaman data antar kelompok alih-alih untuk menjelaskan satu set data saja. Mari kita bandingkan keberagaman biaya perjalanan sepekan mahasiswa dari dua perguruan tinggi: UIN RIL dan UNILA.</p>
+<p>Berdasarkan data survei pola mobilitas mahasiswa, kita akan menganalisis variabel <code>biaya_perjalanan</code> (biaya perjalanan sepekan dalam rupiah). Perhatikan statistik deskriptif dari kedua kelompok:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-data-rentang" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-data-rentang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.21: Perbandingan Rentang Biaya Perjalanan Sepekan Mahasiswa UIN RIL dan UNILA
+</figcaption>
+<div aria-describedby="tbl-bab-3-data-rentang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kampus</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Minimum (Rp)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Maksimum (Rp)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Rentang (Rp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">UIN RIL</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">150</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">UNILA</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">400</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">400</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Perhitungan Rentang untuk UIN RIL:</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Rentang}_{\text{UIN RIL}} &amp;= \text{Maks} - \text{Min}\\
+&amp;= 150 - 0\\
+&amp;= 150
+\end{aligned}
+\]</span></p>
+<p><strong>Perhitungan Rentang untuk UNILA:</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Rentang}_{\text{UNILA}} &amp;= \text{Maks} - \text{Min}\\
+&amp;=400 - 0\\
+&amp;=400
+\end{aligned}
+\]</span></p>
+<p>Nilai spesifik untuk minimum, maksimum, dan rentang dapat dilihat pada tabel di atas.</p>
+<p><strong>Interpretasi:</strong></p>
+<p>Hasil perhitungan menunjukkan bahwa terdapat variasi yang cukup besar dalam biaya perjalanan sepekan mahasiswa di kedua kampus. Perbandingan rentang biaya perjalanan memberikan informasi penting tentang keberagaman kondisi ekonomi dan pola mobilitas mahasiswa:</p>
+<ol type="1">
+<li><p><strong>Rentang yang Berbeda</strong>: Perbedaan rentang biaya perjalanan antara UIN RIL dan UNILA menunjukkan tingkat keberagaman ekonomi dan pola mobilitas yang berbeda di kedua kampus</p></li>
+<li><p><strong>Variasi Biaya</strong>: Mahasiswa di kedua kampus memiliki spektrum biaya perjalanan yang luas, dari yang sangat rendah (kemungkinan berjalan kaki atau bersepeda) hingga yang cukup tinggi (menggunakan kendaraan bermotor atau transportasi online)</p></li>
+<li><p><strong>Implikasi Ekonomi</strong>: Keberagaman biaya perjalanan mencerminkan perbedaan kondisi ekonomi mahasiswa dan pilihan moda transportasi yang tersedia</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="kuartil-desil-dan-persentil" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="kuartil-desil-dan-persentil"><span class="header-section-number">3.4.3</span> Kuartil, Desil, dan Persentil</h3>
+<p>Kuartil, desil, dan persentil adalah ukuran penyebaran yang digunakan untuk membagi data menjadi beberapa bagian yang sama besar. Kuartil membagi data menjadi <strong>empat</strong> bagian yang sama besar, desil membagi data menjadi <strong>sepuluh</strong> bagian yang sama besar, dan persentil membagi data menjadi <strong>seratus</strong> bagian yang sama besar.</p>
+<p>Terdapat tiga jenis kuartil, yaitu kuartil bawah (<span class="math inline">\(Q_1\)</span>), kuartil tengah (<span class="math inline">\(Q_2\)</span>), dan kuartil atas (<span class="math inline">\(Q_3\)</span>).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ilustrasi-kuartil" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ilustrasi-kuartil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/bab-3-kuartil.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="104">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilustrasi-kuartil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;3.1: Ilustrasi Kuartil
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-kasus-analisis-posisi-data-dengan-kuartil" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-analisis-posisi-data-dengan-kuartil">Studi Kasus 3.11: Analisis Posisi Data dengan Kuartil</h3>
+<div id="kasus-analisis-posisi-data-dengan-kuartil" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.11: Analisis Posisi Data dengan Kuartil
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kuartil membagi distribusi data menjadi empat bagian yang sama. Ini sangat berguna untuk memahami posisi suatu nilai dalam keseluruhan data. Mari kita gunakan kembali data biaya perjalanan mahasiswa UNILA.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-striped table-hover caption-top table-sm small">
+<caption>Nilai Kuartil Biaya Perjalanan Mahasiswa UNILA (n = 394)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Statistik</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Posisi Data</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Nilai (Ribu Rp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">25%</td>
+<td style="text-align: center;">Kuartil Bawah (Q1)</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">Membatasi 25% data terbawah</td>
+<td style="text-align: center;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">50%</td>
+<td style="text-align: center;">Kuartil Tengah (Q2/Median)</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">Membatasi 50% data terbawah</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">75%</td>
+<td style="text-align: center;">Kuartil Atas (Q3)</td>
+<td style="text-align: center; font-weight: bold; background-color: rgba(232, 244, 248, 255) !important;">Membatasi 75% data terbawah</td>
+<td style="text-align: center;">100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Cara Menentukan Kuartil:</strong></p>
+<ol type="1">
+<li><strong>Kuartil Bawah (<span class="math inline">\(Q_1\)</span>):</strong>
+<ul>
+<li>Urutkan data dari terkecil hingga terbesar.</li>
+<li>Cari nilai pada posisi <span class="math inline">\(\frac{1(n+1)}{4}\)</span>.</li>
+<li>Nilai ini memisahkan 25% data terendah dari sisa 75% data lainnya.</li>
+</ul></li>
+<li><strong>Kuartil Atas (<span class="math inline">\(Q_3\)</span>):</strong>
+<ul>
+<li>Data diurutkan dari terkecil hingga terbesar.</li>
+<li>Cari nilai pada posisi <span class="math inline">\(\frac{3(n+1)}{4}\)</span>.</li>
+<li>Nilai ini memisahkan 75% data terendah dari 25% data tertinggi.</li>
+</ul></li>
+</ol>
+<p><strong>Interpretasi:</strong></p>
+<p>Dari total <strong>394</strong> mahasiswa yang diamati, kita dapat menafsirkan posisi data sebagai berikut:</p>
+<ol type="1">
+<li><strong>Kuartil Bawah (<span class="math inline">\(Q_1\)</span>):</strong> Sebesar 25% dari populasi (sekitar <strong>98</strong> mahasiswa) memiliki biaya perjalanan sepekan kurang dari atau sama dengan nilai <span class="math inline">\(Q_1\)</span>. Ini menandakan kelompok dengan biaya transportasi paling efisien.</li>
+<li><strong>Kuartil Tengah (<span class="math inline">\(Q_2\)</span>):</strong> Sebesar 50% (sekitar <strong>197</strong> mahasiswa) memiliki biaya perjalanan kurang dari atau sama dengan median. Ini adalah titik tengah distribusi.</li>
+<li><strong>Kuartil Atas (<span class="math inline">\(Q_3\)</span>):</strong> Sebesar 75% (sekitar <strong>296</strong> mahasiswa) memiliki biaya perjalanan di bawah nilai <span class="math inline">\(Q_3\)</span>. Artinya, hanya 25% sisanya (sekitar <strong>98</strong> mahasiswa) yang menghabiskan biaya perjalanan di atas nilai tersebut (kelompok dengan biaya tinggi).</li>
+</ol>
+<p>Pemahaman ini penting untuk melihat sebaran beban biaya di kalangan mahasiswa, apakah terkonsentrasi di nilai rendah atau tinggi.</p>
+</div>
+</div>
+</div>
+<p>Makna dari hasil perhitungan kuartil adalah nilai-nilai yang menjadi kuartil bawah, kuartil tengah, dan kuartil atas adalah nilai-nilai yang menjadi pembatas jumlah observasi sebanyak masing-masing 25% ketika setelah diurutkan dari kecil ke besar. Dengan begitu pula, maka kuartil <strong>tidak dapat</strong> dikenakan pada variabel dengan <strong>tingkat pengukuran nominal</strong>.</p>
+</section>
+<section id="variansi-variance-dan-simpangan-baku-standard-deviation" class="level3" data-number="3.4.4">
+<h3 data-number="3.4.4" class="anchored" data-anchor-id="variansi-variance-dan-simpangan-baku-standard-deviation"><span class="header-section-number">3.4.4</span> Variansi (<em>Variance</em>) dan Simpangan Baku (<em>Standard Deviation</em>)</h3>
+<p>Variansi dan simpangan baku adalah ukuran penyebaran yang paling memberikan banyak informasi tentang variasi nilai suatu variabel dari sekumpulan objek. Variansi dan simpangan baku dapat dikatakan <strong>ukuran seberapa dekat nilai tiap-tiap objek dengan nilai rata-ratanya.</strong> Ini adalah makna dari variansi dan simpangan baku. Dengan kata lain, ukuran ini adalah rata-rata jarak nilai setiap objek dengan nilai rata-rata seluruh objek tersebut.</p>
+<p>Variansi dihitung dengan rumus yang ditampilkan pada <a href="#eq-konsep-variansi" class="quarto-xref">Persamaan&nbsp;<span>3.8</span></a>. Satuan dari nilai variansi sama dengan satuan variabel yang dianalisisnya, tetapi karena dikuadratkan, maka satuannya juga ikut dikuadratkan.</p>
+<p><span id="eq-konsep-variansi"><span class="math display">\[
+\text{Variansi} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n}
+\tag{3.8}\]</span></span></p>
+<p>Karena nilai variansi dihasilkan dari kuadrat selisih nilai objek dengan rata-rata, maka satuannya juga ikut dikuadratkan. Ini membuat penafsiran menjadi aneh. Untuk menormalkannya, ditariklah akar kuadrat dari variansi itu yang dinamakan <strong>simpangan baku</strong> (<em>standard deviation</em>).</p>
+<p><span id="eq-konsep-simpangan-baku"><span class="math display">\[
+\begin{aligned}
+\text{Simpangan Baku} &amp;= \sqrt{\text{Variansi}}\\
+&amp;=\sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n}}
+\end{aligned}
+\tag{3.9}\]</span></span></p>
+<p>Nilai variansi dan simpangan baku yang kecil menunjukkan bahwa nilai tiap-tiap objek cenderung berdekatan dengan nilai rata-ratanya. Sebaliknya, nilai variansi dan simpangan baku yang besar menunjukkan bahwa nilai tiap-tiap objek cenderung berjauhan dengan nilai rata-ratanya.</p>
+</section>
+<section id="toc-buku-kasus-menghitung-variansi-dan-simpangan-baku-biaya" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-menghitung-variansi-dan-simpangan-baku-biaya">Studi Kasus 3.12: Menghitung Variansi dan Simpangan Baku Biaya Perjalanan</h3>
+<div id="kasus-menghitung-variansi-dan-simpangan-baku-biaya" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 3.12: Menghitung Variansi dan Simpangan Baku Biaya Perjalanan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mari kita hitung variansi dan simpangan baku dari sampel kecil biaya perjalanan sepekan (dalam ribu rupiah) dari 5 mahasiswa. Ini akan membantu kita memahami bagaimana ukuran penyebaran dihitung langkah demi langkah.</p>
+<p>Data biaya perjalanan (<code>X</code>): 50, 60, 55, 70, 65.</p>
+<p><strong>Langkah 1: Hitung Rata-rata (<span class="math inline">\(\bar{x}\)</span>)</strong></p>
+<p><span class="math display">\[
+\bar{x} = \frac{50 + 60 + 55 + 70 + 65}{5} = \frac{300}{5} = 60
+\]</span></p>
+<p><strong>Langkah 2: Buat Tabel Perhitungan <span class="math inline">\((x_i - \bar{x})^2\)</span></strong></p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-simulasi-variansi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-simulasi-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.22: Perhitungan Selisih Kuadrat
+</figcaption>
+<div aria-describedby="tbl-bab-3-simulasi-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; empty-cells: hide; border-bottom: hidden;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Data Asli
+</div></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Pusat
+</div></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Deviasi
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mahasiswa</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Biaya (X)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Rata-rata (x̄)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Selisih (X - x̄)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Kuadrat (X - x̄)²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">-10</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">-5</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; border-bottom: 2px solid #000;">E</td>
+<td style="text-align: center; border-bottom: 2px solid #000;">65</td>
+<td style="text-align: center; border-bottom: 2px solid #000;">60</td>
+<td style="text-align: center; border-bottom: 2px solid #000;">5</td>
+<td style="text-align: center; border-bottom: 2px solid #000;">25</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Langkah 3: Hitung Jumlah Kuadrat Selisih</strong></p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(x_i - \bar{x})^2 = 100 + 0 + 25 + 100 + 25 = 250
+\]</span></p>
+<p><strong>Langkah 4: Hitung Variansi dan Simpangan Baku</strong></p>
+<p>Sesuai <a href="#eq-konsep-variansi" class="quarto-xref">Persamaan&nbsp;<span>3.8</span></a>, kita bagi jumlah tersebut dengan <span class="math inline">\(n = 5\)</span>:</p>
+<p><span class="math display">\[
+\text{Variansi} = \frac{250}{5} = 50
+\]</span></p>
+<p>Simpangan baku adalah akar kuadrat dari variansi:</p>
+<p><span class="math display">\[
+\text{Simpangan Baku} = \sqrt{50} \approx 7,07
+\]</span></p>
+<p><strong>Interpretasi:</strong></p>
+<p>Simpangan baku sebesar 7,07 (ribu rupiah) menunjukkan rata-rata penyimpangan biaya perjalanan setiap mahasiswa dari biaya rata-rata kelompoknya.</p>
+<ul>
+<li>Semakin <strong>kecil</strong> simpangan baku, semakin seragam biaya perjalanan mahasiswa (data mengumpul di sekitar rata-rata).</li>
+<li>Semakin <strong>besar</strong> simpangan baku, semakin bervariasi biaya perjalanan mahasiswa (data menyebar jauh dari rata-rata).</li>
+</ul>
+<p>Dalam bidang PWK, wilayah dengan simpangan baku pendapatan atau pengeluaran yang tinggi menunjukkan ketimpangan yang tinggi, yang mungkin memerlukan intervensi kebijakan yang berbeda dibandingkan wilayah yang cenderung homogen.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="rangkuman-teknik-analisis-statistik-deskriptif" class="level3" data-number="3.4.5">
+<h3 data-number="3.4.5" class="anchored" data-anchor-id="rangkuman-teknik-analisis-statistik-deskriptif"><span class="header-section-number">3.4.5</span> Rangkuman Teknik Analisis Statistik Deskriptif</h3>
+<p>Pemilihan teknik analisis statistik deskriptif sangat bergantung pada tujuan analisis (apakah melihat pemusatan atau penyebaran) dan tingkat pengukuran variabel yang tersedia. <a href="#tbl-rangkuman-deskriptif" class="quarto-xref">Tabel&nbsp;<span>3.23</span></a> merangkum berbagai teknik yang telah dipelajari beserta syarat penggunaannya.</p>
+<div class="cell">
+<div id="tbl-rangkuman-deskriptif" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rangkuman-deskriptif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.23: Rangkuman Teknik Analisis Statistik Deskriptif
+</figcaption>
+<div aria-describedby="tbl-rangkuman-deskriptif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">No</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Analisis</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Tingkat Pengukuran</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Makna Singkat Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">1</td>
+<td style="text-align: left;">Frekuensi &amp; Persentase</td>
+<td style="text-align: left;">Nominal, Ordinal</td>
+<td style="text-align: left;">Jumlah atau proporsi kemunculan suatu nilai dalam distribusi</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">2</td>
+<td style="text-align: left;">Rasio</td>
+<td style="text-align: left;">Nominal, Ordinal</td>
+<td style="text-align: left;">Perbandingan relatif jumlah satu kategori terhadap kategori lain</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">3</td>
+<td style="text-align: left;">Laju (*Rate*)</td>
+<td style="text-align: left;">Metrik (jumlah kejadian)</td>
+<td style="text-align: left;">Intensitas kejadian relatif terhadap populasi berisiko atau waktu</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">4</td>
+<td style="text-align: left;">Modus</td>
+<td style="text-align: left;">Nominal, Ordinal, Metrik</td>
+<td style="text-align: left;">Nilai yang paling sering muncul (tren)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">5</td>
+<td style="text-align: left;">Median</td>
+<td style="text-align: left;">Ordinal, Metrik</td>
+<td style="text-align: left;">Nilai tengah yang membagi data menjadi dua bagian sama besar</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">6</td>
+<td style="text-align: left;">Rata-rata (*Mean*)</td>
+<td style="text-align: left;">Metrik</td>
+<td style="text-align: left;">Pusat aritmatika yang mewakili keseluruhan nilai</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">7</td>
+<td style="text-align: left;">IQV</td>
+<td style="text-align: left;">Nominal, Ordinal</td>
+<td style="text-align: left;">Derajat keberagaman (heterogenitas) data kualitatif</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">8</td>
+<td style="text-align: left;">Rentang (*Range*)</td>
+<td style="text-align: left;">Metrik</td>
+<td style="text-align: left;">Selisih total antara nilai tertinggi dan terendah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; font-weight: bold;">9</td>
+<td style="text-align: left;">Kuartil/Persentil</td>
+<td style="text-align: left;">Ordinal, Metrik</td>
+<td style="text-align: left;">Posisi nilai yang membagi data terurut menjadi bagian-bagian proporsional</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; font-weight: bold;">10</td>
+<td style="text-align: left;">Variansi &amp; Simpangan Baku</td>
+<td style="text-align: left;">Metrik</td>
+<td style="text-align: left;">Rata-rata jarak penyimpangan setiap data terhadap nilai rata-ratanya</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-statistik-deskriptif-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-statistik-deskriptif-1">Soal Latihan 3.1</h3>
+<div id="latihan-statistik-deskriptif-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 3.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perhatikan cuplikan set data hasil pengumpulan kuesioner yang terdiri atas 6 responden berikut.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-eval-4-preview" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-eval-4-preview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.24: Cuplikan data survei mahasiswa
+</figcaption>
+<div aria-describedby="tbl-bab-3-eval-4-preview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">KodeResp</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Usia</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Fakultas</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">ThnMsk</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">UangSaku</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Jarak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">001</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">19,27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">002</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">003</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,56</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">004</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2022</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">005</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,69</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">006</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1,37</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Adapun keterangan dari variabel-variabel tersebut (metadata) adalah sebagai berikut:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-bab-3-eval-4-metadata" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bab-3-eval-4-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;3.25: Metadata variabel survei mahasiswa
+</figcaption>
+<div aria-describedby="tbl-bab-3-eval-4-metadata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nama Variabel</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Deskripsi</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Nilai-nilai yang valid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">`KodeResp`</td>
+<td style="text-align: left;">Nomor urut responden</td>
+<td style="text-align: left;">tiga digit angka, hingga jumlah responden minimal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`Usia`</td>
+<td style="text-align: left;">Usia responden (tahun)</td>
+<td style="text-align: left;">18 - ∞</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">`Fakultas`</td>
+<td style="text-align: left;">Fakultas mahasiswa</td>
+<td style="text-align: left;">\makecell[l]{1 = Fakultas Syariah\\2 = Fakultas Tarbiyah dan Keguruan\\3 = Fakultas Dakwah dan Komunikasi}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`ThnMsk`</td>
+<td style="text-align: left;">Tahun masuk kuliah (Masehi)</td>
+<td style="text-align: left;">2018 - 2022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">`UangSaku`</td>
+<td style="text-align: left;">Uang saku mahasiswa per bulan</td>
+<td style="text-align: left;">\makecell[l]{1 = $&lt;$1 juta rupiah\\2 = 1-2 juta rupiah\\3 = 2-3 juta rupiah\\4 = 3-4 juta\\5 = $&gt;$4 juta}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">`Jarak`</td>
+<td style="text-align: left;">Jarak tempat tinggal mahasiswa dari kampus (km)</td>
+<td style="text-align: left;">0 - ∞</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<ol type="1">
+<li>Identifikasilah statistik deskriptif yang dapat dikenakan pada variabel-variabel berikut: <span class="capaian">STP-2.2</span></li>
+</ol>
+<ol type="a">
+<li>Fakultas</li>
+<li>Uang saku</li>
+<li>Jarak</li>
+</ol>
+<p>Sertakan juga hasil perhitungan kalian dengan langkah yang dapat dipertanggungjawabkan. 2. Interpretasikan salah satu hasil statistik deskriptif yang telah dihitung pada masing-masing variabel. <span class="capaian">STP-2.3</span></p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ewing2020basic" class="csl-entry" role="listitem">
+Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+</div>
+<div id="ref-healey2021statistics" class="csl-entry" role="listitem">
+Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./02-data-terstruktur.html" class="pagination-link" aria-label="Data Terstruktur">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-visualisasi-data.html" class="pagination-link" aria-label="Visualisasi Data Kuantitatif">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

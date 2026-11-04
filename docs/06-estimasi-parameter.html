@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Estimasi Parameter – Buku Ajar Statistika untuk Perencanaan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./07-uji-hipotesis-satu-populasi.html" rel="next">
+<link href="./05-pengantar-inferensial.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a64f2b92d8b4b45ab5f5d9261e8b8c9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-estimasi-parameter.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistika untuk Perencanaan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-a-pengantar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lembar Persembahan</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lampiran</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tabel Statistik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#toc-buku-capaian-estimasi-parameter" id="toc-toc-buku-capaian-estimasi-parameter" class="nav-link active" data-scroll-target="#toc-buku-capaian-estimasi-parameter">Capaian Pembelajaran Bab 6</a></li>
+  <li><a href="#statistik-vs.-parameter" id="toc-statistik-vs.-parameter" class="nav-link" data-scroll-target="#statistik-vs.-parameter"><span class="header-section-number">6.1</span> Statistik vs.&nbsp;Parameter</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-statistik-vs-parameter" id="toc-toc-buku-kasus-statistik-vs-parameter" class="nav-link" data-scroll-target="#toc-buku-kasus-statistik-vs-parameter">Studi Kasus 6.1: Statistik vs Parameter</a></li>
+  </ul></li>
+  <li><a href="#estimasi-titik-vs.-estimasi-rentang" id="toc-estimasi-titik-vs.-estimasi-rentang" class="nav-link" data-scroll-target="#estimasi-titik-vs.-estimasi-rentang"><span class="header-section-number">6.2</span> Estimasi Titik vs.&nbsp;Estimasi Rentang</a>
+  <ul class="collapse">
+  <li><a href="#estimasi-titik" id="toc-estimasi-titik" class="nav-link" data-scroll-target="#estimasi-titik"><span class="header-section-number">6.2.1</span> Estimasi Titik</a></li>
+  <li><a href="#toc-buku-kasus-keterbatasan-estimasi-titik" id="toc-toc-buku-kasus-keterbatasan-estimasi-titik" class="nav-link" data-scroll-target="#toc-buku-kasus-keterbatasan-estimasi-titik">Studi Kasus 6.2: Keterbatasan Estimasi Titik</a></li>
+  <li><a href="#estimasi-rentang" id="toc-estimasi-rentang" class="nav-link" data-scroll-target="#estimasi-rentang"><span class="header-section-number">6.2.2</span> Estimasi Rentang</a></li>
+  <li><a href="#toc-buku-kasus-keuntungan-estimasi-rentang" id="toc-toc-buku-kasus-keuntungan-estimasi-rentang" class="nav-link" data-scroll-target="#toc-buku-kasus-keuntungan-estimasi-rentang">Studi Kasus 6.3: Keuntungan Estimasi Rentang</a></li>
+  </ul></li>
+  <li><a href="#konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang" id="toc-konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang" class="nav-link" data-scroll-target="#konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang"><span class="header-section-number">6.3</span> Konsep Perhitungan Rentang Kepercayaan Sebagai Estimasi Rentang</a>
+  <ul class="collapse">
+  <li><a href="#perhitungan-rentang-kepercayaan-rata-rata" id="toc-perhitungan-rentang-kepercayaan-rata-rata" class="nav-link" data-scroll-target="#perhitungan-rentang-kepercayaan-rata-rata"><span class="header-section-number">6.3.1</span> Perhitungan Rentang Kepercayaan Rata-rata</a></li>
+  <li><a href="#toc-buku-kasus-ci-jarak-hunian" id="toc-toc-buku-kasus-ci-jarak-hunian" class="nav-link" data-scroll-target="#toc-buku-kasus-ci-jarak-hunian">Studi Kasus 6.4: Menghitung Rata-rata Jarak Tempat Tinggal Mahasiswa ITERA Berdasarkan Jenis Tempat Tinggalnya</a></li>
+  <li><a href="#toc-buku-latihan-estimasi-parameter-1" id="toc-toc-buku-latihan-estimasi-parameter-1" class="nav-link" data-scroll-target="#toc-buku-latihan-estimasi-parameter-1">Soal Latihan 6.1</a></li>
+  <li><a href="#perhitungan-rentang-kepercayaan-proporsi" id="toc-perhitungan-rentang-kepercayaan-proporsi" class="nav-link" data-scroll-target="#perhitungan-rentang-kepercayaan-proporsi"><span class="header-section-number">6.3.2</span> Perhitungan Rentang Kepercayaan Proporsi</a></li>
+  <li><a href="#toc-buku-kasus-ci-proporsi-hunian" id="toc-toc-buku-kasus-ci-proporsi-hunian" class="nav-link" data-scroll-target="#toc-buku-kasus-ci-proporsi-hunian">Studi Kasus 6.5: Proporsi Mahasiswa Berdasarkan Jenis Tempat Tinggal</a></li>
+  <li><a href="#toc-buku-latihan-estimasi-parameter-2" id="toc-toc-buku-latihan-estimasi-parameter-2" class="nav-link" data-scroll-target="#toc-buku-latihan-estimasi-parameter-2">Soal Latihan 6.2</a></li>
+  </ul></li>
+  <li><a href="#sec-tingkat-kepercayaan" id="toc-sec-tingkat-kepercayaan" class="nav-link" data-scroll-target="#sec-tingkat-kepercayaan"><span class="header-section-number">6.4</span> Lebih Dalam tentang Tingkat Kepercayaan (<em>Confidence Level</em>)</a>
+  <ul class="collapse">
+  <li><a href="#toc-buku-kasus-lebar-rentang" id="toc-toc-buku-kasus-lebar-rentang" class="nav-link" data-scroll-target="#toc-buku-kasus-lebar-rentang">Studi Kasus 6.6: Pengaruh Tingkat Kepercayaan terhadap Lebar Rentang Kepercayaan</a></li>
+  </ul></li>
+  <li><a href="#kesimpulan-interpretasi-estimasi-parameter" id="toc-kesimpulan-interpretasi-estimasi-parameter" class="nav-link" data-scroll-target="#kesimpulan-interpretasi-estimasi-parameter"><span class="header-section-number">6.5</span> Kesimpulan: Interpretasi Estimasi Parameter</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab-6-estimasi-parameter" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="toc-buku-capaian-estimasi-parameter" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-estimasi-parameter">Capaian Pembelajaran Bab 6</h2>
+<div id="capaian-estimasi-parameter" class="buku-callout">
+<div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setelah mempelajari bab ini, Anda diharapkan mampu memaknai interval kepercayaan estimasi sebuah parameter <span class="capaian">STP-5.1</span>.</p>
+</div>
+</div>
+</div>
+<p>Estimasi parameter adalah teknik dalam statistika inferensial untuk <strong>memperkirakan nilai karakteristik populasi</strong> (parameter) <strong>berdasarkan data sampel</strong> (statistik) <span class="citation" data-cites="healey2021statistics tjokropandojo2021pengantar">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>; <a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>. Konsep dasar yang akan kita pelajari di antaranya:</p>
+<ol type="1">
+<li>perbedaan antara statistik dan parameter,</li>
+<li>estimasi titik dan estimasi rentang, serta</li>
+<li>tingkat kepercayaan (<em>confidence level</em>).</li>
+</ol>
+<p>Selanjutnya, konsep-konsep dasar ini menjadi dasar untuk mempelajari <strong>perhitungan estimasi parameter</strong> untuk <strong>proporsi</strong> dan <strong>rata-rata</strong>, serta interpretasi hasil estimasi.</p>
+</section>
+<section id="statistik-vs.-parameter" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="statistik-vs.-parameter"><span class="header-section-number">6.1</span> Statistik vs.&nbsp;Parameter</h2>
+<p>Dalam statistika, kita akan sering menjumpai dua istilah penting, yaitu <strong>statistik</strong> dan <strong>parameter</strong>. Keduanya sama-sama merupakan ukuran kuantitatif yang digunakan untuk menggambarkan karakteristik data. Akan tetapi, perbedaannya terletak pada <strong>sumber datanya</strong>. Statistik diperoleh dari data <strong>sampel</strong>, sedangkan parameter adalah ukuran yang menggambarkan kondisi <strong>populasi</strong> secara keseluruhan <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>.</p>
+<p>Karena parameter adalah ukuran untuk populasi, mengukurnya hanya bisa dilakukan dengan melibatkan seluruh populasi, yang disebut juga <strong>sensus</strong>. Karena sulit dilakukan, maka <strong>statistik digunakan untuk mengestimasi parameter</strong>.</p>
+<p>Cara menyatakan ukuran statistik dan parameter, yakni menggunakan simbol-simbol matematis <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>, disajikan dalam tabel berikut.</p>
+<div class="cell">
+<div id="tbl-simbol-statistik-parameter" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-simbol-statistik-parameter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.1: Simbol-simbol yang Digunakan Untuk Statistik dan Parameter
+</figcaption>
+<div aria-describedby="tbl-simbol-statistik-parameter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Ukuran</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Statistik (Sampel)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Parameter (Populasi)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rata-rata</td>
+<td style="text-align: left;">$\bar{x}$</td>
+<td style="text-align: left;">$\mu$</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Simpangan baku</td>
+<td style="text-align: left;">$s$</td>
+<td style="text-align: left;">$\sigma$</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variansi</td>
+<td style="text-align: left;">$s^2$</td>
+<td style="text-align: left;">$\sigma^2$</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proporsi</td>
+<td style="text-align: left;">$\hat{p}$</td>
+<td style="text-align: left;">$P$</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jumlah nilai</td>
+<td style="text-align: left;">$x$</td>
+<td style="text-align: left;">$X$</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ukuran observasi</td>
+<td style="text-align: left;">$n$</td>
+<td style="text-align: left;">$N$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<section id="toc-buku-kasus-statistik-vs-parameter" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-statistik-vs-parameter">Studi Kasus 6.1: Statistik vs Parameter</h3>
+<div id="kasus-statistik-vs-parameter" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.1: Statistik vs Parameter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mengingat kembali studi kasus pada bab sebelumnya, diketahui populasi seluruh mahasiswa aktif ITERA pada pertengahan tahun 2023 berjumlah 18.877 orang. Namun, karena keterbatasan biaya dan waktu, survei hanya dilakukan terhadap sebagian mahasiswa, yaitu sebanyak 428 orang sebagai sampel.</p>
+<p>Misalkan kita ingin mengetahui rata-rata usia para mahasiswa tersebut. Dengan menghitung usia 428 responden tersebut, kita akan memperoleh rata-rata usianya sebesar 20,90 tahun. Angka ini merupakan sebuah <strong>statistik</strong> karena dihitung berdasarkan data sampel. Kita akan menggunakan simbol <span class="math inline">\(\bar{x}\)</span> untuk menerangkan rata-rata sampel ini, sehingga <span class="math inline">\(\bar{x} = 20,90\)</span> tahun.</p>
+<p>Lalu, apa <strong>parameter</strong> dalam kasus ini? Parameternya adalah <strong>nilai rata-rata usia yang sebenarnya dari keseluruhan 18.877 mahasiswa aktif ITERA</strong> tersebut. Angka sesungguhnya ini kita simbolkan dengan <span class="math inline">\(\mu\)</span>. Karena parameter hanya bisa diketahui dari sensus terhadap seluruh populasi, nilai <span class="math inline">\(\mu\)</span> ini tidak akan pernah kita ketahui persis jika sensus tidak pernah dilakukan.</p>
+<p>Di sinilah statistik digunakan: kita memakai nilai statistik sampel (<span class="math inline">\(\bar{x} = 20,90\)</span>) sebagai alat ukur untuk memperkirakan atau mengestimasi besaran parameter populasi (<span class="math inline">\(\mu\)</span>).</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="estimasi-titik-vs.-estimasi-rentang" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="estimasi-titik-vs.-estimasi-rentang"><span class="header-section-number">6.2</span> Estimasi Titik vs.&nbsp;Estimasi Rentang</h2>
+<p>Karena kita jarang mengetahui nilai parameter dan lebih sering bisa memperoleh statistik, maka nilai parameter kita perkirakan dari nilai statistik. Proses menghasilkan perkiraan ini disebut <strong>estimasi</strong>. Estimasi berarti <strong>memperkirakan nilai parameter</strong> (populasi) berdasarkan <strong>hasil perhitungan statistik</strong> (sampel). Terdapat dua jenis estimasi yang umum digunakan, yaitu <strong>estimasi titik</strong> dan <strong>estimasi rentang</strong> <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>.</p>
+<section id="estimasi-titik" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="estimasi-titik"><span class="header-section-number">6.2.1</span> Estimasi Titik</h3>
+<p>Estimasi titik (<em>point estimate</em>) adalah estimasi nilai suatu parameter hanya dengan <strong>satu angka tunggal saja</strong>. Angka ini dihasilkan dari statistik sampel yang kita kumpulkan <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Ciri utama estimasi titik adalah ia hanya terdiri dari satu nilai tunggal. Karena hanya memiliki satu nilai saja, kemungkinan kesalahannya sangat besar, karena sangat mungkin nilai tersebut berbeda jauh dari parameter yang sebenarnya.</p>
+</section>
+<section id="toc-buku-kasus-keterbatasan-estimasi-titik" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-keterbatasan-estimasi-titik">Studi Kasus 6.2: Keterbatasan Estimasi Titik</h3>
+<div id="kasus-keterbatasan-estimasi-titik" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.2: Keterbatasan Estimasi Titik
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Melanjutkan contoh sebelumnya, estimasi titik dari rata-rata usia mahasiswa ITERA adalah sebesar 20,90 tahun. Angka 20,90 tahun ini kita peroleh dari 428 responden, lalu kita gunakan sebagai penduga untuk parameter rata-rata usia seluruh mahasiswa ITERA (<span class="math inline">\(\mu\)</span>).</p>
+<p>Namun, kita tidak bisa memastikan apakah benar rata-rata populasi seluruh mahasiswa <em>tepat sama</em> dengan 20,90 tahun. Mungkin saja rata-rata populasi sebenarnya (parameter) adalah mendekati 20,50 tahun, 21,40 tahun, atau nilai lainnya. Hal inilah yang digambarkan pada <a href="#fig-ilustrasi-estimasi-titik-usia" class="quarto-xref">Gambar&nbsp;<span>6.1</span></a> berikut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ilustrasi-estimasi-titik-usia" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ilustrasi-estimasi-titik-usia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-ilustrasi-estimasi-titik-usia-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilustrasi-estimasi-titik-usia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.1: Ilustrasi Estimasi Titik Usia Mahasiswa
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Di sinilah keterbatasan estimasi titik terlihat; ia hanya menyajikan satu angka saja, sehingga sangat rentan meleset dari nilai parameter yang sebenarnya. Oleh karena itu, kita membutuhkan estimasi yang lebih “aman”, yakni estimasi berupa rentang nilai yang akan kita pelajari pada bagian selanjutnya.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="estimasi-rentang" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="estimasi-rentang"><span class="header-section-number">6.2.2</span> Estimasi Rentang</h3>
+<p>Berbeda dari estimasi titik, estimasi rentang (<em>interval estimate</em>) menetapkan parameter populasi dalam sebuah rentang nilai. Rentang inilah yang disebut interval kepercayaan (<em>confidence interval</em>), yang memuat nilai parameter populasi yang sebenarnya. Dengan demikian, kita bisa menebak parameter yang sebenarnya dengan kemungkinan yang lebih besar <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Rentang kepercayaan dibentuk dari dua nilai batas, yaitu batas bawah (<em>lower limit</em>) dan batas atas (<em>upper limit</em>). Batas bawah dan batas atas ini diperoleh dari pengurangan dan penambahan margin kesalahan (<em>margin of error</em>) dari estimasi titik yang kita hitung dari sampel.</p>
+</section>
+<section id="toc-buku-kasus-keuntungan-estimasi-rentang" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-keuntungan-estimasi-rentang">Studi Kasus 6.3: Keuntungan Estimasi Rentang</h3>
+<div id="kasus-keuntungan-estimasi-rentang" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.3: Keuntungan Estimasi Rentang
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Melanjutkan contoh usia mahasiswa, alih-alih hanya menyatakan estimasi parameter sebesar 20,90 tahun, misalkan kita memperhitungkan pula <em>margin of error</em>-nya sebesar <span class="math inline">\(\pm 0,60\)</span> tahun. Hasil pengurangannya memperoleh batas bawah interval pada 20,30 tahun, dan penambahannya menghasilkan batas atas interval usia pada 21,50 tahun.</p>
+<p>Artinya, kita memperkirakan bahwa nilai parameter rata-rata usia seluruh mahasiswa ITERA berada pada rentang antara 20,30 tahun hingga 21,50 tahun. Seandainya parameter sesungguhnya adalah <span class="math inline">\(\mu = 21,40\)</span> tahun (salah satu kemungkinan pada <a href="#fig-ilustrasi-estimasi-titik-usia" class="quarto-xref">Gambar&nbsp;<span>6.1</span></a>), nilai itu tertangkap di dalam rentang ini, sedangkan estimasi titik 20,90 tahun meleset.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ilustrasi-estimasi-rentang-usia" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ilustrasi-estimasi-rentang-usia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-ilustrasi-estimasi-rentang-usia-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilustrasi-estimasi-rentang-usia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.2: Ilustrasi Estimasi Rentang Usia Mahasiswa
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Estimasi ini jauh lebih mendekati kebenaran dibandingkan hanya menyebut estimasi titik sebesar 20,90 tahun tadi. Memperhitungkan ketidakpastian dalam proses pengambilan sampel dengan batas-batas ini membuat kita menemukan rentang parameter seperti yang diilustrasikan oleh area arsir berwarna biru pada <a href="#fig-ilustrasi-estimasi-rentang-usia" class="quarto-xref">Gambar&nbsp;<span>6.2</span></a> tersebut.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang"><span class="header-section-number">6.3</span> Konsep Perhitungan Rentang Kepercayaan Sebagai Estimasi Rentang</h2>
+<p><strong>Rentang kepercayaan</strong> atau <strong>interval kepercayaan</strong> <em>(confidence interval)</em> adalah bentuk estimasi rentang dalam statistika inferensial yang merupakan <strong>estimasi titik</strong> (<span class="math inline">\(\bar{x}\)</span> atau <span class="math inline">\(\hat{p}\)</span>) <strong>yang kita kurangkan dan tambahkan dengan</strong> <strong><em>margin of error</em></strong> (MoE) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Jadi, rumus dasar untuk rentang kepercayaan adalah berikut.</p>
+<p><span id="eq-confidence-interval"><span class="math display">\[
+c.i. = \text{estimasi titik} \pm MoE
+\tag{6.1}\]</span></span></p>
+<p>Sedangkan <span class="math inline">\(MoE\)</span> sendiri sebenarnya adalah perkalian antara <strong>nilai kritis</strong> dan <em>standard error</em>. Dengan demikian, rumus dasar <em>confidence interval</em> sebenarnya adalah:</p>
+<p><span id="eq-margin-of-error"><span class="math display">\[
+MoE = Z_{\alpha/2} \times \text{S.E.}
+\tag{6.2}\]</span></span></p>
+<p>Maka, dengan mensubstitusi <span class="math inline">\(MoE\)</span> dengan <a href="#eq-margin-of-error" class="quarto-xref">Persamaan&nbsp;<span>6.2</span></a>, <a href="#eq-confidence-interval" class="quarto-xref">Persamaan&nbsp;<span>6.1</span></a> menjadi:</p>
+<p><span id="eq-confidence-int-verbose"><span class="math display">\[
+c.i. = \text{estimasi titik} \pm (Z_{\alpha/2} \times \text{S.E.})
+\tag{6.3}\]</span></span></p>
+<p>Nilai kritis (<span class="math inline">\(Z_{\alpha/2}\)</span>) ini adalah nilai yang berkaitan dengan <strong>tingkat kepercayaan</strong> dan <strong>signifikansi</strong> (<span class="math inline">\(\alpha\)</span>). Singkatnya, tingkat kepercayaan + signifikansi harus menghasilkan angka 100%. Konsep ini dibahas lebih dalam pada <a href="#sec-tingkat-kepercayaan" class="quarto-xref"><span>Bagian 6.4</span></a>.</p>
+<p>Nilai kritis dicari dengan membagi 2 terlebih dahulu nilai <span class="math inline">\(\alpha\)</span> di kiri dan kanan kurva distribusi statistik, kemudian menemukan nilai yang menjadi pembatasnya dengan tabel nilai Z seperti yang sudah kita lakukan pada <a href="05-pengantar-inferensial.html#sec-untuk-z-kritis" class="quarto-xref"><span>Bagian 5.7.4</span></a>. <a href="#fig-ilustrasi-z-alpha" class="quarto-xref">Gambar&nbsp;<span>6.3</span></a> berikut mengilustrasikan pencarian nilai kritis pada signifikansi sebesar 10%.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ilustrasi-z-alpha" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ilustrasi-z-alpha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-ilustrasi-z-alpha-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ilustrasi-z-alpha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.3: Ilustrasi Nilai Kritis Z pada Distribusi Normal, contoh <span class="math inline">\(\alpha = 10%\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Rentang kepercayaan dihitung untuk dua jenis parameter: <strong>rata-rata</strong> (<span class="math inline">\(\mu\)</span>) dan <strong>proporsi</strong> (<span class="math inline">\(P\)</span>).</p>
+<section id="perhitungan-rentang-kepercayaan-rata-rata" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="perhitungan-rentang-kepercayaan-rata-rata"><span class="header-section-number">6.3.1</span> Perhitungan Rentang Kepercayaan Rata-rata</h3>
+<p>Rata-rata adalah parameter untuk variabel numerik. Estimasi parameter rata-rata berarti kita memperkirakan nilai rata-rata populasi berdasarkan nilai rata-rata yang diperoleh dari sampel <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Dari sampel ini diperoleh sebuah nilai rata-rata (<span class="math inline">\(\bar{x}\)</span>) yang berfungsi sebagai estimasi titik. Estimasi titik ini kita tambah dan kurangkan dengan MoE agar menjadi rentang <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Rumus S.E. untuk rata-rata ditunjukkan oleh <a href="05-pengantar-inferensial.html#eq-konsep-se-pake-sd" class="quarto-xref">Persamaan&nbsp;<span>5.3</span></a>, maka, berdasarkan <a href="#eq-margin-of-error" class="quarto-xref">Persamaan&nbsp;<span>6.2</span></a>, MoE untuk interval rata-rata adalah:</p>
+<p><span id="eq-ci-mean"><span class="math display">\[
+MoE = Z_{\alpha/2} \times \frac{s}{\sqrt{n}}
+\tag{6.4}\]</span></span></p>
+<p>dengan keterangan: <span class="math inline">\(s\)</span> adalah simpangan baku sampel dan <span class="math inline">\(n\)</span> adalah ukuran sampel. Dengan demikian, rumus lengkap untuk perhitungan rentang kepercayaan rata-rata adalah:</p>
+<p><span id="eq-ci-mean-verbose"><span class="math display">\[
+c.i. = \bar{x} \pm Z_{\alpha/2} \frac{s}{\sqrt{n}}
+\tag{6.5}\]</span></span></p>
+</section>
+<section id="toc-buku-kasus-ci-jarak-hunian" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-ci-jarak-hunian">Studi Kasus 6.4: Menghitung Rata-rata Jarak Tempat Tinggal Mahasiswa ITERA Berdasarkan Jenis Tempat Tinggalnya</h3>
+<div id="kasus-ci-jarak-hunian" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.4: Menghitung Rata-rata Jarak Tempat Tinggal Mahasiswa ITERA Berdasarkan Jenis Tempat Tinggalnya
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Diketahui dari hasil survei terhadap 333 sampel mahasiswa ITERA, sebaran jenis tempat tinggalnya, beserta statistik jarak tempat tinggalnya, ditampilkan sebagai berikut.</p>
+<div class="cell">
+<div id="tbl-komponen-ci-jarak" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-komponen-ci-jarak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.2: Statistik Jarak Tempat Tinggal per Jenis Hunian
+</figcaption>
+<div aria-describedby="tbl-komponen-ci-jarak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Jenis Tempat Tinggal</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$n$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$\bar{x}$ (km)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$s$ (km)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kos Bersama-sama</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">4,87</td>
+<td style="text-align: center;">2,82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kos Sendiri</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">4,78</td>
+<td style="text-align: center;">2,21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rumah Mengontrak Bersama</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">4,79</td>
+<td style="text-align: center;">2,13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Kita akan menghitung rentang kepercayaan rata-rata jarak tempat tinggal mahasiswa untuk setiap jenis tempat tinggal dengan tingkat kepercayaan 95%.</p>
+<p><strong>Jawaban:</strong></p>
+<p><strong>Langkah-1: Menghitung Statistik</strong></p>
+<p>Rata-rata sampel <span class="math inline">\(\bar{x}\)</span> pada <a href="#tbl-komponen-ci-jarak" class="quarto-xref">Tabel&nbsp;<span>6.2</span></a> adalah <strong>estimasi titik</strong> jarak tempat tinggal untuk tiap jenis hunian. Simpangan baku <span class="math inline">\(s\)</span> dan ukuran sampel <span class="math inline">\(n\)</span> dipakai untuk menghitung S.E. dalam <em>margin of error</em> (<a href="#eq-ci-mean" class="quarto-xref">Persamaan&nbsp;<span>6.4</span></a>).</p>
+<p><strong>Langkah-2: Menentukan Nilai Kritis Z</strong></p>
+<p>Langkah berikutnya adalah menentukan nilai kritis <span class="math inline">\(Z_{\alpha/2}\)</span> sesuai dengan tingkat kepercayaan yang digunakan. Nilai kritis <span class="math inline">\(Z_{\alpha/2}\)</span> diperoleh dari distribusi normal baku.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-membagi-dua-nilai-alpha-mean" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-membagi-dua-nilai-alpha-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/bab-6-membagi-2-alpha.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-membagi-dua-nilai-alpha-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.4: Membagi Dua Nilai Alpha
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Nilai tingkat kepercayaan yang kita gunakan adalah luas area di bawah kurva yang berwarna biru terang, yaitu 0,950. Artinya, kita menggunakan nilai <span class="math inline">\(\alpha\)</span> sebesar 0,05 atau 5%. Nilai <span class="math inline">\(\alpha\)</span> ini dibagi 2 (<span class="math inline">\(\alpha/2\)</span>) dan ditempatkan di kiri dan kanan kurva normal. Dengan demikian, luas area biru terang menjadi bernilai <span class="math inline">\(0,95 / 2 = 0,475\)</span> dari titik 0 di tengah.</p>
+<p>Nilai Z diperoleh dari area seluas 0,475 di bawah kurva normal mulai dari titik tengah (0). Dengan mencocokkan pada tabel distribusi normal, didapatkan nilai <span class="math inline">\(Z=1,96\)</span>, yang berasal dari kombinasi angka 1,9 pada sisi vertikal dan 0,06 pada sisi horizontal tabel.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-mencari-nilai-z-mean" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mencari-nilai-z-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/bab-6-mencari-z.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mencari-nilai-z-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.5: Mencari Nilai Z
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Langkah-3: Menghitung Rentang Kepercayaan dan Menarik Kesimpulan</strong></p>
+<p>Dengan <span class="math inline">\(Z_{\alpha/2} = 1,96\)</span>, rentang kepercayaan dihitung per kategori menggunakan simpangan baku dan jumlah objek masing-masing. Mensubstitusi nilai-nilai per kategori dari <a href="#tbl-komponen-ci-jarak" class="quarto-xref">Tabel&nbsp;<span>6.2</span></a> ke dalam rumus <a href="#eq-ci-mean-verbose" class="quarto-xref">Persamaan&nbsp;<span>6.5</span></a> menghasilkan:</p>
+<p><strong>Kos Sendiri</strong> (<span class="math inline">\(n = 200\)</span>, <span class="math inline">\(\bar{x} = 4,78\)</span>, <span class="math inline">\(s = 2,21\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 4,78 \pm 1,96 \times \frac{2,21}{\sqrt{200}} \\
+&amp;= 4,78 \pm 0,3062 \\
+&amp;= [4,47 \text{ km};\ 5,09 \text{ km}]
+\end{aligned}
+\]</span></p>
+<p><strong>Rumah Mengontrak Bersama</strong> (<span class="math inline">\(n = 107\)</span>, <span class="math inline">\(\bar{x} = 4,79\)</span>, <span class="math inline">\(s = 2,13\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 4,79 \pm 1,96 \times \frac{2,13}{\sqrt{107}} \\
+&amp;= 4,79 \pm 0,4038 \\
+&amp;= [4,39 \text{ km};\ 5,19 \text{ km}]
+\end{aligned}
+\]</span></p>
+<p><strong>Kos Bersama-sama</strong> (<span class="math inline">\(n = 25\)</span>, <span class="math inline">\(\bar{x} = 4,91\)</span>, <span class="math inline">\(s = 2,87\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 4,91 \pm 1,96 \times \frac{2,87}{\sqrt{25}} \\
+&amp;= 4,91 \pm 1,1252 \\
+&amp;= [3,78 \text{ km};\ 6,04 \text{ km}]
+\end{aligned}
+\]</span></p>
+<p><em><strong>Catatan:</strong> Kategori Rumah Mengontrak Pribadi hanya memiliki 1 responden (<span class="math inline">\(n = 1\)</span>), sehingga simpangan baku tidak dapat dihitung dan rentang kepercayaan tidak dapat diestimasi. Kategori ini tidak disertakan dalam perhitungan.</em></p>
+<p>Dari ketiga hasil di atas, terlihat bahwa rata-rata jarak tempat tinggal ketiga jenis hunian relatif serupa, berkisar antara <strong>4,47 km hingga 5,19 km</strong> dari kampus. Perbedaan yang paling mencolok terletak pada lebar rentang: kategori <strong>Kos Bersama-sama</strong> memiliki rentang paling lebar (<span class="math inline">\(\pm 1,13\)</span> km) karena ukuran sampelnya jauh lebih kecil (<span class="math inline">\(n = 25\)</span>). Pada <a href="#eq-ci-mean" class="quarto-xref">Persamaan&nbsp;<span>6.4</span></a>, <span class="math inline">\(n\)</span> berada di penyebut S.E., sehingga <span class="math inline">\(n\)</span> yang kecil memperbesar <em>margin of error</em> dan ketidakpastian estimasi. Sebaliknya, <strong>Kos Sendiri</strong> dan <strong>Rumah Mengontrak Bersama</strong> memiliki rentang lebih sempit karena jumlah respondennya lebih besar.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ci-jarak-per-hunian" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ci-jarak-per-hunian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-ci-jarak-per-hunian-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ci-jarak-per-hunian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.6: Interval Kepercayaan 95% Rata-rata Jarak Tempat Tinggal per Jenis Hunian
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-estimasi-parameter-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-estimasi-parameter-1">Soal Latihan 6.1</h3>
+<div id="latihan-estimasi-parameter-1" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 6.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dari suatu sampel dosen ITERA berjumlah 73 orang diperoleh rata-rata usianya adalah 30 tahun dan simpangan bakunya 2,9 tahun. Anda diminta menggunakan probabilitas galat, <span class="math inline">\(\alpha = 5\%\)</span> <span class="capaian">STP-5.1</span></p>
+<ol type="a">
+<li>Berapakah tingkat kepercayaan (<em>confidence level</em>) yang digunakan?</li>
+<li>Berapakah nilai standar (Z-<em>score</em>) yang kita pakai?</li>
+<li>Hitunglah rentang kepercayaan (<em>confidence interval</em>) rata-rata usia seluruh dosen ITERA menggunakan data sampel kita tadi.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="perhitungan-rentang-kepercayaan-proporsi" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="perhitungan-rentang-kepercayaan-proporsi"><span class="header-section-number">6.3.2</span> Perhitungan Rentang Kepercayaan Proporsi</h3>
+<p>Perhitungan rentang kepercayaan proporsi hanya berbeda pada rumus S.E.-nya <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>. S.E.untuk distribusi statistik sampel proporsi dihitung dengan rumus berikut.</p>
+<p><span id="eq-se-proporsi"><span class="math display">\[
+\text{S.E.} = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\tag{6.6}\]</span></span></p>
+<p>dengan keterangan: <span class="math inline">\(\hat{p}\)</span> adalah proporsi sampel dan <span class="math inline">\(n\)</span> ukuran sampel <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Maka, rumus rentang kepercayaan untuk statistik proporsi adalah:</p>
+<p><span id="eq-confidence-interval-proportion-verbose"><span class="math display">\[
+c.i. = \hat{p} \pm Z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\tag{6.7}\]</span></span></p>
+</section>
+<section id="toc-buku-kasus-ci-proporsi-hunian" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-ci-proporsi-hunian">Studi Kasus 6.5: Proporsi Mahasiswa Berdasarkan Jenis Tempat Tinggal</h3>
+<div id="kasus-ci-proporsi-hunian" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.5: Proporsi Mahasiswa Berdasarkan Jenis Tempat Tinggal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Masih berdasarkan data dari kasus sebelumnya, kita akan menghitung parameter proporsi mahasiswa yang tinggal berdasarkan jenis tempat tinggal, akan tetapi, kita menurunkan tingkat kepercayaan kita menjadi 91%.</p>
+<p><strong>Jawaban:</strong></p>
+<p><strong>Langkah-1: Menghitung Statistik</strong></p>
+<p>Langkah awal dalam estimasi parameter proporsi adalah menghitung proporsi sampel berdasarkan data hasil survei. Proporsi sampel (<span class="math inline">\(\hat{p}\)</span>) dihitung dengan:</p>
+<p><span class="math display">\[\hat{p} = \frac{x}{n}\]</span></p>
+<p>dengan:</p>
+<ul>
+<li><span class="math inline">\(x\)</span> = jumlah responden yang memiliki karakteristik tertentu,</li>
+<li><span class="math inline">\(n\)</span> = jumlah seluruh responden.</li>
+</ul>
+<p>Berdasarkan <a href="#tbl-komponen-ci-jarak" class="quarto-xref">Tabel&nbsp;<span>6.2</span></a>, kita dapat menghitung proporsi tiap-tiap kategori jenis tempat tinggal. Hasilnya ditunjukkan oleh <a href="#tbl-proporsi-jenis-tempat-tinggal" class="quarto-xref">Tabel&nbsp;<span>6.3</span></a> berikut.</p>
+<div class="cell">
+<div id="tbl-proporsi-jenis-tempat-tinggal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-proporsi-jenis-tempat-tinggal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.3: Proporsi Mahasiswa Berdasarkan Jenis Tempat Tinggal
+</figcaption>
+<div aria-describedby="tbl-proporsi-jenis-tempat-tinggal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Jenis Tempat Tinggal</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$n$</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">$\hat{p}$</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kos Bersama-sama</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0,078</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kos Sendiri</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">0,601</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rumah Mengontrak Bersama</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">0,321</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Langkah-2: Menentukan Nilai Kritis Z</strong></p>
+<p>Seperti pada <a href="#kasus-ci-jarak-hunian">Studi Kasus 6.4</a>, nilai <span class="math inline">\(\alpha\)</span> dihitung lebih dulu. Karena tingkat kepercayaan kita 91%, maka <span class="math inline">\(\alpha=9\%\)</span> atau <span class="math inline">\(0,09\)</span>. <a href="#fig-membagi-dua-nilai-alpha-proporsi-91" class="quarto-xref">Gambar&nbsp;<span>6.7</span></a> berikut menunjukkan area yang kita cari nilai <span class="math inline">\(Z_{\alpha/2}\)</span>-nya, yakni <span class="math inline">\(0,405\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-membagi-dua-nilai-alpha-proporsi-91" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-membagi-dua-nilai-alpha-proporsi-91-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/bab-6-membagi-2-alpha-91.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-membagi-dua-nilai-alpha-proporsi-91-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.7: Membagi Dua Nilai Alpha
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Dari tabel nilai Z di <a href="05-pengantar-inferensial.html#fig-bab-5-fig-z-table" class="quarto-xref">Gambar&nbsp;<span>5.18</span></a>, kita dapat memperoleh nilai Z untuk tingkat kepercayaan 91% sebagai berikut.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-mencari-nilai-z-proporsi-91" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mencari-nilai-z-proporsi-91-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/bab-6-mencari-z-91.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mencari-nilai-z-proporsi-91-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.8: Mencari Nilai Z
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Langkah-3: Menghitung Rentang Kepercayaan dan Menarik Kesimpulan</strong></p>
+<p>Setelah seluruh komponen perhitungan ditentukan, langkah terakhir adalah menghitung rentang kepercayaan proporsi untuk setiap kategori. Nilai kritis yang digunakan adalah <span class="math inline">\(Z_{\alpha/2} = 1,31\)</span> dan <span class="math inline">\(n = 333\)</span>. Nilai-nilai <span class="math inline">\(\hat{p}\)</span> dari <a href="#tbl-proporsi-jenis-tempat-tinggal" class="quarto-xref">Tabel&nbsp;<span>6.3</span></a> disubstitusikan ke dalam rumus <a href="#eq-confidence-interval-proportion-verbose" class="quarto-xref">Persamaan&nbsp;<span>6.7</span></a> untuk masing-masing kategori.</p>
+<p><strong>Kos Sendiri</strong> (<span class="math inline">\(\hat{p} = 0,601\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 0,601 \pm 1,31 \times \sqrt{\frac{0,601(1 - 0,601)}{333}} \\
+&amp;= 0,601 \pm 0,0351 \\
+&amp;= [56,59\%;\ 63,61\%]
+\end{aligned}
+\]</span></p>
+<p><strong>Rumah Mengontrak Bersama</strong> (<span class="math inline">\(\hat{p} = 0,321\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 0,321 \pm 1,31 \times \sqrt{\frac{0,321(1 - 0,321)}{333}} \\
+&amp;= 0,321 \pm 0,0335 \\
+&amp;= [28,75\%;\ 35,45\%]
+\end{aligned}
+\]</span></p>
+<p><strong>Kos Bersama-sama</strong> (<span class="math inline">\(\hat{p} = 0,075\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+c.i. &amp;= 0,075 \pm 1,31 \times \sqrt{\frac{0,075(1 - 0,075)}{333}} \\
+&amp;= 0,075 \pm 0,0189 \\
+&amp;= [5,61\%;\ 9,39\%]
+\end{aligned}
+\]</span></p>
+<p><em>Catatan: Kategori Rumah Mengontrak Pribadi (<span class="math inline">\(n = 1\)</span>) tidak disertakan karena tidak representatif.</em></p>
+<p>Dari ketiga hasil di atas, terlihat bahwa <strong>Kos Sendiri</strong> mendominasi dengan estimasi proporsi antara 56,59% hingga 63,61% dari seluruh mahasiswa yang menyewa hunian. <strong>Rumah Mengontrak Bersama</strong> berada di posisi kedua (28,75%–35,45%), disusul <strong>Kos Bersama-sama</strong> (5,61%–9,39%). Temuan ini menunjukkan bahwa mayoritas mahasiswa ITERA memilih hunian sewa mandiri.</p>
+<p>Karena tingkat kepercayaan diturunkan menjadi 91% (<span class="math inline">\(Z_{\alpha/2} = 1,31\)</span>, bukan 1,96), rentang-rentang ini lebih sempit daripada bila dihitung dengan tingkat kepercayaan 95%. Hubungan ini dibahas pada <a href="#kasus-lebar-rentang">Studi Kasus 6.6</a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ci-proporsi-per-hunian" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ci-proporsi-per-hunian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-ci-proporsi-per-hunian-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ci-proporsi-per-hunian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.9: Interval Kepercayaan 91% Proporsi Mahasiswa per Jenis Hunian
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="toc-buku-latihan-estimasi-parameter-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-estimasi-parameter-2">Soal Latihan 6.2</h3>
+<div id="latihan-estimasi-parameter-2" class="buku-callout">
+<div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Penting</span>Soal Latihan 6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Diketahui bahwa proporsi pengguna mobil pribadi dari suatu sampel mahasiswa berjumlah 429 orang adalah 0,04. <span class="capaian">STP-5.1</span></p>
+<ol type="a">
+<li>Apabila kita menggunakan <em>confidence level</em> 93%, berapakah tingkat signifikansi kita?</li>
+<li>Berapakah Z-<em>score</em> yang kita pakai?</li>
+<li>Hitunglah <em>confidence interval</em> proporsi pengguna mobil pribadi pada populasi mahasiswa tersebut.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-tingkat-kepercayaan" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-tingkat-kepercayaan"><span class="header-section-number">6.4</span> Lebih Dalam tentang Tingkat Kepercayaan (<em>Confidence Level</em>)</h2>
+<p>Tingkat kepercayaan menentukan nilai kritis <span class="math inline">\(Z_{\alpha/2}\)</span> dalam perhitungan rentang kepercayaan. Apa sebenarnya yang dinyatakan oleh angka ini, dan bagaimana pengaruhnya terhadap rentang yang dihasilkan?</p>
+<p>Sebelum lebih lanjut, kita harus sadar bahwa <strong>tingkat kepercayaan (<em>confidence level</em>, CL) berbeda dengan rentang kepercayaan (<em>confidence interval</em>)</strong>. Jika rentang kepercayaan adalah hasil berupa interval nilai yang memperkirakan posisi parameter populasi, maka tingkat kepercayaan adalah <strong>ukuran seberapa yakin kita terhadap interval tersebut</strong> <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>.</p>
+<p>Apa yang kita yakini? Yang kita yakini adalah <strong>dimuatnya nilai parameter dalam interval yang kita hasilkan</strong>. Keyakinan ini dinyatakan dalam bentuk <strong>probabilitas</strong> yang merupakan angka persentase atau proporsi. Misalnya pada kasus rata-rata jarak tempat tinggal mahasiswa yang mengekos sendiri. Tingkat kepercayaan 95% (0,95) bermakna <strong>dari 100 sampel yang mungkin diambil, sebanyak 95% sampel akan memuat nilai parameter</strong>. Dalam kasus ini, rentang 4,47 km hingga 5,09 km adalah <strong>satu dari sekian banyak rentang yang mungkin</strong> dihasilkan sampel; dengan prosedur yang sama, <strong>95% dari rentang-rentang itu akan mencakup nilai parameter sebenarnya</strong>.</p>
+<p>Banyak orang salah dalam menginterpretasikan angka tingkat kepercayaan.</p>
+<div class="buku-callout">
+<div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Catatan</span>Catatan: Salah Kaprah Tingkat Kepercayaan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tingkat kepercayaan sering disalahmaknai sebagai <strong>peluang parameter ada di dalam interval</strong>. Jadi, nilai tingkat kepercayaan 90% bukan berarti kita 90% yakin bahwa nilai parameter ada dalam rentang kepercayaan kita. Nilai parameter populasi itu tetap, misalnya rata-rata tinggi badan seluruh mahasiswa memang punya satu angka pasti, hanya saja kita tidak tahu berapa nilainya. Oleh karena itu, kita mengambil sampel yang representatif dan menghitung statistiknya untuk mengestimasi parameter.</p>
+<p>Dengan tingkat kepercayaan 90%, artinya kita mengatakan bahwa sampel kita tersebut hanya akan salah sebanyak 10 kali pengambilan saja dari 100 kali pengambilan yang mungkin. Dengan kata lain, 90 sampel tersebut akan benar-benar berisi nilai parameter populasi yang sebenarnya.</p>
+</div>
+</div>
+</div>
+<p>Satu lagi besaran yang berpengaruh terhadap perhitungan rentang kepercayaan dalam statistika inferensial adalah <strong>tingkat kesalahan</strong> atau <strong>signifikansi</strong>. Dalam literatur statistika berbahasa Inggris, istilah ini disebut juga <strong><em>error term</em></strong> atau <strong><em>significance level</em></strong>, atau <strong><em>significance</em></strong> saja <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>. Karena dalam statistika proses estimasi selalu melibatkan sampel yang pengambilannya tidak pernah pasti, pasti akan terdapat peluang kesalahan. Peluang kesalahan inilah yang menjadi pengertian dari tingkat kesalahan atau signifikansi tersebut. Peluang kesalahan dilambangkan dengan <span class="math inline">\(\alpha\)</span> (/alfa/).</p>
+<p>Dengan demikian, secara matematis, tingkat kepercayaan dituliskan sebagai <span class="math inline">\(1-\alpha\)</span>. Apabila <span class="math inline">\(\alpha = 0,05\)</span>, maka tingkat kepercayaan adalah <span class="math inline">\(1-0,05 = 0,95\)</span> atau 95%. Ini artinya, kita dapat mengatakan bahwa 95% dari 100 kali sampel yang diambil akan menghasilkan interval yang mencakup nilai parameter, sedangkan 5% sisanya tidak.</p>
+<p>Adapun nilai <span class="math inline">\(\alpha\)</span> yang umum digunakan dalam penelitian adalah 0,10 (10%), 0,05 (5%), dan 0,01 (1%), tergantung seberapa besar tingkat keyakinan yang dikehendaki peneliti.</p>
+<p>Bagaimana kaitan antara tingkat kepercayaan dengan rentang kepercayaan yang dihasilkan?</p>
+<section id="toc-buku-kasus-lebar-rentang" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-lebar-rentang">Studi Kasus 6.6: Pengaruh Tingkat Kepercayaan terhadap Lebar Rentang Kepercayaan</h3>
+<div id="kasus-lebar-rentang" class="buku-callout">
+<div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 6.6: Pengaruh Tingkat Kepercayaan terhadap Lebar Rentang Kepercayaan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Perbedaan tingkat kepercayaan memengaruhi lebar interval estimasi. <a href="#fig-pengaruh-nilai-tingkat-kepercayaan" class="quarto-xref">Gambar&nbsp;<span>6.10</span></a> menunjukkan hasil estimasi parameter tinggi badan mahasiswa yang nilai statistiknya adalah 165 cm, simpangan baku 3 cm, dan ukuran sampel 200 orang.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-pengaruh-nilai-tingkat-kepercayaan" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pengaruh-nilai-tingkat-kepercayaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06-estimasi-parameter_files/figure-html/fig-pengaruh-nilai-tingkat-kepercayaan-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pengaruh-nilai-tingkat-kepercayaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.10: Ilustrasi Pengaruh Nilai Tingkat Kepercayaan Terhadap Ukuran Rentang
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Garis hitam putus-putus pada posisi 165 menggambarkan estimasi titik, yaitu satu nilai hasil dari sampel <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>. Garis horisontal biru, hijau, dan ungu menggambarkan interval kepercayaan dengan tingkat kepercayaan yang berbeda. Pada tingkat kepercayaan 90% (biru), intervalnya sempit, yakni 164,65-165,35 cm. Pada tingkat kepercayaan 95% (hijau), intervalnya sedikit lebih lebar, yaitu 164,58-165,42 cm. Sementara pada tingkat kepercayaan 99% (ungu), interval semakin melebar menjadi 164,45-165,55 cm. Dari sini terlihat bahwa semakin tinggi tingkat kepercayaan, semakin lebar rentang yang dihasilkan.</p>
+<p><strong>Interpretasi</strong>: menaikkan tingkat kepercayaan artinya memperbesar cakupan area probabilitas pada kurva distribusi statistik (ingat aturan empiris pada <a href="05-pengantar-inferensial.html#fig-bab-5-aturan-689599" class="quarto-xref">Gambar&nbsp;<span>5.11</span></a>). Cakupan area probabilitas yang semakin besar berarti menambah cakupan nilai Z di distribusi tersebut.</p>
+<p>Karena nilai Z mencerminkan nilai statistik yang salah satunya adalah parameter yang kita perkirakan, tingkat kepercayaan yang lebih besar memperlebar rentang perkiraan kita sehingga nilai parameter dapat tercakup dan “tertangkap” di dalam rentang perkiraan kita.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="kesimpulan-interpretasi-estimasi-parameter" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="kesimpulan-interpretasi-estimasi-parameter"><span class="header-section-number">6.5</span> Kesimpulan: Interpretasi Estimasi Parameter</h2>
+<p>Interpretasi estimasi parameter berfokus pada pemahaman hasil berupa <strong>rentang kepercayaan</strong> atau <em>confidence interval</em> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Rentang ini menunjukkan <strong>nilai-nilai yang mungkin menjadi parameter populasi</strong>, berdasarkan data sampel yang diperoleh. Rentang kepercayaan tidak memberikan jawaban pasti mengenai nilai parameter, melainkan memberikan batas bawah dan batas atas yang menjadi perkiraan parameter tersebut dengan tingkat keyakinan tertentu.</p>
+<p>Lebar rentang estimasi dapat menjadi indikator kualitas estimasi. Rentang yang sempit menandakan estimasi yang lebih presisi, yang biasanya terjadi karena ukuran sampel cukup besar atau error yang relatif kecil. Sebaliknya, rentang yang lebar menunjukkan tingkat ketidakpastian yang lebih besar, sering kali disebabkan oleh ukuran sampel yang terlalu kecil atau variasi data yang tinggi. Sehingga, pemilihan jumlah sampel dan pengendalian error sangat memengaruhi kualitas estimasi.</p>
+<p>Konsep tingkat kepercayaan membantu menjelaskan ketidakpastian dalam estimasi. Misalnya, pada tingkat kepercayaan 95% berarti ada kemungkinan 95 dari 100 sampel yang diambil akan menghasilkan interval yang mencakup parameter populasi sebenarnya. Sebaliknya, 5 dari 100 sampel (atau 5%) akan menghasilkan interval yang tidak mencakup parameter tersebut. Jika hasil sampel berbeda dari dugaan populasi, maka perbedaan itu dapat dijelaskan sebagai bagian dari kemungkinan error yang sudah diperhitungkan dalam tingkat kepercayaan.</p>
+<p>Pada akhirnya, hasil estimasi parameter bukanlah angka yang mutlak, melainkan perkiraan yang disertai dengan tingkat kepastian tertentu. Interval kepercayaan memberikan ruang toleransi bagi ketidakpastian yang muncul dari proses pengambilan sampel, sekaligus menjadi alat bantu dalam pengambilan keputusan berbasis data.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chase2000general" class="csl-entry" role="listitem">
+Chase, W., dan F. Bown. 2000. <em>General Statistics</em>. 4th Edition. John Wiley &amp; Sons.
+</div>
+<div id="ref-healey2021statistics" class="csl-entry" role="listitem">
+Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+</div>
+<div id="ref-kachigan1986statistical" class="csl-entry" role="listitem">
+Kachigan, S. K. 1986. <em>Statistical Analysis, An Interdisciplinary Introduction to Univariate &amp; Multivariate Methods</em>. Radius Press.
+</div>
+<div id="ref-tjokropandojo2021pengantar" class="csl-entry" role="listitem">
+Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./05-pengantar-inferensial.html" class="pagination-link" aria-label="Pengantar Analisis Statistik Inferensial">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07-uji-hipotesis-satu-populasi.html" class="pagination-link" aria-label="Uji Hipotesis Parameter Satu Populasi">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
