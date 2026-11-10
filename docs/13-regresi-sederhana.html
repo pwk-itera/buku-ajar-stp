@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>12&nbsp; Kausalitas dengan Regresi Linear Sederhana – Buku Ajar Statistika untuk Perencanaan</title>
+<title>13&nbsp; Kausalitas dengan Regresi Linear Sederhana – Buku Ajar Statistika untuk Perencanaan</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -311,7 +311,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -408,38 +408,44 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -475,41 +481,41 @@ window.Quarto = {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#toc-buku-capaian-regresi-sederhana" id="toc-toc-buku-capaian-regresi-sederhana" class="nav-link active" data-scroll-target="#toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 12</a></li>
-  <li><a href="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" id="toc-apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="nav-link" data-scroll-target="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">12.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</a></li>
-  <li><a href="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" id="toc-pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="nav-link" data-scroll-target="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">12.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</a>
+  <li><a href="#toc-buku-capaian-regresi-sederhana" id="toc-toc-buku-capaian-regresi-sederhana" class="nav-link active" data-scroll-target="#toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 13</a></li>
+  <li><a href="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" id="toc-apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="nav-link" data-scroll-target="#apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">13.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</a></li>
+  <li><a href="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" id="toc-pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="nav-link" data-scroll-target="#pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">13.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</a>
   <ul class="collapse">
-  <li><a href="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" id="toc-toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="nav-link" data-scroll-target="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</a></li>
+  <li><a href="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" id="toc-toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="nav-link" data-scroll-target="#toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 13.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</a></li>
   </ul></li>
-  <li><a href="#mengenal-model" id="toc-mengenal-model" class="nav-link" data-scroll-target="#mengenal-model"><span class="header-section-number">12.3</span> Mengenal Model</a></li>
-  <li><a href="#model-regresi-linear-sederhana" id="toc-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#model-regresi-linear-sederhana"><span class="header-section-number">12.4</span> Model Regresi Linear Sederhana</a>
+  <li><a href="#mengenal-model" id="toc-mengenal-model" class="nav-link" data-scroll-target="#mengenal-model"><span class="header-section-number">13.3</span> Mengenal Model</a></li>
+  <li><a href="#model-regresi-linear-sederhana" id="toc-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#model-regresi-linear-sederhana"><span class="header-section-number">13.4</span> Model Regresi Linear Sederhana</a>
   <ul class="collapse">
-  <li><a href="#memaknai-persamaan-regresi-linear-sederhana" id="toc-memaknai-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</a></li>
-  <li><a href="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" id="toc-toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</a></li>
-  <li><a href="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" id="toc-toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</a></li>
+  <li><a href="#memaknai-persamaan-regresi-linear-sederhana" id="toc-memaknai-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">13.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</a></li>
+  <li><a href="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" id="toc-toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 13.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</a></li>
+  <li><a href="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" id="toc-toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="nav-link" data-scroll-target="#toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 13.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</a></li>
   </ul></li>
-  <li><a href="#uji-asumsi-klasik" id="toc-uji-asumsi-klasik" class="nav-link" data-scroll-target="#uji-asumsi-klasik"><span class="header-section-number">12.5</span> Uji Asumsi Klasik</a>
+  <li><a href="#uji-asumsi-klasik" id="toc-uji-asumsi-klasik" class="nav-link" data-scroll-target="#uji-asumsi-klasik"><span class="header-section-number">13.5</span> Uji Asumsi Klasik</a>
   <ul class="collapse">
-  <li><a href="#linearitas" id="toc-linearitas" class="nav-link" data-scroll-target="#linearitas"><span class="header-section-number">12.5.1</span> Linearitas</a></li>
-  <li><a href="#normalitas-residual" id="toc-normalitas-residual" class="nav-link" data-scroll-target="#normalitas-residual"><span class="header-section-number">12.5.2</span> Normalitas Residual</a></li>
-  <li><a href="#non-multikolinearitas" id="toc-non-multikolinearitas" class="nav-link" data-scroll-target="#non-multikolinearitas"><span class="header-section-number">12.5.3</span> Non-Multikolinearitas</a></li>
-  <li><a href="#homoskedastisitas" id="toc-homoskedastisitas" class="nav-link" data-scroll-target="#homoskedastisitas"><span class="header-section-number">12.5.4</span> Homoskedastisitas</a></li>
-  <li><a href="#non-autokorelasi" id="toc-non-autokorelasi" class="nav-link" data-scroll-target="#non-autokorelasi"><span class="header-section-number">12.5.5</span> Non-Autokorelasi</a></li>
-  <li><a href="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" id="toc-toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</a></li>
+  <li><a href="#linearitas" id="toc-linearitas" class="nav-link" data-scroll-target="#linearitas"><span class="header-section-number">13.5.1</span> Linearitas</a></li>
+  <li><a href="#normalitas-residual" id="toc-normalitas-residual" class="nav-link" data-scroll-target="#normalitas-residual"><span class="header-section-number">13.5.2</span> Normalitas Residual</a></li>
+  <li><a href="#non-multikolinearitas" id="toc-non-multikolinearitas" class="nav-link" data-scroll-target="#non-multikolinearitas"><span class="header-section-number">13.5.3</span> Non-Multikolinearitas</a></li>
+  <li><a href="#homoskedastisitas" id="toc-homoskedastisitas" class="nav-link" data-scroll-target="#homoskedastisitas"><span class="header-section-number">13.5.4</span> Homoskedastisitas</a></li>
+  <li><a href="#non-autokorelasi" id="toc-non-autokorelasi" class="nav-link" data-scroll-target="#non-autokorelasi"><span class="header-section-number">13.5.5</span> Non-Autokorelasi</a></li>
+  <li><a href="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" id="toc-toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="nav-link" data-scroll-target="#toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 13.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</a></li>
   </ul></li>
-  <li><a href="#sec-memperoleh-persamaan-regresi-linear-sederhana" id="toc-sec-memperoleh-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.6</span> Memperoleh Persamaan Regresi Linear Sederhana</a>
+  <li><a href="#sec-memperoleh-persamaan-regresi-linear-sederhana" id="toc-sec-memperoleh-persamaan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">13.6</span> Memperoleh Persamaan Regresi Linear Sederhana</a>
   <ul class="collapse">
-  <li><a href="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" id="toc-toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="nav-link" data-scroll-target="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</a></li>
+  <li><a href="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" id="toc-toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="nav-link" data-scroll-target="#toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 13.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</a></li>
   </ul></li>
-  <li><a href="#sec-kualitas-model-regresi-linear-sederhana" id="toc-sec-kualitas-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">12.7</span> Kualitas Model Regresi Linear Sederhana</a>
+  <li><a href="#sec-kualitas-model-regresi-linear-sederhana" id="toc-sec-kualitas-model-regresi-linear-sederhana" class="nav-link" data-scroll-target="#sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">13.7</span> Kualitas Model Regresi Linear Sederhana</a>
   <ul class="collapse">
-  <li><a href="#estimasi-standar-error-standard-error-estimate" id="toc-estimasi-standar-error-standard-error-estimate" class="nav-link" data-scroll-target="#estimasi-standar-error-standard-error-estimate"><span class="header-section-number">12.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</a></li>
-  <li><a href="#toc-buku-kasus-estimasi-standar-error" id="toc-toc-buku-kasus-estimasi-standar-error" class="nav-link" data-scroll-target="#toc-buku-kasus-estimasi-standar-error">Studi Kasus 12.6: Estimasi Standar <em>Error</em></a></li>
-  <li><a href="#koefisien-determinasi-r2" id="toc-koefisien-determinasi-r2" class="nav-link" data-scroll-target="#koefisien-determinasi-r2"><span class="header-section-number">12.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</a></li>
-  <li><a href="#toc-buku-kasus-koefisien-determinasi" id="toc-toc-buku-kasus-koefisien-determinasi" class="nav-link" data-scroll-target="#toc-buku-kasus-koefisien-determinasi">Studi Kasus 12.7: Koefisien Determinasi</a></li>
-  <li><a href="#sec-signifikansi-model" id="toc-sec-signifikansi-model" class="nav-link" data-scroll-target="#sec-signifikansi-model"><span class="header-section-number">12.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</a></li>
-  <li><a href="#toc-buku-kasus-signifikansi-model-dan-variabel-independen" id="toc-toc-buku-kasus-signifikansi-model-dan-variabel-independen" class="nav-link" data-scroll-target="#toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 12.8: Signifikansi Model dan Variabel Independen</a></li>
-  <li><a href="#toc-buku-latihan-regresi-sederhana-1" id="toc-toc-buku-latihan-regresi-sederhana-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-sederhana-1">Soal Latihan 12.1</a></li>
+  <li><a href="#estimasi-standar-error-standard-error-estimate" id="toc-estimasi-standar-error-standard-error-estimate" class="nav-link" data-scroll-target="#estimasi-standar-error-standard-error-estimate"><span class="header-section-number">13.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</a></li>
+  <li><a href="#toc-buku-kasus-estimasi-standar-error" id="toc-toc-buku-kasus-estimasi-standar-error" class="nav-link" data-scroll-target="#toc-buku-kasus-estimasi-standar-error">Studi Kasus 13.6: Estimasi Standar <em>Error</em></a></li>
+  <li><a href="#koefisien-determinasi-r2" id="toc-koefisien-determinasi-r2" class="nav-link" data-scroll-target="#koefisien-determinasi-r2"><span class="header-section-number">13.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</a></li>
+  <li><a href="#toc-buku-kasus-koefisien-determinasi" id="toc-toc-buku-kasus-koefisien-determinasi" class="nav-link" data-scroll-target="#toc-buku-kasus-koefisien-determinasi">Studi Kasus 13.7: Koefisien Determinasi</a></li>
+  <li><a href="#sec-signifikansi-model" id="toc-sec-signifikansi-model" class="nav-link" data-scroll-target="#sec-signifikansi-model"><span class="header-section-number">13.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</a></li>
+  <li><a href="#toc-buku-kasus-signifikansi-model-dan-variabel-independen" id="toc-toc-buku-kasus-signifikansi-model-dan-variabel-independen" class="nav-link" data-scroll-target="#toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 13.8: Signifikansi Model dan Variabel Independen</a></li>
+  <li><a href="#toc-buku-latihan-regresi-sederhana-1" id="toc-toc-buku-latihan-regresi-sederhana-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-sederhana-1">Soal Latihan 13.1</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -520,7 +526,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-bab-13-regresi-sederhana" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></h1>
+<h1 class="title"><span id="sec-bab-13-regresi-sederhana" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></h1>
 </div>
 
 
@@ -538,7 +544,7 @@ window.Quarto = {
 
 
 <section id="toc-buku-capaian-regresi-sederhana" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 12</h2>
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-regresi-sederhana">Capaian Pembelajaran Bab 13</h2>
 <div id="capaian-regresi-sederhana" class="buku-callout">
 <div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -546,7 +552,7 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 12
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 13
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -558,11 +564,11 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Dalam subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 9.2.3</span></a>, kita sudah mempelajari dua bentuk dalam sebuah hubungan antara dua variabel: <strong>korelasi</strong> dan <strong>kausalitas</strong>. Tiga bab sebelumnya membahas korelasi antara dua variabel. Mulai bab ini, kita akan bergeser pada pembahasan mengenai <strong>kausalitas</strong> antara dua variabel.</p>
+<p>Dalam subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 10.2.3</span></a>, kita sudah mempelajari dua bentuk dalam sebuah hubungan antara dua variabel: <strong>korelasi</strong> dan <strong>kausalitas</strong>. Tiga bab sebelumnya membahas korelasi antara dua variabel. Mulai bab ini, kita akan bergeser pada pembahasan mengenai <strong>kausalitas</strong> antara dua variabel.</p>
 </section>
-<section id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">12.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</h2>
-<p>Pada subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 9.2.3</span></a> kita sudah membahas dasar dari perbedaan antara korelasi dan kausalitas. Di sana ditekankan bahwa <em>“korelasi belum tentu adalah sebuah kausalitas.”</em> Jadi, apa yang menentukan sebuah hubungan antara dua variabel adalah kausalitas?</p>
+<section id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">13.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</h2>
+<p>Pada subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 10.2.3</span></a> kita sudah membahas dasar dari perbedaan antara korelasi dan kausalitas. Di sana ditekankan bahwa <em>“korelasi belum tentu adalah sebuah kausalitas.”</em> Jadi, apa yang menentukan sebuah hubungan antara dua variabel adalah kausalitas?</p>
 <p>Jawaban dari pertanyaan ini adalah <strong>kondisi prasyarat</strong> yang harus dipenuhi sebuah hubungan agar dapat dikatakan bersifat kausalitas <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Ada empat hal dalam kondisi prasyarat tersebut, yaitu:</p>
 <ol type="1">
 <li><strong>Plausibilitas Konseptual</strong> (<em>Conceptual Plausibility</em>). Kondisi ini menyatakan bahwa harus ada teori atau dasar konseptual yang mendukung hubungan antara <strong>variabel yang menjadi penyebab</strong> dan <strong>variabel yang menjadi akibat</strong>. Hubungan tersebut harus <strong>masuk akal secara ilmiah</strong> dan sesuai dengan kerangka teori yang relevan.</li>
@@ -572,8 +578,8 @@ window.Quarto = {
 </ol>
 <p>Jadi, untuk menyimpulkan adanya hubungan kausal, kita harus bisa <strong>membuktikan seluruh kondisi prasyarat tersebut terpenuhi</strong>. Pembuktian ini dilakukan dengan <strong>menggabungkan logika teori, bukti statistik, urutan waktu yang jelas, dan pengendalian variabel luar</strong>. Pendekatan ini membantu memastikan bahwa hasil penelitian tidak hanya menunjukkan korelasi, tetapi <strong>benar-benar mencerminkan mekanisme sebab-akibat</strong> yang dapat dipertanggungjawabkan secara ilmiah.</p>
 </section>
-<section id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">12.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</h2>
+<section id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="pemakaian-analisis-kausalitas-dalam-konteks-perencanaan-wilayah-dan-kota"><span class="header-section-number">13.2</span> Pemakaian Analisis Kausalitas dalam Konteks Perencanaan Wilayah dan Kota</h2>
 <p>Analisis kausalitas dapat digunakan dalam berbagai kasus perencanaan wilayah dan kota, di antaranya:</p>
 <ol type="1">
 <li><strong>Memahami variabel kunci dalam suatu konteks.</strong> Analisis kausalitas memungkinkan perencana untuk mampu menyimpulkan hubungan suatu variabel dengan variabel lainnya. Hubungan variabel ini akan menunjukkan pola perubahan variabel oleh variabel kunci yang mempengaruhinya.</li>
@@ -582,7 +588,7 @@ window.Quarto = {
 <li><strong>Melakukan identifikasi variabel pengganti</strong>. Analisis asosiasi dapat digunakan sebagai dasar untuk memilih suatu variabel sebagai ganti dari variabel lain.</li>
 </ol>
 <section id="toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk">Studi Kasus 13.1: Pemakaian Analisis Kausalitas dalam Konteks PWK</h3>
 <div id="kasus-pemakaian-analisis-kausalitas-dalam-konteks-pwk" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -590,7 +596,7 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.1: Pemakaian Analisis Kausalitas dalam Konteks PWK
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.1: Pemakaian Analisis Kausalitas dalam Konteks PWK
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -621,8 +627,8 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="mengenal-model" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="mengenal-model"><span class="header-section-number">12.3</span> Mengenal Model</h2>
+<section id="mengenal-model" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="mengenal-model"><span class="header-section-number">13.3</span> Mengenal Model</h2>
 <p>Model adalah <strong>representasi sederhana dari kenyataan yang kompleks</strong>. Dalam konteks analisis kausalitas,fenomena yang ada di sekitar kita sangat rumit dan terdiri atas banyak sekali variabel yang saling berhubungan, bahkan saling memengaruhi. Agar kita dapat lebih mudah memahami dan menjelaskan suatu fenomena, maka kita mengambil <strong>sebagian</strong> variabel-variabel yang berkaitan tersebut sebagai “perwakilan” (ingat bahwa makna “representasi” = “wakil”) untuk menyederhanakan penjelasan fenomena yang kompleks tersebut. Pembuatan model juga dilakukan agar peneliti dapat menjelaskan fenomena secara lebih sistematis dan terukur.</p>
 <p>Berdasarkan sifatnya, model dapat dibagi menjadi <strong>model konseptual</strong>, <strong>matematis</strong>, dan <strong>statistik</strong></p>
 <ul>
@@ -639,22 +645,22 @@ window.Quarto = {
 <img src="images/variabel-sebab-akibat.png" class="img-fluid figure-img" width="476">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variabel-sebab-akibat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;12.1: Variabel sebab, akibat, dan nama-nama lainnya
+Gambar&nbsp;13.1: Variabel sebab, akibat, dan nama-nama lainnya
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Dalam banyak literatur statistik, istilah kedua variabel ini bermacam-macam (<a href="#fig-variabel-sebab-akibat" class="quarto-xref">Gambar&nbsp;<span>12.1</span></a>). Misalnya, variabel yang menjadi penyebab disebut sebagai <strong>variabel bebas</strong> atau <em>independent variable</em> dalam bahasa Inggris, dan variabel yang menjadi akibat disebut sebagai <strong>variabel terikat</strong> atau <em>dependent variable</em>. Selain itu, variabel bebas juga sering disebut sebagai <strong>variabel prediktor</strong> atau <em>predictor variable</em>, sedangkan variabel terikat juga sering disebut sebagai <strong>variabel respon</strong> atau <em>response variable</em>. Ada juga yang menyebut variabel bebas sebagai <strong>variabel penjelas</strong> (<em>explanatory variable</em>) dan variabel terikat sebagai <strong>variabel hasil</strong> (<em>outcome variable</em>).</p>
+<p>Dalam banyak literatur statistik, istilah kedua variabel ini bermacam-macam (<a href="#fig-variabel-sebab-akibat" class="quarto-xref">Gambar&nbsp;<span>13.1</span></a>). Misalnya, variabel yang menjadi penyebab disebut sebagai <strong>variabel bebas</strong> atau <em>independent variable</em> dalam bahasa Inggris, dan variabel yang menjadi akibat disebut sebagai <strong>variabel terikat</strong> atau <em>dependent variable</em>. Selain itu, variabel bebas juga sering disebut sebagai <strong>variabel prediktor</strong> atau <em>predictor variable</em>, sedangkan variabel terikat juga sering disebut sebagai <strong>variabel respon</strong> atau <em>response variable</em>. Ada juga yang menyebut variabel bebas sebagai <strong>variabel penjelas</strong> (<em>explanatory variable</em>) dan variabel terikat sebagai <strong>variabel hasil</strong> (<em>outcome variable</em>).</p>
 <p>Model regresi linear berfungsi sebagai alat untuk <strong>memodelkan, menganalisis, dan memprediksi hubungan antara variabel-variabel yang diamati</strong>. Model ini juga merupakan alat kita memahami <strong>arah</strong> dan <strong>kekuatan pengaruh</strong> dari variabel independen terhadap variabel dependen, serta menilai sejauh mana model mampu menjelaskan variasi data yang terjadi di lapangan dengan baik.</p>
 </section>
-<section id="model-regresi-linear-sederhana" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="model-regresi-linear-sederhana"><span class="header-section-number">12.4</span> Model Regresi Linear Sederhana</h2>
+<section id="model-regresi-linear-sederhana" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="model-regresi-linear-sederhana"><span class="header-section-number">13.4</span> Model Regresi Linear Sederhana</h2>
 <p>Regresi linear sederhana merupakan salah satu bentuk model statistik yang digunakan untuk menjelaskan <strong>hubungan kausal antara dua variabel</strong>, yaitu <strong>variabel independen dan variabel dependen</strong>. Model regresi digunakan untuk <strong>mengetahui sejauh mana perubahan nilai pada variabel independen dapat memengaruhi perubahan nilai variabel Y secara linier</strong>, atau dengan kata lain, apakah ada hubungan sebab-akibat yang bersifat proporsional di antara keduanya.</p>
 <p>Bentuk umum dari persamaan regresi linear sederhana dapat ditulis sebagai:</p>
 <p><span id="eq-bentuk-umum-regresi-linear"><span class="math display">\[
 Y = a + bX + e
-\tag{12.1}\]</span></span></p>
+\tag{13.1}\]</span></span></p>
 <p>dengan:</p>
 <ul>
 <li><span class="math inline">\(Y\)</span> adalah variabel dependen,</li>
@@ -663,9 +669,9 @@ Y = a + bX + e
 <li><span class="math inline">\(b\)</span> adalah angka koefisien regresi atau <em>slope</em>,</li>
 <li><span class="math inline">\(e\)</span> adalah galat atau <em>error</em>.</li>
 </ul>
-<section id="memaknai-persamaan-regresi-linear-sederhana" class="level3" data-number="12.4.1">
-<h3 data-number="12.4.1" class="anchored" data-anchor-id="memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</h3>
-<p>Seperti yang ditunjukkan pada <a href="#eq-bentuk-umum-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.1</span></a>, bentuk umum persamaan regresi linear sederhana, yang terdiri atas variabel dependen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(Y\)</span>, variabel independen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(X\)</span>, konstanta, koefisien regresi, dan galat–menjelaskan beberapa hal. Perlu dipahami, istilah “sederhana” mengacu pada penggunaan <strong>satu variabel independen</strong> saja untuk menjelaskan penyebab variabel dependen. Jika ada lebih dari satu variabel independen, maka model yang terbentuk adalah model <strong>regresi linear berganda</strong>, yang akan dibahas pada bab selanjutnya.</p>
+<section id="memaknai-persamaan-regresi-linear-sederhana" class="level3" data-number="13.4.1">
+<h3 data-number="13.4.1" class="anchored" data-anchor-id="memaknai-persamaan-regresi-linear-sederhana"><span class="header-section-number">13.4.1</span> Memaknai Persamaan Regresi Linear Sederhana</h3>
+<p>Seperti yang ditunjukkan pada <a href="#eq-bentuk-umum-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.1</span></a>, bentuk umum persamaan regresi linear sederhana, yang terdiri atas variabel dependen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(Y\)</span>, variabel independen–yang disepakati untuk dilambangkan dengan <span class="math inline">\(X\)</span>, konstanta, koefisien regresi, dan galat–menjelaskan beberapa hal. Perlu dipahami, istilah “sederhana” mengacu pada penggunaan <strong>satu variabel independen</strong> saja untuk menjelaskan penyebab variabel dependen. Jika ada lebih dari satu variabel independen, maka model yang terbentuk adalah model <strong>regresi linear berganda</strong>, yang akan dibahas pada bab selanjutnya.</p>
 <p>Pertama, <strong>angka koefisien</strong> <span class="math inline">\(b\)</span> menjelaskan besar perubahan nilai <span class="math inline">\(X\)</span> terhadap <span class="math inline">\(Y\)</span>. Jika <span class="math inline">\(X\)</span> berubah <strong>1 satuan</strong>, maka nilai <span class="math inline">\(Y\)</span> akan berubah sebesar <strong><span class="math inline">\(b\)</span> satuan</strong>. Kedua, <strong>nilai konstanta</strong>, <span class="math inline">\(a\)</span>, menjelaskan nilai <span class="math inline">\(Y\)</span> ketika nilai <span class="math inline">\(X\)</span> adalah 0. Artinya, konstanta pada dasarnya adalah <strong>nilai ketika pengaruh dari variabel independen tidak ada</strong> terhadap variabel dependen. Ketiga, <em>error</em> atau galat adalah komponen yang menyebabkan terjadinya keacakan terhadap nilai <span class="math inline">\(Y\)</span> dari nilai prediksi berdasarkan nilai <span class="math inline">\(X\)</span>. Komponen ini tidak pernah diketahui, sehingga jarang ditulis dalam pendefinisian persamaan regresi linear sederhana.</p>
 <div class="buku-callout">
 <div class="buku-catatan callout callout-style-default callout-note no-icon callout-titled">
@@ -685,7 +691,7 @@ Y = a + bX + e
 <p>Mari simak studi kasus berikut untuk lebih memahami bagaimana memaknai persamaan regresi linear sederhana.</p>
 </section>
 <section id="toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-persamaan-regresi-linear-untuk-jarak">Studi Kasus 13.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara</h3>
 <div id="kasus-memaknai-persamaan-regresi-linear-untuk-jarak" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -693,7 +699,7 @@ Y = a + bX + e
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.2: Memaknai Persamaan Regresi Linear untuk Jarak Taman dan Kualitas Udara
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -712,10 +718,10 @@ Y = a + bX + e
 </div>
 </div>
 </div>
-<p>Apa yang dimaksud dengan <em>linear</em>? Istilah <em>linear</em> mengacu pada <strong>hubungan yang konstan</strong> antara variabel independen dan variabel dependen karena sifat matematis dari persamaan regresi ini. Artinya, jika nilai variabel independen meningkat sebesar 1 satuan, maka nilai variabel dependen akan meningkat sebesar <span class="math inline">\(b\)</span> satuan, dan begitu seterusnya. Ini akan menghasilkan <strong>garis lurus</strong> ketika persamaan regresi digambarkan dalam diagram pencar. Ini berbeda dengan hubungan non-linear seperti contohnya hubungan kuadratik atau eksponensial, yang merupakan <strong>pola dari sebuah hubungan</strong> (pelajari kembali pola hubungan pada subbab <a href="12-korelasi-metrik.html#sec-pola-hubungan-data-metrik" class="quarto-xref"><span>Bagian 11.3</span></a>).</p>
+<p>Apa yang dimaksud dengan <em>linear</em>? Istilah <em>linear</em> mengacu pada <strong>hubungan yang konstan</strong> antara variabel independen dan variabel dependen karena sifat matematis dari persamaan regresi ini. Artinya, jika nilai variabel independen meningkat sebesar 1 satuan, maka nilai variabel dependen akan meningkat sebesar <span class="math inline">\(b\)</span> satuan, dan begitu seterusnya. Ini akan menghasilkan <strong>garis lurus</strong> ketika persamaan regresi digambarkan dalam diagram pencar. Ini berbeda dengan hubungan non-linear seperti contohnya hubungan kuadratik atau eksponensial, yang merupakan <strong>pola dari sebuah hubungan</strong> (pelajari kembali pola hubungan pada subbab <a href="12-korelasi-metrik.html#sec-pola-hubungan-data-metrik" class="quarto-xref"><span>Bagian 12.3</span></a>).</p>
 </section>
 <section id="toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memaknai-bentuk-linear-pada-persamaan-regresi">Studi Kasus 13.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara</h3>
 <div id="kasus-memaknai-bentuk-linear-pada-persamaan-regresi" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -723,7 +729,7 @@ Y = a + bX + e
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.3: Memaknai Bentuk Linear pada Persamaan Regresi untuk Jarak Taman dan Kualitas Udara
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -733,7 +739,7 @@ Y = a + bX + e
 <div id="tbl-bahan-regresi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bahan-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;12.1: Nilai Prediksi Indeks Kualitas Udara (<span class="math inline">\(\hat{Y}\)</span>) Berdasarkan Persamaan Regresi
+Tabel&nbsp;13.1: Nilai Prediksi Indeks Kualitas Udara (<span class="math inline">\(\hat{Y}\)</span>) Berdasarkan Persamaan Regresi
 </figcaption>
 <div aria-describedby="tbl-bahan-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -774,7 +780,7 @@ Tabel&nbsp;12.1: Nilai Prediksi Indeks Kualitas Udara (<span class="math inline"
 </figure>
 </div>
 </div>
-<p>Kedua, kita petakan nilai-nilai pada <a href="#tbl-bahan-regresi" class="quarto-xref">Tabel&nbsp;<span>12.1</span></a> ke dalam diagram pencar berikut.</p>
+<p>Kedua, kita petakan nilai-nilai pada <a href="#tbl-bahan-regresi" class="quarto-xref">Tabel&nbsp;<span>13.1</span></a> ke dalam diagram pencar berikut.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-garis-regresi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -783,7 +789,7 @@ Tabel&nbsp;12.1: Nilai Prediksi Indeks Kualitas Udara (<span class="math inline"
 <img src="13-regresi-sederhana_files/figure-html/fig-garis-regresi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-garis-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;12.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Indeks Kualitas Udara
+Gambar&nbsp;13.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Indeks Kualitas Udara
 </figcaption>
 </figure>
 </div>
@@ -795,34 +801,34 @@ Gambar&nbsp;12.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Inde
 </div>
 </section>
 </section>
-<section id="uji-asumsi-klasik" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">12.5</span> Uji Asumsi Klasik</h2>
+<section id="uji-asumsi-klasik" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">13.5</span> Uji Asumsi Klasik</h2>
 <p>Saat membuat model regresi linear dari data, kita berasumsi bahwa model tersebut mampu mewakili pola hubungan yang sebenarnya dengan akurat. Untuk memastikannya, kita harus melakukan <strong>uji asumsi klasik</strong>. Uji ini merupakan tahapan pemeriksaan statistik guna memastikan bahwa persamaan regresi yang kita peroleh nantinya valid, tidak bias (tidak condong sebelah), dan dapat diandalkan sebagai alat prediksi.</p>
 <p>Apabila seluruh syarat uji ini terpenuhi, barulah model regresi kita aman untuk digunakan menarik kesimpulan. Beberapa referensi utama seperti <span class="citation" data-cites="Hair-Multivariate">Hair dkk. (<a href="#ref-Hair-Multivariate" role="doc-biblioref">2013</a>)</span>, <span class="citation" data-cites="ewing2020basic">Ewing dan Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span>, dan <span class="citation" data-cites="ModernStatR-Home">Thulin (<a href="#ref-ModernStatR-Home" role="doc-biblioref">2021</a>)</span> merangkum kelima asumsi klasik tersebut sebagai berikut:</p>
-<section id="linearitas" class="level3" data-number="12.5.1">
-<h3 data-number="12.5.1" class="anchored" data-anchor-id="linearitas"><span class="header-section-number">12.5.1</span> Linearitas</h3>
+<section id="linearitas" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="linearitas"><span class="header-section-number">13.5.1</span> Linearitas</h3>
 <p>Asumsi ini mengharuskan bahwa hubungan antara variabel independen (<span class="math inline">\(X\)</span>) dan variabel dependen (<span class="math inline">\(Y\)</span>) berupa sebuah <strong>garis lurus</strong> (bersifat linear) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Apabila pola hubungan di dunia nyata ternyata melengkung tetapi kita bersikeras memaksanya menggunakan bentuk garis lurus, maka model tebakan kita akan meleset jauh dan menghasilkan simpangan kesalahan (galat/eror) yang besar <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
 <p>Terpenuhinya asumsi ini dapat dicek lewat dua cara. Pertama, dengan memeriksa <strong>diagram pencar (<em>scatter plot</em>)</strong> antardata sebelum model dibuat. Kedua, dengan memeriksa bentuk grafik <strong>plot galat terhadap nilai prediksi (<em>Residuals vs Fitted plot</em>)</strong> setelah model dibuat, guna memastikan tidak ada pola melengkung pada diagram.</p>
 </section>
-<section id="normalitas-residual" class="level3" data-number="12.5.2">
-<h3 data-number="12.5.2" class="anchored" data-anchor-id="normalitas-residual"><span class="header-section-number">12.5.2</span> Normalitas Residual</h3>
+<section id="normalitas-residual" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="normalitas-residual"><span class="header-section-number">13.5.2</span> Normalitas Residual</h3>
 <p>Ada kesalahpahaman umum yang menyangka bahwa data mentahlah (<span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span>) yang wajib disyaratkan berdistribusi normal. Kenyataannya, yang benar-benar wajib berdistribusi normal adalah titik-titik <strong>residual</strong> atau galat dari tebakan model kita (<span class="math inline">\(\epsilon\)</span>) <span class="citation" data-cites="Hair-Multivariate healey2021statistics">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Residual ini adalah angka selisih antara nilai <span class="math inline">\(Y\)</span> di data asli dengan nilai tebakan si model. Uji normalitas residual ini sangat krusial agar pengujian hipotesis dan penentuan batas interval kita akurat, terutama apabila kita meneliti menggunakan data sampel yang jumlahnya sedikit <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
 <p>Pemenuhan asumsi ini sering kali diuji secara rupa visual dengan melihat kemiripan bentuk <strong>Histogram</strong> deretan galatnya dengan lekuk gundukan kurva normal, atau lewat kesejajaran sebaran titiknya melintasi batas diagonal pada <strong><em>Normal Q-Q Plot</em></strong>. Mengingat ukuran sampel kecil rentan mengecoh penilaian mata pembaca, pembuktian angka pasti dan objektif dengan <strong>Uji Shapiro-Wilk</strong> jadi pilihan sarana pembuktian utama yang sangat direkomendasikan karena paling terstandardisasi.</p>
 </section>
-<section id="non-multikolinearitas" class="level3" data-number="12.5.3">
-<h3 data-number="12.5.3" class="anchored" data-anchor-id="non-multikolinearitas"><span class="header-section-number">12.5.3</span> Non-Multikolinearitas</h3>
+<section id="non-multikolinearitas" class="level3" data-number="13.5.3">
+<h3 data-number="13.5.3" class="anchored" data-anchor-id="non-multikolinearitas"><span class="header-section-number">13.5.3</span> Non-Multikolinearitas</h3>
 <p>Asumsi ini secara eksklusif hanya diperiksa <strong>pada pemodelan analisis regresi linear berganda</strong>, yakni manakala pemodelan kita melibatkan <strong>lebih dari satu variabel independen</strong>. Kondisi multikolinearitas terjadi jika variabel-variabel independen tersebut saling berkorelasi terlampau kuat satu sama lain <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kalau masalah ini dibiarkan, rumus matematika model kita akan kebingungan menghitung jernih seberapa besar sumbangan efek murni dari tiap-tiap variabel independen terhadap variabel dependennya. Akibat buruknya, angka acuan penghitungan standar eror prediksinya kelak membengkak tanpa dasar yang riil <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
 </section>
-<section id="homoskedastisitas" class="level3" data-number="12.5.4">
-<h3 data-number="12.5.4" class="anchored" data-anchor-id="homoskedastisitas"><span class="header-section-number">12.5.4</span> Homoskedastisitas</h3>
+<section id="homoskedastisitas" class="level3" data-number="13.5.4">
+<h3 data-number="13.5.4" class="anchored" data-anchor-id="homoskedastisitas"><span class="header-section-number">13.5.4</span> Homoskedastisitas</h3>
 <p>Syarat homoskedastisitas berarti <strong>besar varians (keragaman sebaran) dari galat model harus senantiasa konstan dan seragam</strong> tanpa memedulikan seberapa besar nilai target prediksinya <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin 2021</a>)</span>. Sebaliknya, jika sebaran galatnya tidak merata—misalnya menyempit di awal namun semakin melebar bebas di akhir mirip seperti bentuk corong—maka kondisi ini dinamakan <strong>heteroskedastisitas</strong> <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Pelanggaran ini berdampak fatal karena dapat menipu nilai uji signifikansi model sehingga kesimpulan tebakannya seolah meyakinkan padahal menyesatkan.</p>
 </section>
-<section id="non-autokorelasi" class="level3" data-number="12.5.5">
-<h3 data-number="12.5.5" class="anchored" data-anchor-id="non-autokorelasi"><span class="header-section-number">12.5.5</span> Non-Autokorelasi</h3>
+<section id="non-autokorelasi" class="level3" data-number="13.5.5">
+<h3 data-number="13.5.5" class="anchored" data-anchor-id="non-autokorelasi"><span class="header-section-number">13.5.5</span> Non-Autokorelasi</h3>
 <p>Asumsi ini mengharuskan supaya galat prediksi pada suatu subjek pengamatan berdiri sendiri dan tidak saling memengaruhi nilai galat di pengamatan lainnya <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kondisi di mana galat saling menular (autokorelasi) umumnya sering terjadi pada <strong>data deret waktu (<em>time series</em>)</strong>, karena sebuah nilai di suatu waktu sangat bergantung erat pada nilainya di masa lalu (seperti angka tingkat inflasi bulanan atau suhu harian) <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Namun untungnya, bagi riset yang pengumpulan datanya hanya bergantung pada <strong>data silang tempat (<em>cross-section</em>)</strong>—di mana sekelompok banyak data dari subjek berbeda direkam bersamaan secara serentak—peluang pelanggaran autokorelasi ini nyaris mustahil bisa terjadi.</p>
 </section>
 <section id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 13.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</h3>
 <div id="kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -830,7 +836,7 @@ Gambar&nbsp;12.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Inde
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -839,7 +845,7 @@ Gambar&nbsp;12.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Inde
 <div id="tbl-bangkitkan-data-asumsi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bangkitkan-data-asumsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;12.2: Data Jarak ke Taman Kota dan Indeks Kualitas Udara 30 Lokasi
+Tabel&nbsp;13.2: Data Jarak ke Taman Kota dan Indeks Kualitas Udara 30 Lokasi
 </figcaption>
 <div aria-describedby="tbl-bangkitkan-data-asumsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -987,7 +993,7 @@ Tabel&nbsp;12.2: Data Jarak ke Taman Kota dan Indeks Kualitas Udara 30 Lokasi
 <img src="13-regresi-sederhana_files/figure-html/fig-cek-linearitas-homoskedastisitas-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cek-linearitas-homoskedastisitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;12.3: Plot Residual vs Fitted untuk Pengecekan Linearitas dan Homoskedastisitas
+Gambar&nbsp;13.3: Plot Residual vs Fitted untuk Pengecekan Linearitas dan Homoskedastisitas
 </figcaption>
 </figure>
 </div>
@@ -1008,8 +1014,8 @@ Gambar&nbsp;12.3: Plot Residual vs Fitted untuk Pengecekan Linearitas dan Homosk
 </div>
 </section>
 </section>
-<section id="sec-memperoleh-persamaan-regresi-linear-sederhana" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">12.6</span> Memperoleh Persamaan Regresi Linear Sederhana</h2>
+<section id="sec-memperoleh-persamaan-regresi-linear-sederhana" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-memperoleh-persamaan-regresi-linear-sederhana"><span class="header-section-number">13.6</span> Memperoleh Persamaan Regresi Linear Sederhana</h2>
 <p>Untuk memperoleh persamaan regresi linear, kita memerlukan nilai dari konstanta (<span class="math inline">\(a\)</span>) dan koefisien regresi (<span class="math inline">\(b\)</span>). Kedua nilai tersebut diperoleh dengan <strong>mengolah data yang kita kumpulkan sebelumnya</strong>. Data yang kita peroleh harus memenuhi asumsi-asumsi dasar sebagai berikut:</p>
 <ul>
 <li><strong>Tingkat pengukuran variabel metrik untuk kedua variabel</strong>. Baik variabel independen maupun variabel dependen kita harus berada pada tingkat pengukuran interval atau rasio. Hal ini disebabkan karena penentuan persamaan regresi linear melibatkan operasi matematis seperti penjumlahan, pengurangan, perkalian, dan pembagian.</li>
@@ -1019,7 +1025,7 @@ Gambar&nbsp;12.3: Plot Residual vs Fitted untuk Pengecekan Linearitas dan Homosk
 <p>Setelah terpenuhinya asumsi-asumsi tersebut, kita bisa menghitung nilai <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> untuk menghasilkan persamaan regresi linear kita. Kita perlu memulai dari nilai <span class="math inline">\(b\)</span> terlebih dahulu, nilai <span class="math inline">\(a\)</span> baru bisa kita dapatkan setelah kita memperoleh nilai <span class="math inline">\(b\)</span> tersebut. Berikut adalah rumus untuk memperoleh nilai <span class="math inline">\(b\)</span>.</p>
 <p><span id="eq-rumus-koefisien-regresi-linear"><span class="math display">\[
 b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \bar{X})^2}
-\tag{12.2}\]</span></span></p>
+\tag{13.2}\]</span></span></p>
 <p>dengan:</p>
 <ul>
 <li><span class="math inline">\(X_i\)</span> adalah nilai variabel independen untuk objek ke <span class="math inline">\(i\)</span></li>
@@ -1031,7 +1037,7 @@ b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \ba
 <p>Setelah kita memperoleh nilai <span class="math inline">\(b\)</span> atau koefisiennya, kita bisa menghitung konstanta <span class="math inline">\(a\)</span> dengan rumus berikut.</p>
 <p><span id="eq-rumus-konstanta-regresi-linear"><span class="math display">\[
 a = \bar{Y} - b\bar{X}
-\tag{12.3}\]</span></span></p>
+\tag{13.3}\]</span></span></p>
 <p>dengan:</p>
 <ul>
 <li><span class="math inline">\(\bar{X}\)</span> adalah rata-rata nilai variabel independen</li>
@@ -1039,7 +1045,7 @@ a = \bar{Y} - b\bar{X}
 <li><span class="math inline">\(b\)</span> adalah koefisien regresi hasil perhitungan sebelumnya</li>
 </ul>
 <section id="toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk">Studi Kasus 13.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara</h3>
 <div id="kasus-memperoleh-persamaan-regresi-linear-sederhana-untuk" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1047,7 +1053,7 @@ a = \bar{Y} - b\bar{X}
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.5: Memperoleh Persamaan Regresi Linear Sederhana untuk Jarak Taman dan Kualitas Udara
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1061,13 +1067,13 @@ a = \bar{Y} - b\bar{X}
 <img src="13-regresi-sederhana_files/figure-html/fig-scatter-jarak-iku-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-jarak-iku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;12.4: Diagram Pencar Hubungan Jarak ke Taman Kota dan Indeks Kualitas Udara
+Gambar&nbsp;13.4: Diagram Pencar Hubungan Jarak ke Taman Kota dan Indeks Kualitas Udara
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Berdasarkan diagram pencar pada <a href="#fig-scatter-jarak-iku" class="quarto-xref">Gambar&nbsp;<span>12.4</span></a>, kita dapat mengevaluasi keterpenuhan tiga asumsi dasar regresi linear berikut.</p>
+<p>Berdasarkan diagram pencar pada <a href="#fig-scatter-jarak-iku" class="quarto-xref">Gambar&nbsp;<span>13.4</span></a>, kita dapat mengevaluasi keterpenuhan tiga asumsi dasar regresi linear berikut.</p>
 <ul>
 <li><strong>Tingkat pengukuran variabel metrik untuk kedua variabel.</strong> Variabel jarak ke taman (<span class="math inline">\(X\)</span>) dan Indeks Kualitas Udara (<span class="math inline">\(Y\)</span>) keduanya berada pada tingkat pengukuran rasio—keduanya bersifat numerik dan dapat dikenai operasi matematis secara penuh. Asumsi ini <strong>terpenuhi</strong>.</li>
 <li><strong>Hubungan linear antara variabel independen dan variabel dependen.</strong> Dari diagram pencar, terlihat bahwa titik-titik data tersebar mengikuti pola yang cenderung menurun dari kiri ke kanan, mengindikasikan adanya hubungan yang bersifat linear antara jarak ke taman dan kualitas udara. Asumsi ini <strong>terpenuhi</strong>.</li>
@@ -1076,12 +1082,12 @@ Gambar&nbsp;12.4: Diagram Pencar Hubungan Jarak ke Taman Kota dan Indeks Kualita
 <p><strong>Langkah 2: Hitung Rata-Rata <span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span></strong> Sebelum mengisi tabel pembantu, kita hitung terlebih dahulu rata-rata dari variabel jarak (<span class="math inline">\(\bar{X}\)</span>) dan Indeks Kualitas Udara (<span class="math inline">\(\bar{Y}\)</span>).</p>
 <p><span class="math display">\[\bar{X} = \frac{\sum_{i=1}^{30} X_i}{30} = 6,323333\]</span></p>
 <p><span class="math display">\[\bar{Y} = \frac{\sum_{i=1}^{30} Y_i}{30} = 46,90\]</span></p>
-<p><strong>Langkah 3: Susun Tabel Pembantu</strong> Untuk mempermudah penghitungan nilai <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a>, kita susun tabel pembantu berikut. Tabel ini memuat selisih setiap nilai <span class="math inline">\(X_i\)</span> dan <span class="math inline">\(Y_i\)</span> dari rata-ratanya masing-masing, hasil perkalian selisih tersebut per objek, serta kuadrat selisih nilai <span class="math inline">\(X_i\)</span> dari rata-ratanya.</p>
+<p><strong>Langkah 3: Susun Tabel Pembantu</strong> Untuk mempermudah penghitungan nilai <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.2</span></a>, kita susun tabel pembantu berikut. Tabel ini memuat selisih setiap nilai <span class="math inline">\(X_i\)</span> dan <span class="math inline">\(Y_i\)</span> dari rata-ratanya masing-masing, hasil perkalian selisih tersebut per objek, serta kuadrat selisih nilai <span class="math inline">\(X_i\)</span> dari rata-ratanya.</p>
 <div class="cell">
 <div id="tbl-pembantu-regresi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pembantu-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;12.3: Tabel Pembantu Perhitungan Koefisien Regresi <span class="math inline">\(b\)</span>
+Tabel&nbsp;13.3: Tabel Pembantu Perhitungan Koefisien Regresi <span class="math inline">\(b\)</span>
 </figcaption>
 <div aria-describedby="tbl-pembantu-regresi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1388,22 +1394,22 @@ Tabel&nbsp;12.3: Tabel Pembantu Perhitungan Koefisien Regresi <span class="math 
 </figure>
 </div>
 </div>
-<p><strong>Langkah 4: Hitung Nilai <span class="math inline">\(b\)</span></strong> Dengan menggunakan hasil penjumlahan dari tabel pembantu di atas, kita dapat menghitung nilai koefisien regresi <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a>.</p>
+<p><strong>Langkah 4: Hitung Nilai <span class="math inline">\(b\)</span></strong> Dengan menggunakan hasil penjumlahan dari tabel pembantu di atas, kita dapat menghitung nilai koefisien regresi <span class="math inline">\(b\)</span> menggunakan <a href="#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.2</span></a>.</p>
 <p><span id="eq-hitung-b-kasus"><span class="math display">\[
 \begin{aligned}
 b &amp;= \frac{\sum_{i=1}^{n}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^{n}(X_i - \bar{X})^2} \\
   &amp;= \frac{-1.524,33}{224,1737} \\
   &amp;= -6,799773
 \end{aligned}
-\tag{12.4}\]</span></span></p>
-<p><strong>Langkah 5: Hitung Nilai <span class="math inline">\(a\)</span></strong> Setelah memperoleh nilai <span class="math inline">\(b\)</span>, kita gunakan <a href="#eq-rumus-konstanta-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.3</span></a> untuk menghitung konstanta <span class="math inline">\(a\)</span>.</p>
+\tag{13.4}\]</span></span></p>
+<p><strong>Langkah 5: Hitung Nilai <span class="math inline">\(a\)</span></strong> Setelah memperoleh nilai <span class="math inline">\(b\)</span>, kita gunakan <a href="#eq-rumus-konstanta-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.3</span></a> untuk menghitung konstanta <span class="math inline">\(a\)</span>.</p>
 <p><span id="eq-hitung-a-kasus"><span class="math display">\[
 \begin{aligned}
 a &amp;= \bar{Y} - b\bar{X} \\
   &amp;= 46,90 - (-6,799773) \times 6,323333 \\
   &amp;= 89,89723
 \end{aligned}
-\tag{12.5}\]</span></span></p>
+\tag{13.5}\]</span></span></p>
 <p><strong>Persamaan Regresi yang Terbentuk</strong> Dari hasil perhitungan di atas, diperoleh nilai <span class="math inline">\(b \approx -6,8\)</span> dan <span class="math inline">\(a \approx 89,9\)</span>. Dengan demikian, persamaan regresi linear sederhana yang menjelaskan pengaruh jarak ke taman kota terhadap Indeks Kualitas Udara adalah:</p>
 <p><span class="math display">\[\hat{Y} = 89,9 + (-6,8)X\]</span></p>
 <p>Persamaan ini menyatakan bahwa setiap penambahan jarak ke taman kota sejauh 1 km dikaitkan dengan <strong>penurunan IKU sebesar 6,8 poin</strong>. Konstanta sebesar 89,9 menunjukkan bahwa prediksi IKU ketika suatu lokasi berada tepat di taman kota (jarak = 0 km) adalah sebesar 89,9 poin.</p>
@@ -1416,7 +1422,7 @@ a &amp;= \bar{Y} - b\bar{X} \\
 <img src="13-regresi-sederhana_files/figure-html/fig-scatter-plot-with-regression-line-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-plot-with-regression-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;12.5: Diagram Pencar dengan Garis Regresi Linear untuk Jarak Taman Kota dan IKU
+Gambar&nbsp;13.5: Diagram Pencar dengan Garis Regresi Linear untuk Jarak Taman Kota dan IKU
 </figcaption>
 </figure>
 </div>
@@ -1443,15 +1449,15 @@ Gambar&nbsp;12.5: Diagram Pencar dengan Garis Regresi Linear untuk Jarak Taman K
 </div>
 </section>
 </section>
-<section id="sec-kualitas-model-regresi-linear-sederhana" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">12.7</span> Kualitas Model Regresi Linear Sederhana</h2>
+<section id="sec-kualitas-model-regresi-linear-sederhana" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-kualitas-model-regresi-linear-sederhana"><span class="header-section-number">13.7</span> Kualitas Model Regresi Linear Sederhana</h2>
 <p>Sebagaimana dijelaskan sebelumnya, model regresi merupakan hasil estimasi dari data sampel. Artinya, setiap model regresi yang diperoleh dari data sampel memiliki <strong>indikator-indikator untuk menilai kualitas model tersebut</strong>. Indikator-indikator tersebut antara lain adalah sebagai berikut.</p>
-<section id="estimasi-standar-error-standard-error-estimate" class="level3" data-number="12.7.1">
-<h3 data-number="12.7.1" class="anchored" data-anchor-id="estimasi-standar-error-standard-error-estimate"><span class="header-section-number">12.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</h3>
+<section id="estimasi-standar-error-standard-error-estimate" class="level3" data-number="13.7.1">
+<h3 data-number="13.7.1" class="anchored" data-anchor-id="estimasi-standar-error-standard-error-estimate"><span class="header-section-number">13.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</h3>
 <p>Estimasi standar <em>error</em> adalah <strong>ukuran akurasi prediksi model</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Ukuran ini merupakan standardisasi selisih antara nilai <span class="math inline">\(Y\)</span> dari data empiris dengan nilai <span class="math inline">\(\hat{Y}\)</span> dari model regresi (komponen <em>error</em> atau galat itu sendiri). Secara matematis, estimasi standar <em>error</em> dirumuskan sebagai berikut.</p>
 <p><span id="eq-rumus-standar-error-estimation"><span class="math display">\[
 s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{n}(Y_i - \hat{Y}_i)^2}{n-2}}
-\tag{12.6}\]</span></span></p>
+\tag{13.6}\]</span></span></p>
 <p>dengan</p>
 <ul>
 <li><span class="math inline">\(s_{y \cdot x}\)</span> adalah estimasi standar <em>error</em></li>
@@ -1462,7 +1468,7 @@ s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{n}(Y_i - \hat{Y}_i)^2}{n-2}}
 <p>Semakin kecil nilai estimasi standar <em>error</em> mendekati nol, maka semakin presisi model regresi tersebut dalam memprediksi nilai variabel dependen. Nilai estimasi standar <em>error</em> yang baik pun adalah yang <strong>lebih kecil dibanding nilai simpangan baku variabel <span class="math inline">\(Y\)</span></strong>. Nilai estimasi standar <em>error</em> memiliki satuan yang sama dengan <strong>variabel dependennya</strong>.</p>
 </section>
 <section id="toc-buku-kasus-estimasi-standar-error" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-estimasi-standar-error">Studi Kasus 12.6: Estimasi Standar <em>Error</em></h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-estimasi-standar-error">Studi Kasus 13.6: Estimasi Standar <em>Error</em></h3>
 <div id="kasus-estimasi-standar-error" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1470,23 +1476,23 @@ s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{n}(Y_i - \hat{Y}_i)^2}{n-2}}
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.6: Estimasi Standar <em>Error</em>
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.6: Estimasi Standar <em>Error</em>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Melanjutkan kasus sebelumnya, kita hitung estimasi standar <em>error</em> untuk model regresi jarak ke taman kota dan Indeks Kualitas Udara menggunakan <a href="#eq-rumus-standar-error-estimation" class="quarto-xref">Persamaan&nbsp;<span>12.6</span></a>.</p>
+<p>Melanjutkan kasus sebelumnya, kita hitung estimasi standar <em>error</em> untuk model regresi jarak ke taman kota dan Indeks Kualitas Udara menggunakan <a href="#eq-rumus-standar-error-estimation" class="quarto-xref">Persamaan&nbsp;<span>13.6</span></a>.</p>
 <p><span class="math display">\[s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{30}(Y_i - \hat{Y}_i)^2}{30 - 2}} = 7,11036\]</span></p>
 <p>Simpangan baku variabel <span class="math inline">\(Y\)</span> (IKU) dari data kita adalah <span class="math inline">\(s_Y = 20,15517\)</span>. Karena estimasi standar <em>error</em> sebesar <span class="math inline">\(7,11036\)</span> <strong>lebih kecil dari simpangan baku <span class="math inline">\(Y\)</span></strong>, maka model regresi ini dapat dinyatakan cukup presisi—prediksi model lebih “ketat” dibandingkan sekadar menggunakan rata-rata <span class="math inline">\(Y\)</span> sebagai patokan. Nilai ini memiliki satuan yang sama dengan variabel dependen, yaitu <strong>poin IKU</strong>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="koefisien-determinasi-r2" class="level3" data-number="12.7.2">
-<h3 data-number="12.7.2" class="anchored" data-anchor-id="koefisien-determinasi-r2"><span class="header-section-number">12.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</h3>
+<section id="koefisien-determinasi-r2" class="level3" data-number="13.7.2">
+<h3 data-number="13.7.2" class="anchored" data-anchor-id="koefisien-determinasi-r2"><span class="header-section-number">13.7.2</span> Koefisien Determinasi (<span class="math inline">\(R^2\)</span>)</h3>
 <p>Koefisien determinasi (<em>coefficient of determination</em>) yang dinotasikan dengan <span class="math inline">\(R^2\)</span> (dibaca “r-kuadrat”) adalah proporsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen. Dengan demikian, ukuran ini dapat disebut juga <strong>ukuran kekuatan hubungan</strong>. Secara matematis, koefisien determinasi dirumuskan sebagai berikut.</p>
 <p><span id="eq-rumus-r-square"><span class="math display">\[
 R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i - \bar{Y})^2}}
-\tag{12.7}\]</span></span></p>
+\tag{13.7}\]</span></span></p>
 <p>dengan</p>
 <ul>
 <li><span class="math inline">\(R^2\)</span> adalah koefisien determinasi</li>
@@ -1499,7 +1505,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <p>Nilai <span class="math inline">\(R^2\)</span> berkisar antara 0 hingga +1 (tidak ada nilai minus) dan dapat dinyatakan dalam bentuk <strong>persentase</strong>. Proporsi atau persentase ini menunjukkan berapa porsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Sementara itu, sisa dari 100% atau 1,0 adalah <strong>variasi yang tidak dapat dijelaskan oleh variabel independen</strong>. Dengan kata lain, sisa variasi tersebut dijelaskan oleh komponen galat atau variabel lain yang tidak termasuk dalam model. <strong>Semakin besar nilai <span class="math inline">\(R^2\)</span> mendekati +1, atau 100% maka semakin baik model regresi tersebut dalam menjelaskan perubahan nilai <span class="math inline">\(Y\)</span></strong>, yang menandakan kekuatan hubungan antara variabel independen dan dependen.</p>
 </section>
 <section id="toc-buku-kasus-koefisien-determinasi" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-koefisien-determinasi">Studi Kasus 12.7: Koefisien Determinasi</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-koefisien-determinasi">Studi Kasus 13.7: Koefisien Determinasi</h3>
 <div id="kasus-koefisien-determinasi" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1507,19 +1513,19 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.7: Koefisien Determinasi
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.7: Koefisien Determinasi
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Berikut adalah perhitungan koefisien determinasi (<span class="math inline">\(R^2\)</span>) untuk model regresi jarak ke taman kota dan IKU menggunakan <a href="#eq-rumus-r-square" class="quarto-xref">Persamaan&nbsp;<span>12.7</span></a>.</p>
+<p>Berikut adalah perhitungan koefisien determinasi (<span class="math inline">\(R^2\)</span>) untuk model regresi jarak ke taman kota dan IKU menggunakan <a href="#eq-rumus-r-square" class="quarto-xref">Persamaan&nbsp;<span>13.7</span></a>.</p>
 <p><span class="math display">\[R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{10.365,10}{11.780,70} = 0,8798372\]</span></p>
 <p>Nilai <span class="math inline">\(R^2 = 0,8798372\)</span> berarti bahwa <strong>87,98% variasi Indeks Kualitas Udara dapat dijelaskan oleh jarak ke taman kota</strong>. Sementara itu, sisa 12,02% dipengaruhi oleh faktor-faktor lain yang tidak masuk dalam model, seperti kepadatan lalu lintas, keberadaan industri, atau pola angin.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-signifikansi-model" class="level3" data-number="12.7.3">
-<h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-signifikansi-model"><span class="header-section-number">12.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</h3>
+<section id="sec-signifikansi-model" class="level3" data-number="13.7.3">
+<h3 data-number="13.7.3" class="anchored" data-anchor-id="sec-signifikansi-model"><span class="header-section-number">13.7.3</span> Koefisien Signifikansi Model dan Variabel Independen</h3>
 <p>Koefisien signifikansi model dan variabel independen diuji menggunakan uji F dan uji t. Uji F digunakan untuk menguji <strong>signifikansi model secara keseluruhan</strong>, sedangkan uji t digunakan untuk menguji <strong>signifikansi variabel independen secara individual</strong>.</p>
 <p>Signifikansi model diartikan sebagai <strong>keberartian hubungan pengaruh antara variabel independen dengan variabel dependennya</strong>. Jika uji F menunjukkan hasil yang signifikan, maka dikatakan bahwa hubungan antara variabel independen dengan variabel dependennya memiliki keberartian. Sebaliknya, jika uji F menunjukkan hasil yang tidak signifikan, maka dikatakan bahwa hubungan antara variabel independen dengan variabel dependennya tidak memiliki keberartian.</p>
 <p>Sama seperti uji F, uji t juga digunakan untuk menguji signifikansi variabel independen secara individual. Jika uji t menunjukkan hasil yang signifikan, maka dikatakan bahwa variabel independen memiliki keberartian dalam menjelaskan variabel dependen. Sebaliknya, jika uji t menunjukkan hasil yang tidak signifikan, maka dikatakan bahwa variabel independen tidak memiliki keberartian dalam menjelaskan variabel dependen.</p>
@@ -1532,7 +1538,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <p>Kedua uji hipotesis ini menggunakan patokan yang sama, yakni nilai signifikansi (p-value) yang diperoleh dari hasil perhitungan. Jika <strong>nilai signifikansi lebih kecil dari tingkat signifikansi yang ditetapkan</strong> (biasanya 0,05), maka <strong>hipotesis kosong ditolak</strong>. Sebaliknya, jika <strong>nilai signifikansi lebih besar dari tingkat signifikansi yang ditetapkan</strong>, maka <strong>hipotesis kosong gagal ditolak</strong>.</p>
 </section>
 <section id="toc-buku-kasus-signifikansi-model-dan-variabel-independen" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 12.8: Signifikansi Model dan Variabel Independen</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-signifikansi-model-dan-variabel-independen">Studi Kasus 13.8: Signifikansi Model dan Variabel Independen</h3>
 <div id="kasus-signifikansi-model-dan-variabel-independen" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1540,7 +1546,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 12.8: Signifikansi Model dan Variabel Independen
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.8: Signifikansi Model dan Variabel Independen
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1552,7 +1558,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 </div>
 </section>
 <section id="toc-buku-latihan-regresi-sederhana-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-regresi-sederhana-1">Soal Latihan 12.1</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-regresi-sederhana-1">Soal Latihan 13.1</h3>
 <div id="latihan-regresi-sederhana-1" class="buku-callout">
 <div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1560,7 +1566,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Penting</span>Soal Latihan 12.1
+<span class="screen-reader-only">Penting</span>Soal Latihan 13.1
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2114,12 +2120,12 @@ Thulin, Måns. 2021. <em>Modern Statistics with R: From wrangling and exploring 
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./12-korelasi-metrik.html" class="pagination-link" aria-label="Korelasi Antarvariabel Metrik">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./14-regresi-berganda.html" class="pagination-link" aria-label="Kausalitas dengan Regresi Linear Berganda">
-        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

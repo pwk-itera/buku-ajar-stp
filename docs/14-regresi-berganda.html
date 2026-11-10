@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>13&nbsp; Kausalitas dengan Regresi Linear Berganda – Buku Ajar Statistika untuk Perencanaan</title>
+<title>14&nbsp; Kausalitas dengan Regresi Linear Berganda – Buku Ajar Statistika untuk Perencanaan</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -346,7 +346,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-regresi-berganda.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-regresi-berganda.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -443,38 +443,44 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -510,29 +516,29 @@ window.Quarto = {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#toc-buku-capaian-regresi-berganda" id="toc-toc-buku-capaian-regresi-berganda" class="nav-link active" data-scroll-target="#toc-buku-capaian-regresi-berganda">Capaian Pembelajaran Bab 13</a></li>
-  <li><a href="#jenis-jenis-asosiasi-multivariat" id="toc-jenis-jenis-asosiasi-multivariat" class="nav-link" data-scroll-target="#jenis-jenis-asosiasi-multivariat"><span class="header-section-number">13.1</span> Jenis-jenis Asosiasi Multivariat</a></li>
-  <li><a href="#perbedaan-dengan-regresi-linear-sederhana" id="toc-perbedaan-dengan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#perbedaan-dengan-regresi-linear-sederhana"><span class="header-section-number">13.2</span> Perbedaan dengan Regresi Linear Sederhana</a>
+  <li><a href="#toc-buku-capaian-regresi-berganda" id="toc-toc-buku-capaian-regresi-berganda" class="nav-link active" data-scroll-target="#toc-buku-capaian-regresi-berganda">Capaian Pembelajaran Bab 14</a></li>
+  <li><a href="#jenis-jenis-asosiasi-multivariat" id="toc-jenis-jenis-asosiasi-multivariat" class="nav-link" data-scroll-target="#jenis-jenis-asosiasi-multivariat"><span class="header-section-number">14.1</span> Jenis-jenis Asosiasi Multivariat</a></li>
+  <li><a href="#perbedaan-dengan-regresi-linear-sederhana" id="toc-perbedaan-dengan-regresi-linear-sederhana" class="nav-link" data-scroll-target="#perbedaan-dengan-regresi-linear-sederhana"><span class="header-section-number">14.2</span> Perbedaan dengan Regresi Linear Sederhana</a>
   <ul class="collapse">
-  <li><a href="#toc-buku-kasus-regresi-linear-sederhana-vs-berganda" id="toc-toc-buku-kasus-regresi-linear-sederhana-vs-berganda" class="nav-link" data-scroll-target="#toc-buku-kasus-regresi-linear-sederhana-vs-berganda">Studi Kasus 13.1: Regresi Linear Sederhana vs Berganda</a></li>
+  <li><a href="#toc-buku-kasus-regresi-linear-sederhana-vs-berganda" id="toc-toc-buku-kasus-regresi-linear-sederhana-vs-berganda" class="nav-link" data-scroll-target="#toc-buku-kasus-regresi-linear-sederhana-vs-berganda">Studi Kasus 14.1: Regresi Linear Sederhana vs Berganda</a></li>
   </ul></li>
-  <li><a href="#hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" id="toc-hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" class="nav-link" data-scroll-target="#hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda"><span class="header-section-number">13.3</span> Hal-hal Penting yang Perlu Diperhatikan dalam Regresi Linear Berganda</a>
+  <li><a href="#hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" id="toc-hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" class="nav-link" data-scroll-target="#hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda"><span class="header-section-number">14.3</span> Hal-hal Penting yang Perlu Diperhatikan dalam Regresi Linear Berganda</a>
   <ul class="collapse">
-  <li><a href="#hubungan-antarvariabel-independen-multikolinearitas" id="toc-hubungan-antarvariabel-independen-multikolinearitas" class="nav-link" data-scroll-target="#hubungan-antarvariabel-independen-multikolinearitas"><span class="header-section-number">13.3.1</span> Hubungan Antarvariabel Independen (Multikolinearitas)</a></li>
-  <li><a href="#toc-buku-kasus-multikolinearitas" id="toc-toc-buku-kasus-multikolinearitas" class="nav-link" data-scroll-target="#toc-buku-kasus-multikolinearitas">Studi Kasus 13.2: Multikolinearitas</a></li>
-  <li><a href="#toc-buku-kasus-deteksi-multikolinearitas-dengan-vif" id="toc-toc-buku-kasus-deteksi-multikolinearitas-dengan-vif" class="nav-link" data-scroll-target="#toc-buku-kasus-deteksi-multikolinearitas-dengan-vif">Studi Kasus 13.3: Deteksi Multikolinearitas dengan VIF</a></li>
-  <li><a href="#variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" id="toc-variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" class="nav-link" data-scroll-target="#variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy"><span class="header-section-number">13.3.2</span> Variabel independen bertingkat pengukuran nonmetrik (variabel <em>dummy</em>)</a></li>
-  <li><a href="#toc-buku-kasus-variabel-dummy" id="toc-toc-buku-kasus-variabel-dummy" class="nav-link" data-scroll-target="#toc-buku-kasus-variabel-dummy">Studi Kasus 13.4: Variabel <em>Dummy</em></a></li>
+  <li><a href="#hubungan-antarvariabel-independen-multikolinearitas" id="toc-hubungan-antarvariabel-independen-multikolinearitas" class="nav-link" data-scroll-target="#hubungan-antarvariabel-independen-multikolinearitas"><span class="header-section-number">14.3.1</span> Hubungan Antarvariabel Independen (Multikolinearitas)</a></li>
+  <li><a href="#toc-buku-kasus-multikolinearitas" id="toc-toc-buku-kasus-multikolinearitas" class="nav-link" data-scroll-target="#toc-buku-kasus-multikolinearitas">Studi Kasus 14.2: Multikolinearitas</a></li>
+  <li><a href="#toc-buku-kasus-deteksi-multikolinearitas-dengan-vif" id="toc-toc-buku-kasus-deteksi-multikolinearitas-dengan-vif" class="nav-link" data-scroll-target="#toc-buku-kasus-deteksi-multikolinearitas-dengan-vif">Studi Kasus 14.3: Deteksi Multikolinearitas dengan VIF</a></li>
+  <li><a href="#variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" id="toc-variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" class="nav-link" data-scroll-target="#variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy"><span class="header-section-number">14.3.2</span> Variabel independen bertingkat pengukuran nonmetrik (variabel <em>dummy</em>)</a></li>
+  <li><a href="#toc-buku-kasus-variabel-dummy" id="toc-toc-buku-kasus-variabel-dummy" class="nav-link" data-scroll-target="#toc-buku-kasus-variabel-dummy">Studi Kasus 14.4: Variabel <em>Dummy</em></a></li>
   </ul></li>
-  <li><a href="#mencari-koefisien-variabel-independen-regresi-linear-berganda" id="toc-mencari-koefisien-variabel-independen-regresi-linear-berganda" class="nav-link" data-scroll-target="#mencari-koefisien-variabel-independen-regresi-linear-berganda"><span class="header-section-number">13.4</span> Mencari Koefisien Variabel Independen Regresi Linear Berganda</a></li>
-  <li><a href="#diagnosis-model-regresi-linear-berganda" id="toc-diagnosis-model-regresi-linear-berganda" class="nav-link" data-scroll-target="#diagnosis-model-regresi-linear-berganda"><span class="header-section-number">13.5</span> Diagnosis Model Regresi Linear Berganda</a>
+  <li><a href="#mencari-koefisien-variabel-independen-regresi-linear-berganda" id="toc-mencari-koefisien-variabel-independen-regresi-linear-berganda" class="nav-link" data-scroll-target="#mencari-koefisien-variabel-independen-regresi-linear-berganda"><span class="header-section-number">14.4</span> Mencari Koefisien Variabel Independen Regresi Linear Berganda</a></li>
+  <li><a href="#diagnosis-model-regresi-linear-berganda" id="toc-diagnosis-model-regresi-linear-berganda" class="nav-link" data-scroll-target="#diagnosis-model-regresi-linear-berganda"><span class="header-section-number">14.5</span> Diagnosis Model Regresi Linear Berganda</a>
   <ul class="collapse">
-  <li><a href="#uji-asumsi-klasik" id="toc-uji-asumsi-klasik" class="nav-link" data-scroll-target="#uji-asumsi-klasik"><span class="header-section-number">13.5.1</span> Uji Asumsi Klasik</a></li>
-  <li><a href="#kualitas-prediksi-koefisien-determinasi" id="toc-kualitas-prediksi-koefisien-determinasi" class="nav-link" data-scroll-target="#kualitas-prediksi-koefisien-determinasi"><span class="header-section-number">13.5.2</span> Kualitas Prediksi (Koefisien Determinasi)</a></li>
-  <li><a href="#signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" id="toc-signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" class="nav-link" data-scroll-target="#signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t"><span class="header-section-number">13.5.3</span> Signifikansi Model dan Variabel Independen (Uji F dan Uji t)</a></li>
-  <li><a href="#kesederhanaan-model-parsimony" id="toc-kesederhanaan-model-parsimony" class="nav-link" data-scroll-target="#kesederhanaan-model-parsimony"><span class="header-section-number">13.5.4</span> Kesederhanaan Model (<em>Parsimony</em>)</a></li>
-  <li><a href="#toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni" id="toc-toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni" class="nav-link" data-scroll-target="#toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni">Studi Kasus 13.5: Evaluasi dan Pemilihan Model Parsimoni</a></li>
-  <li><a href="#toc-buku-latihan-regresi-berganda-1" id="toc-toc-buku-latihan-regresi-berganda-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-berganda-1">Soal Latihan 13.1</a></li>
+  <li><a href="#uji-asumsi-klasik" id="toc-uji-asumsi-klasik" class="nav-link" data-scroll-target="#uji-asumsi-klasik"><span class="header-section-number">14.5.1</span> Uji Asumsi Klasik</a></li>
+  <li><a href="#kualitas-prediksi-koefisien-determinasi" id="toc-kualitas-prediksi-koefisien-determinasi" class="nav-link" data-scroll-target="#kualitas-prediksi-koefisien-determinasi"><span class="header-section-number">14.5.2</span> Kualitas Prediksi (Koefisien Determinasi)</a></li>
+  <li><a href="#signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" id="toc-signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" class="nav-link" data-scroll-target="#signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t"><span class="header-section-number">14.5.3</span> Signifikansi Model dan Variabel Independen (Uji F dan Uji t)</a></li>
+  <li><a href="#kesederhanaan-model-parsimony" id="toc-kesederhanaan-model-parsimony" class="nav-link" data-scroll-target="#kesederhanaan-model-parsimony"><span class="header-section-number">14.5.4</span> Kesederhanaan Model (<em>Parsimony</em>)</a></li>
+  <li><a href="#toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni" id="toc-toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni" class="nav-link" data-scroll-target="#toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni">Studi Kasus 14.5: Evaluasi dan Pemilihan Model Parsimoni</a></li>
+  <li><a href="#toc-buku-latihan-regresi-berganda-1" id="toc-toc-buku-latihan-regresi-berganda-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-berganda-1">Soal Latihan 14.1</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -543,7 +549,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-bab-regresi-berganda" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></h1>
+<h1 class="title"><span id="sec-bab-regresi-berganda" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></h1>
 </div>
 
 
@@ -561,7 +567,7 @@ window.Quarto = {
 
 
 <section id="toc-buku-capaian-regresi-berganda" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-regresi-berganda">Capaian Pembelajaran Bab 13</h2>
+<h2 class="unnumbered anchored" data-anchor-id="toc-buku-capaian-regresi-berganda">Capaian Pembelajaran Bab 14</h2>
 <div id="capaian-regresi-berganda" class="buku-callout">
 <div class="buku-capaian callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -569,7 +575,7 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 13
+<span class="screen-reader-only">Tip</span>Capaian Pembelajaran Bab 14
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -582,8 +588,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="jenis-jenis-asosiasi-multivariat" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="jenis-jenis-asosiasi-multivariat"><span class="header-section-number">13.1</span> Jenis-jenis Asosiasi Multivariat</h2>
+<section id="jenis-jenis-asosiasi-multivariat" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="jenis-jenis-asosiasi-multivariat"><span class="header-section-number">14.1</span> Jenis-jenis Asosiasi Multivariat</h2>
 <p>Kita sudah mempelajari hubungan antara 1 variabel dependen dan 1 variabel independen pada bab sebelumnya. Namun, pada kenyataannya, bentuk hubungan antarvariabel tidak selalu sesederhana itu. Hubungan antarvariabel bisa berupa <strong>asosiasi multivariat</strong> yang melibatkan <strong>lebih dari 2 variabel</strong>.</p>
 <p>Terdapat dua kelompok besar asosiasi multivariat: <strong>interdependensi</strong> dan <strong>dependensi</strong>. interdependensi adalah jenis asosiasi yang <strong>tidak memiliki hubungan ketergantungan antara variabel-variabel yang dianalisis</strong>. Sebaliknya, dependensi adalah jenis asosiasi yang <strong>memiliki hubungan ketergantungan antara variabel-variabel yang dianalisis</strong>. Yang dimaksud dengan “ketergantungan” adalah hubungan <em>memengaruhi-dipengaruhi</em> seperti yang sudah kalian pelajari dalam analisis hubungan regresi linear sederhana. Diagram berikut menunjukkan bagaimana semua teknik analisis multivariat dikelompokkan berdasarkan kedua jenis asosiasi tersebut.</p>
 <div class="cell" data-layout-align="center">
@@ -594,7 +600,7 @@ window.Quarto = {
 <img src="images/diagram_dependensi.drawio.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="253">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-asosiasi-multivariat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;13.1: Diagram Pohon Keputusan Asosiasi Multivariat
+Gambar&nbsp;14.1: Diagram Pohon Keputusan Asosiasi Multivariat
 </figcaption>
 </figure>
 </div>
@@ -604,14 +610,14 @@ Gambar&nbsp;13.1: Diagram Pohon Keputusan Asosiasi Multivariat
 <p>Jika penelitian melibatkan lebih dari satu variabel dependen dalam satu hubungan analisis, maka peneliti perlu kembali mengidentifikasi tingkat pengukuran dari variabel dependen. Untuk variabel dependen berskala metrik, terdapat dua kemungkinan teknik. Apabila variabel independen bersifat metrik, maka teknik yang direkomendasikan adalah <strong>canonical correlation analysis</strong>, yaitu analisis yang menghubungkan dua set variabel secara simultan. Namun jika variabel independen bersifat non-metrik, maka metode yang tepat adalah <strong>Multivariate Analysis of Variance (MANOVA)</strong>. Sebaliknya, untuk variabel dependen non-metrik, metode yang digunakan adalah <strong>multiple discriminant analysis</strong>, yang bertujuan mengklasifikasikan objek ke dalam kelompok tertentu berdasarkan kombinasi variabel prediktor.</p>
 <p>Dalam bab ini kita akan fokus pada salah satu analisis statistik yang menggunakan hubungan dependensi, yaitu <strong>regresi linear berganda</strong>. Untuk salah satu contoh hubungan interdependensi, yakni analisis faktor, akan kita pelajari di bab selanjutnya.</p>
 </section>
-<section id="perbedaan-dengan-regresi-linear-sederhana" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="perbedaan-dengan-regresi-linear-sederhana"><span class="header-section-number">13.2</span> Perbedaan dengan Regresi Linear Sederhana</h2>
+<section id="perbedaan-dengan-regresi-linear-sederhana" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="perbedaan-dengan-regresi-linear-sederhana"><span class="header-section-number">14.2</span> Perbedaan dengan Regresi Linear Sederhana</h2>
 <p>Analisis regresi merupakan salah satu metode analisis statistik yang digunakan untuk <strong>memahami hubungan antara variabel dependen (variabel yang diprediksi) dan variabel independen (variabel yang memengaruhi)</strong>. Pada dasarnya, perbedaan utama antara regresi linear sederhana dan regresi linear berganda terletak pada <strong>jumlah variabel independen</strong> yang digunakan dalam pemodelan.</p>
 <p>Regresi linear <strong>sederhana</strong> hanya melibatkan <strong>satu variabel independen</strong> untuk menjelaskan atau memprediksi variabel dependen. Model ini digunakan untuk melihat pengaruh satu faktor saja terhadap suatu perubahan pada variabel terikat.</p>
 <p>Sementara itu, regresi linear <strong>berganda</strong> digunakan ketika variabel dependen dipengaruhi oleh <strong>lebih dari satu variabel independen</strong>. Model ini memberikan gambaran yang lebih komprehensif karena dapat <strong>menangkap pengaruh simultan dari beberapa faktor terhadap variabel terikat</strong>. Bentuk umum model regresi linear berganda adalah sebagai berikut.</p>
 <p><span id="eq-bentuk-dasar-regresi-linear-berganda"><span class="math display">\[
 Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
-\tag{13.1}\]</span></span></p>
+\tag{14.1}\]</span></span></p>
 <p>dengan:</p>
 <ul>
 <li><span class="math inline">\(Y\)</span> adalah variabel dependen</li>
@@ -623,7 +629,7 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 <p>Lagi-lagi, karena kita tidak tahu berapa nilai komponen acak, <span class="math inline">\(\epsilon\)</span>, maka komponen tersebut jarang ditulis dalam persamaan.</p>
 <p>Karena jumlah variabel yang terlibat adalah lebih dari 2, <strong>kemampuan prediksi</strong> variabel dependen dengan model regresi linear berganda akan <strong>lebih baik</strong> dibandingkan dengan model regresi linear sederhana. Akan tetapi, kelebihan kemampuan prediksi tersebut juga mengakibatkan <strong>hubungan yang lebih kompleks antarvariabelnya</strong>. Misalnya adalah <strong>multikolinearitas</strong> yang merupakan hubungan antarvariabel independen dalam persamaan model. Ini menambahkan kompleksitas dalam perumusan dan analisis model regresi linear berganda.</p>
 <section id="toc-buku-kasus-regresi-linear-sederhana-vs-berganda" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-regresi-linear-sederhana-vs-berganda">Studi Kasus 13.1: Regresi Linear Sederhana vs Berganda</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-regresi-linear-sederhana-vs-berganda">Studi Kasus 14.1: Regresi Linear Sederhana vs Berganda</h3>
 <div id="kasus-regresi-linear-sederhana-vs-berganda" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -631,7 +637,7 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.1: Regresi Linear Sederhana vs Berganda
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.1: Regresi Linear Sederhana vs Berganda
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -661,11 +667,11 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 </div>
 </section>
 </section>
-<section id="hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda"><span class="header-section-number">13.3</span> Hal-hal Penting yang Perlu Diperhatikan dalam Regresi Linear Berganda</h2>
+<section id="hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="hal-hal-penting-yang-perlu-diperhatikan-dalam-regresi-linear-berganda"><span class="header-section-number">14.3</span> Hal-hal Penting yang Perlu Diperhatikan dalam Regresi Linear Berganda</h2>
 <p>Model regresi linear berganda merupakan pengembangan dari regresi linear sederhana yang digunakan ketika variabel dependen dipengaruhi oleh lebih dari satu variabel independen. Regresi linear berganda melibatkan beberapa variabel independen sekaligus, terdapat dua hal penting yang perlu diperhatikan agar model tetap valid dan dapat diinterpretasikan dengan baik. Pertama, <strong>multikolinearitas</strong> yang merupakan hubungan antarvariabel independen dalam persamaan model. Kedua, <strong><em>adjusted R-squared</em></strong> yang merupakan ukuran kecocokan model dengan data.</p>
-<section id="hubungan-antarvariabel-independen-multikolinearitas" class="level3" data-number="13.3.1">
-<h3 data-number="13.3.1" class="anchored" data-anchor-id="hubungan-antarvariabel-independen-multikolinearitas"><span class="header-section-number">13.3.1</span> Hubungan Antarvariabel Independen (Multikolinearitas)</h3>
+<section id="hubungan-antarvariabel-independen-multikolinearitas" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="hubungan-antarvariabel-independen-multikolinearitas"><span class="header-section-number">14.3.1</span> Hubungan Antarvariabel Independen (Multikolinearitas)</h3>
 <p>Dalam regresi linear berganda, antarvariabel independen <strong>tidak boleh memiliki hubungan korelatif yang kuat</strong> satu sama lain. Jika terjadi hubungan yang terlalu tinggi antarvariabel independen, kondisi ini disebut <strong>multikolinearitas</strong>. Multikolinearitas menyebabkan informasi yang diberikan menjadi redundan, ini juga berakibat pada model yang tidak dapat memisahkan kontribusi masing-masing variabel, sehingga:</p>
 <ul>
 <li>koefisien regresi menjadi tidak stabil,</li>
@@ -676,7 +682,7 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 <p>Dalam konteks penelitian perencanaan wilayah dan kota, multikolinearitas perlu dihindari karena banyak fenomena perkotaan memiliki hubungan yang saling berkorelasi. Misalnya, kepadatan penduduk dan kepadatan bangunan sering bergerak dalam arah yang sama sehingga tidak tepat dimasukkan bersamaan tanpa pengecekan diagnostik.</p>
 </section>
 <section id="toc-buku-kasus-multikolinearitas" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-multikolinearitas">Studi Kasus 13.2: Multikolinearitas</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-multikolinearitas">Studi Kasus 14.2: Multikolinearitas</h3>
 <div id="kasus-multikolinearitas" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -684,7 +690,7 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.2: Multikolinearitas
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.2: Multikolinearitas
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -693,7 +699,7 @@ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_k X_k + \epsilon
 <div id="tbl-korelasi-mk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-korelasi-mk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;13.1: Matriks Korelasi Antarvariabel Independen
+Tabel&nbsp;14.1: Matriks Korelasi Antarvariabel Independen
 </figcaption>
 <div aria-describedby="tbl-korelasi-mk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -741,7 +747,7 @@ Tabel&nbsp;13.1: Matriks Korelasi Antarvariabel Independen
 <p>Selain mengamatinya melalui tabel korelasi silang, adanya multikolinearitas juga dapat dideteksi melalui nilai <strong>Variance Inflation Factor (VIF)</strong>. VIF mengukur seberapa besar varians dari koefisien regresi meningkat akibat adanya multikolinearitas. Nilai VIF yang tinggi menunjukkan adanya multikolinearitas yang serius. Umumnya, nilai VIF &gt; 10 dianggap sebagai indikator multikolinearitas yang serius.</p>
 </section>
 <section id="toc-buku-kasus-deteksi-multikolinearitas-dengan-vif" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-deteksi-multikolinearitas-dengan-vif">Studi Kasus 13.3: Deteksi Multikolinearitas dengan VIF</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-deteksi-multikolinearitas-dengan-vif">Studi Kasus 14.3: Deteksi Multikolinearitas dengan VIF</h3>
 <div id="kasus-deteksi-multikolinearitas-dengan-vif" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -749,7 +755,7 @@ Tabel&nbsp;13.1: Matriks Korelasi Antarvariabel Independen
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.3: Deteksi Multikolinearitas dengan VIF
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.3: Deteksi Multikolinearitas dengan VIF
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -758,7 +764,7 @@ Tabel&nbsp;13.1: Matriks Korelasi Antarvariabel Independen
 <div id="tbl-vif-mk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vif-mk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;13.2: Nilai Variance Inflation Factor (VIF)
+Tabel&nbsp;14.2: Nilai Variance Inflation Factor (VIF)
 </figcaption>
 <div aria-describedby="tbl-vif-mk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -796,13 +802,13 @@ Tabel&nbsp;13.2: Nilai Variance Inflation Factor (VIF)
 </div>
 </div>
 </section>
-<section id="variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" class="level3" data-number="13.3.2">
-<h3 data-number="13.3.2" class="anchored" data-anchor-id="variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy"><span class="header-section-number">13.3.2</span> Variabel independen bertingkat pengukuran nonmetrik (variabel <em>dummy</em>)</h3>
+<section id="variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="variabel-independen-bertingkat-pengukuran-nonmetrik-variabel-dummy"><span class="header-section-number">14.3.2</span> Variabel independen bertingkat pengukuran nonmetrik (variabel <em>dummy</em>)</h3>
 <p>Dalam beberapa kasus, <strong>variabel independen</strong> yang digunakan dalam model regresi <strong>tidak selalu berbentuk data numerik</strong>. Variabel yang bersifat kategorik, yakni variabel nominal atau ordinal, dapat digunakan sebagai variabel independen dalam model regresi. Akan tetapi, variabel tersebut perlu diubah terlebih dahulu menjadi <strong>variabel <em>dummy</em></strong>. Variabel <em>dummy</em> adalah variabel <strong>yang hanya memiliki nilai 0 dan 1</strong>. Nilai 0 menunjukkan variabel tersebut bernilai “tidak” atau “salah”, sedangkan nilai 1 menunjukkan variabel tersebut bernilai “ya” atau “benar”. Proses ini memungkinkan variabel kategorik untuk diolah dalam model regresi sehingga pengaruhnya terhadap variabel dependen tetap dapat dianalisis secara kuantitatif.</p>
 <p>Perhatikan kasus berikut untuk memahami bagaimana variabel <em>dummy</em> bekerja.</p>
 </section>
 <section id="toc-buku-kasus-variabel-dummy" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-variabel-dummy">Studi Kasus 13.4: Variabel <em>Dummy</em></h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-variabel-dummy">Studi Kasus 14.4: Variabel <em>Dummy</em></h3>
 <div id="kasus-variabel-dummy" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -810,7 +816,7 @@ Tabel&nbsp;13.2: Nilai Variance Inflation Factor (VIF)
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.4: Variabel <em>Dummy</em>
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.4: Variabel <em>Dummy</em>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -821,7 +827,7 @@ Tabel&nbsp;13.2: Nilai Variance Inflation Factor (VIF)
 <div id="tbl-dummy-3-kategori" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dummy-3-kategori-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;13.3: Variabel Baru untuk 3 Kategori
+Tabel&nbsp;14.3: Variabel Baru untuk 3 Kategori
 </figcaption>
 <div aria-describedby="tbl-dummy-3-kategori-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -867,7 +873,7 @@ Tabel&nbsp;13.3: Variabel Baru untuk 3 Kategori
 <div id="tbl-dummy-4-kategori" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dummy-4-kategori-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabel&nbsp;13.4: Variabel Baru untuk 4 Kategori
+Tabel&nbsp;14.4: Variabel Baru untuk 4 Kategori
 </figcaption>
 <div aria-describedby="tbl-dummy-4-kategori-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -940,16 +946,16 @@ IKU = &amp;\beta_0 + \beta_1 D_{\text{Perumahan}} + \beta_2 D_{\text{Komersial}}
 <p>Dari kasus tersebut, kita dapat menyimpulkan bahwa <strong>variabel kategorik akan menjadi variabel <em>dummy</em> dengan jumlah <span class="math inline">\(k-1\)</span></strong>, dengan <span class="math inline">\(k\)</span> merupakan total jumlah kategori variabel tersebut. Setiap variabel <em>dummy</em> tersebut akan memiliki koefisiennya masing-masing yang menunjukkan pengaruhnya terhadap variabel dependen. Adapun kategori yang tidak memiliki variabel <em>dummy</em> disebut sebagai <strong>kategori referensi</strong>.</p>
 </section>
 </section>
-<section id="mencari-koefisien-variabel-independen-regresi-linear-berganda" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="mencari-koefisien-variabel-independen-regresi-linear-berganda"><span class="header-section-number">13.4</span> Mencari Koefisien Variabel Independen Regresi Linear Berganda</h2>
-<p>Untuk persamaan regresi linear sederhana, rumus untuk menghitung koefisien variabel independen adalah seperti yang ditunjukkan pada <a href="13-regresi-sederhana.html#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a> yang ditulis ulang sebagai berikut.</p>
+<section id="mencari-koefisien-variabel-independen-regresi-linear-berganda" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="mencari-koefisien-variabel-independen-regresi-linear-berganda"><span class="header-section-number">14.4</span> Mencari Koefisien Variabel Independen Regresi Linear Berganda</h2>
+<p>Untuk persamaan regresi linear sederhana, rumus untuk menghitung koefisien variabel independen adalah seperti yang ditunjukkan pada <a href="13-regresi-sederhana.html#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.2</span></a> yang ditulis ulang sebagai berikut.</p>
 <p><span class="math display">\[
 b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \bar{X})^2}
 \]</span></p>
-<p>Rumus tersebut menghitung selisih antara nilai variabel independen dengan nilai rata-ratanya, kemudian dikalikan dengan selisih antara nilai variabel dependen dengan nilai rata-ratanya. Hasilnya kemudian dibagi dengan selisih antara nilai variabel independen dengan nilai rata-ratanya, kemudian dikuadratkan. Ini hanya bisa dilakukan pada 2 variabel saja: satu variabel independen dan satu variabel dependen. Untuk yang lebih dari 2 variabel, kita perlu menggunakan rumus yang lebih kompleks, yaitu seperti yang ditunjukkan pada <a href="13-regresi-sederhana.html#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>12.2</span></a>.</p>
+<p>Rumus tersebut menghitung selisih antara nilai variabel independen dengan nilai rata-ratanya, kemudian dikalikan dengan selisih antara nilai variabel dependen dengan nilai rata-ratanya. Hasilnya kemudian dibagi dengan selisih antara nilai variabel independen dengan nilai rata-ratanya, kemudian dikuadratkan. Ini hanya bisa dilakukan pada 2 variabel saja: satu variabel independen dan satu variabel dependen. Untuk yang lebih dari 2 variabel, kita perlu menggunakan rumus yang lebih kompleks, yaitu seperti yang ditunjukkan pada <a href="13-regresi-sederhana.html#eq-rumus-koefisien-regresi-linear" class="quarto-xref">Persamaan&nbsp;<span>13.2</span></a>.</p>
 <p><span id="eq-rumus-koefisien-regresi-linear-berganda"><span class="math display">\[
 \mathbf{b} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}
-\tag{13.2}\]</span></span></p>
+\tag{14.2}\]</span></span></p>
 <p>Penjelasan dari rumus tersebut adalah sebagai berikut:</p>
 <ul>
 <li><span class="math inline">\(\mathbf{b}\)</span> adalah vektor koefisien regresi</li>
@@ -958,11 +964,11 @@ b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \ba
 </ul>
 <p>Rumus tersebut tidak akan dibahas terlalu dalam di buku ini karena buku ini fokus kepada penggunaan praktis dari alat-alat analisis statistik ke dalam kasus-kasus perencanaan alih-alih pembahasan matematisnya. Secara praktis, di sinilah peran perangkat lunak statistik seperti R, SPSS, atau Stata menjadi sangat penting.</p>
 </section>
-<section id="diagnosis-model-regresi-linear-berganda" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="diagnosis-model-regresi-linear-berganda"><span class="header-section-number">13.5</span> Diagnosis Model Regresi Linear Berganda</h2>
+<section id="diagnosis-model-regresi-linear-berganda" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="diagnosis-model-regresi-linear-berganda"><span class="header-section-number">14.5</span> Diagnosis Model Regresi Linear Berganda</h2>
 <p>Ketika kita menggunakan lebih dari satu variabel independen, kita bisa menghasilkan beberapa alternatif model regresi. Dengan demikian, persoalannya sekarang bukan lagi sekadar bagaimana menghasilkan persamaan regresi, tetapi juga bagaimana memastikan bahwa <strong>model yang dibangun merupakan model terbaik (<em>best-fit model</em>)</strong> dari beberapa alternatif model yang mungkin. Diagnosis model dilakukan untuk memilih model yang paling sesuai berdasarkan keseimbangan antara <strong>kualitas prediksi</strong>, <strong>signifikansi model dan variabel independen</strong>, dan <strong>kesederhanaan model (<em>parsimony</em>)</strong>.</p>
-<section id="uji-asumsi-klasik" class="level3" data-number="13.5.1">
-<h3 data-number="13.5.1" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">13.5.1</span> Uji Asumsi Klasik</h3>
+<section id="uji-asumsi-klasik" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">14.5.1</span> Uji Asumsi Klasik</h3>
 <p>Sama seperti halnya regresi linear sederhana, regresi linear berganda juga menerapkan uji asumsi klasik sebelum menganalisis model secara lebih lanjut. Uji-uji tersebut meliputi:</p>
 <ol type="1">
 <li><strong>Linearitas</strong>, memastikan tidak ada pola melengkung pada model, diperiksa menggunakan plot <em>Residuals vs Fitted</em>.</li>
@@ -972,24 +978,24 @@ b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \ba
 <li><strong>Non-Autokorelasi</strong>, memastikan galat antarobservasi saling bebas. Ini umumnya terpenuhi pada data silang tempat (<em>cross-section</em>), atau dapat diuji dengan uji Durbin-Watson. Nilai Durbin-Watson dikatakan tidak ada autokorelasi jika 1,5 &lt; DW &lt; 2,5.</li>
 </ol>
 </section>
-<section id="kualitas-prediksi-koefisien-determinasi" class="level3" data-number="13.5.2">
-<h3 data-number="13.5.2" class="anchored" data-anchor-id="kualitas-prediksi-koefisien-determinasi"><span class="header-section-number">13.5.2</span> Kualitas Prediksi (Koefisien Determinasi)</h3>
+<section id="kualitas-prediksi-koefisien-determinasi" class="level3" data-number="14.5.2">
+<h3 data-number="14.5.2" class="anchored" data-anchor-id="kualitas-prediksi-koefisien-determinasi"><span class="header-section-number">14.5.2</span> Kualitas Prediksi (Koefisien Determinasi)</h3>
 <p>Tingkat kualitas prediksi model diukur dengan menggunakan nilai <strong>koefisien determinasi</strong> atau <strong><em>R-squared</em></strong>, atau dalam konteks regresi linear berganda, menggunakan <strong><em>Adjusted R-squared</em></strong>.</p>
 <p>Nilai <em>R-squared</em> pada dasarnya akan selalu meningkat ketika jumlah variabel independen dalam model bertambah. Hal ini karena penambahan variabel independen akan selalu meningkatkan kemampuan model untuk menjelaskan variasi dalam variabel dependen, meskipun variabel independen tersebut tidak memiliki hubungan yang signifikan dengan variabel dependen. Dengan demikian, agar lebih objektif, nilai R-squared tersebut disesuaikan (adjusted) dengan jumlah variabel independen dan ukuran sampel sehingga menjadi <strong><em>Adjusted R-squared</em></strong>. Oleh karena inilah kita menggunakan nilai <em>adjusted R-squared</em> ketika membandingkan kualitas sejumlah model.</p>
 </section>
-<section id="signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" class="level3" data-number="13.5.3">
-<h3 data-number="13.5.3" class="anchored" data-anchor-id="signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t"><span class="header-section-number">13.5.3</span> Signifikansi Model dan Variabel Independen (Uji F dan Uji t)</h3>
-<p>Uji ini sama persis dengan yang sudah dibahas pada subbab <a href="13-regresi-sederhana.html#sec-signifikansi-model" class="quarto-xref"><span>Bagian 12.7.3</span></a>, yakni menilai <strong>keberartian hubungan pengaruh antara variabel independen dengan variabel dependennya</strong>. Perbedaannya terletak pada <strong>jumlah variabel independen</strong> yang diuji. Pada regresi linear sederhana, kita hanya menguji satu variabel independen, sedangkan pada regresi linear berganda, kita menguji lebih dari satu variabel independen.</p>
+<section id="signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t" class="level3" data-number="14.5.3">
+<h3 data-number="14.5.3" class="anchored" data-anchor-id="signifikansi-model-dan-variabel-independen-uji-f-dan-uji-t"><span class="header-section-number">14.5.3</span> Signifikansi Model dan Variabel Independen (Uji F dan Uji t)</h3>
+<p>Uji ini sama persis dengan yang sudah dibahas pada subbab <a href="13-regresi-sederhana.html#sec-signifikansi-model" class="quarto-xref"><span>Bagian 13.7.3</span></a>, yakni menilai <strong>keberartian hubungan pengaruh antara variabel independen dengan variabel dependennya</strong>. Perbedaannya terletak pada <strong>jumlah variabel independen</strong> yang diuji. Pada regresi linear sederhana, kita hanya menguji satu variabel independen, sedangkan pada regresi linear berganda, kita menguji lebih dari satu variabel independen.</p>
 <p>Oleh karena pada regresi linear sederhana kita hanya menggunakan satu variabel independen, maka uji signifikansi model sama saja dengan uji signifikansi variabel independennya. Namun, pada regresi linear berganda, kita perlu melakukan kedua uji tersebut secara terpisah.</p>
 <p>Uji signifikansi variabel menggunakan nilai uji statistik t, yakni pengujian hipotesis yang hipotesis kosongnya adalah <strong>“koefisien variabel sama dengan nol secara statistik”</strong>. Dalam berbagai perangkat lunak statistik, uji ini biasanya dilaporkan dalam bentuk <em>p-value</em>, yaitu probabilitas untuk mendapatkan nilai uji statistik t sebesar itu atau lebih ekstrem jika hipotesis kosong benar. Jika nilai <strong><em>p-value</em> lebih kecil dari tingkat signifikansi yang ditentukan</strong> (misalnya 0,05), maka <strong>hipotesis kosong ditolak</strong>, yang berarti <strong>variabel tersebut signifikan secara statistik</strong>. Sebaliknya, jika nilai <em>p-value</em> lebih besar dari tingkat signifikansi, maka <strong>hipotesis kosong diterima</strong>, yang berarti <strong>variabel tersebut tidak signifikan secara statistik</strong>.</p>
 </section>
-<section id="kesederhanaan-model-parsimony" class="level3" data-number="13.5.4">
-<h3 data-number="13.5.4" class="anchored" data-anchor-id="kesederhanaan-model-parsimony"><span class="header-section-number">13.5.4</span> Kesederhanaan Model (<em>Parsimony</em>)</h3>
+<section id="kesederhanaan-model-parsimony" class="level3" data-number="14.5.4">
+<h3 data-number="14.5.4" class="anchored" data-anchor-id="kesederhanaan-model-parsimony"><span class="header-section-number">14.5.4</span> Kesederhanaan Model (<em>Parsimony</em>)</h3>
 <p><span class="citation" data-cites="ewing2020basic">Ewing dan Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span> menyatakan bahwa model yang dipilih harus mengedepankan prinsip kesederhanaan model atau yang disebut juga <em>parsimony</em>, yakni kemampuan menjelaskan variabel dependen dengan variabel independen secukupnya tanpa menambah kompleksitas yang tidak perlu. Untuk mencapai model seperti ini, kita memerlukan perbandingan nilai-nilai koefisien determinasi yang sudah disesuaikan (<em>adjusted R-squared</em>) dari model-model yang ditinjau. Apabila menambahkan variabel hanya meningkatkan sedikit sekali nilai koefisien determinasi yang sudah disesuaikan (<em>adjusted R-squared</em>), maka variabel tersebut sebaiknya tidak dimasukkan ke dalam model.</p>
 <p>Untuk merealisasikan prinsip <strong><em>parsimony</em></strong> secara objektif, salah satu metode pencarian sekuensial yang sangat direkomendasikan adalah <strong>metode <em>stepwise</em></strong>. Metode ini secara iteratif <strong>menyeleksi dan mengeliminasi</strong> variabel independen dari dalam persamaan regresi berdasarkan <strong>nilai uji F parsial</strong>. Pada prosesnya, <em>stepwise</em> akan <strong>memasukkan variabel baru</strong> yang menyumbangkan akurasi prediksi signifikan, sekaligus <strong>mengevaluasi ulang</strong> variabel-variabel yang sudah lebih dahulu ada di dalam model. Jika ada variabel lama yang informasinya menjadi <strong>tumpang tindih</strong> dan <strong>kehilangan signifikansi</strong> akibat penambahan tersebut, <strong>variabel lama itu akan dibuang</strong>. Mekanisme seleksi ketat ini menjamin bahwa model akhir <strong>hanya memuat variabel-variabel paling esensial</strong> tanpa risiko <strong><em>overfitting</em></strong>, sehingga keseimbangan antara <strong>kesederhanaan model</strong> dan <strong>kebaikan suai (<em>goodness-of-fit</em>)</strong> dapat tercapai secara maksimal.</p>
 </section>
 <section id="toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni">Studi Kasus 13.5: Evaluasi dan Pemilihan Model Parsimoni</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-evaluasi-dan-pemilihan-model-parsimoni">Studi Kasus 14.5: Evaluasi dan Pemilihan Model Parsimoni</h3>
 <div id="kasus-evaluasi-dan-pemilihan-model-parsimoni" class="buku-callout">
 <div class="buku-kasus callout callout-style-default callout-warning no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -997,7 +1003,7 @@ b = \frac{\sum^{n}_{i=1}(X_i - \bar{X})(Y_i - \bar{Y})}{\sum^{n}_{i=1}(X_i - \ba
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Peringatan</span>Studi Kasus 13.5: Evaluasi dan Pemilihan Model Parsimoni
+<span class="screen-reader-only">Peringatan</span>Studi Kasus 14.5: Evaluasi dan Pemilihan Model Parsimoni
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1084,7 +1090,7 @@ F-statistic: 174,6 on 4 and 25 DF,  p-value: &lt; 2,2e-16</code></pre>
 </div>
 </section>
 <section id="toc-buku-latihan-regresi-berganda-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-regresi-berganda-1">Soal Latihan 13.1</h3>
+<h3 class="unnumbered anchored" data-anchor-id="toc-buku-latihan-regresi-berganda-1">Soal Latihan 14.1</h3>
 <div id="latihan-regresi-berganda-1" class="buku-callout">
 <div class="buku-latihan callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1092,7 +1098,7 @@ F-statistic: 174,6 on 4 and 25 DF,  p-value: &lt; 2,2e-16</code></pre>
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Penting</span>Soal Latihan 13.1
+<span class="screen-reader-only">Penting</span>Soal Latihan 14.1
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1581,12 +1587,12 @@ Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urb
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./13-regresi-sederhana.html" class="pagination-link" aria-label="Kausalitas dengan Regresi Linear Sederhana">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./15-multivariat-interdependensi.html" class="pagination-link" aria-label="Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
