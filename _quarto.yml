@@ -45,6 +45,7 @@ book:
     - 06-estimasi-parameter.qmd
     - 07-uji-hipotesis-satu-populasi.qmd
     - 08-uji-hipotesis-dua-populasi.qmd
+    - 09-uji-hipotesis-lebih-dua-populasi.qmd
     - 10-korelasi-nominal.qmd
     - 11-korelasi-ordinal.qmd
     - 12-korelasi-metrik.qmd

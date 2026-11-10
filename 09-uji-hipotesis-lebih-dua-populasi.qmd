@@ -1,8 +1,12 @@
+```{r}
+#| label: setup
+#| include: false
+source("_common.R")
+```
+
 # Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)
 
-::: rmdcapaian
-### Capaian Pembelajaran {.unnumbered}
-
+::: {#capaian-uji-hipotesis-lebih-dua-populasi .capaian}
 Setelah mempelajari bab ini, Anda diharapkan mampu memaknai hasil dari pengujian hipotesis parameter dua populasi atau lebih pada suatu kasus [STP-7.1]{.capaian}
 :::
 
@@ -20,7 +24,7 @@ Teknik ini digunakan untuk menentukan, berdasarkan satu variabel metrik (interva
 Secara konsep, ANOVA membandingkan **variasi antar kelompok** (*between-group variance*) dengan **variasi di dalam kelompok** (*within-group variance*) untuk menilai apakah perbedaan rata-rata yang muncul bersifat signifikan secara statistik atau hanya terjadi karena faktor kebetulan (*random error*).
 
 
-## Hipotesis Kosong dan Alternatif ANOVA {#hipotesis-kosong-alternatif-anova}
+## Hipotesis Kosong dan Alternatif ANOVA {#sec-hipotesis-kosong-alternatif-anova}
 
 Bentuk hipotesis kosong dari uji hipoteis parameter lebih dari dua populasi adalah "tidak ada perbedaan rata-rata dalam populasi-populasi yang dibandingkan".
 
@@ -46,12 +50,10 @@ d. Variansi kelompok harus kira-kira sama untuk semua populasi.
 
 ### Merumuskan Hipotesis Kosong dan Alternatif
 
-Pada dasarnya, hipotesis dalam prosedur ANOVA memiliki bentuk yang seragam. Peneliti hanya perlu menyesuaikan notasinya sesuai dengan konteks atau kebutuhan penelitian yang dilakukan. Adapun bentuk matematis dari hipotesis dalam analisis ANOVA telah dijelaskan dalam subbab \@ref(hipotesis-kosong-alternatif-anova).
+Pada dasarnya, hipotesis dalam prosedur ANOVA memiliki bentuk yang seragam. Peneliti hanya perlu menyesuaikan notasinya sesuai dengan konteks atau kebutuhan penelitian yang dilakukan. Adapun bentuk matematis dari hipotesis dalam analisis ANOVA telah dijelaskan dalam subbab @sec-hipotesis-kosong-alternatif-anova.
 
 
-::: rmdkasus
-### Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus {.unnumbered}
-
+::: {#kasus-uji-anova-biaya-perjalanan-tiga-kampus .kasus title="Uji ANOVA Biaya Perjalanan Tiga Kampus"}
 Dinas Perhubungan melakukan survei biaya perjalanan per bulan (dalam ribu rupiah) dari mahasiswa di tiga kampus yang ada di Bandar Lampung: UIN RIL, UNILA, dan UBL. Ringkasan datanya dihimpun dalam metrik berikut:
 
 | Kampus      | Ukuran Sampel | Rata-rata (ribu rupiah) |
@@ -78,15 +80,18 @@ b. **Menetapkan Hipotesis Kosong dan Alternatif ($H_0$ dan $H_1$)**
 
 Dalam prosedur ANOVA, distribusi sampling yang digunakan adalah **distribusi F**. Distribusi ini memungkinkan peneliti untuk menguji hipotesis kosong ($H_0$) mengenai *ada tidaknya perbedaan rata-rata di antara dua kelompok atau lebih*.
 
-Bentuk distribusi F bersifat asimetris (miring ke kanan) dan nilainya selalu positif (Gambar \@ref(fig:fig-distribusi-f)). Hal ini karena nilai F diperoleh dari **perbandingan antara dua parameter penting**, yaitu **variansi antar kelompok** (*between groups*) dan **variansi dalam kelompok** (*within groups*).
+Bentuk distribusi F bersifat asimetris (miring ke kanan) dan nilainya selalu positif (@fig-distribusi-f). Hal ini karena nilai F diperoleh dari **perbandingan antara dua parameter penting**, yaitu **variansi antar kelompok** (*between groups*) dan **variansi dalam kelompok** (*within groups*).
 
 $$
 F = \frac{Variansi\ Antar\ Kelompok}{Variansi\ Dalam\ Kelompok}
-(\#eq:rumus-dasar-f)
-$$
+$$ {#eq-rumus-dasar-f}
 
 
-```{r fig-distribusi-f, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', out.width='100%', fig.cap='Bentuk Distribusi F dan Wilayah Kritisnya'}
+```{r}
+#| label: fig-distribusi-f
+#| fig-align: 'center'
+#| out-width: '100%'
+#| fig-cap: 'Bentuk Distribusi F dan Wilayah Kritisnya'
 library(ggplot2)
 
 df1 <- 3
@@ -146,32 +151,29 @@ Menentukan $F_{kritis}$ dan wilayah kritis pada ANOVA membutuhkan 3 parameter pe
 
 Nilai $\alpha$ menjadi variasi tabel, sementara itu di setiap tabel kita menentukan nilai $F_{kritis}$ berdasarkan nilai **$dfw$** yang bertindak sebagai **baris** dan **$dfb$** yang bertindak sebagai **kolom**.
 
-Tabel tersebut dapat kita lihat pada Tabel \@ref(tab:tab-distribusi-f-5persen-lampiran) untuk $\alpha = 5\%$ dan Tabel \@ref(tab:tab-distribusi-f-10persen) untuk $\alpha = 10\%$ di bagian Lampiran.
+Tabel tersebut dapat kita lihat pada @tbl-distribusi-f-5persen-lampiran untuk $\alpha = 5\%$ dan @tbl-distribusi-f-10persen untuk $\alpha = 10\%$ di bagian Lampiran.
 
 ### Menghitung Statistik Uji
 
-Perhitungan statistik uji, dalam hal ini adalah nilai F dihitung dengan persamaan \@ref(eq:rumus-f-anova) berikut yang merupakan penjabaran dari persamaan \@ref(eq:rumus-dasar-f).
+Perhitungan statistik uji, dalam hal ini adalah nilai F dihitung dengan @eq-rumus-f-anova berikut yang merupakan penjabaran dari @eq-rumus-dasar-f.
 
 $$
 F = \frac{MSB}{MSW}
-(\#eq:rumus-f-anova)
-$$
+$$ {#eq-rumus-f-anova}
 
 Di mana $MSB$ adalah *Mean Square Between* atau variansi antar kelompok, dan $MSW$ adalah *Mean Square Within* atau variansi dalam kelompok.
 
 - Untuk menghitung $MSB$ sendiri kita menggunakan persamaan berikut
 
-  $$ 
-  MSB = \frac{SSB}{dfb}
-  (\#eq:rumus-msb-anova)
   $$
+  MSB = \frac{SSB}{dfb}
+  $$ {#eq-rumus-msb-anova}
 
   $SSB$ sendiri kita hitung dengan persamaan berikut
 
-  $$ 
-  SSB = \sum_{i=1}^{k} n_i (\bar{x}_i - \bar{x})^2
-  (\#eq:rumus-ssb-anova)
   $$
+  SSB = \sum_{i=1}^{k} n_i (\bar{x}_i - \bar{x})^2
+  $$ {#eq-rumus-ssb-anova}
 
   dengan
 
@@ -181,31 +183,27 @@ Di mana $MSB$ adalah *Mean Square Between* atau variansi antar kelompok, dan $MS
 
 - Untuk menghitung $MSW$ kita menggunakan persamaan berikut
 
-  $$ 
+  $$
   MSW = \frac{SSW}{dfw}
-  (\#eq:rumus-msw-anova)
-  $$ 
+  $$ {#eq-rumus-msw-anova}
 
   Dalam prosedur ANOVA, variasi total dari seluruh skor dibagi menjadi dua komponen utama: variasi **di dalam** kelompok ($SSW$) dan variasi **antar** kelompok ($SSB$). Jika keduanya dijumlahkan, kita mendapatkan nilai variasi total (*Total Sum of Squares*, $SST$) yang dinyatakan sebagai
 
   $$
   SST = SSB + SSW
-  (\#eq:rumus-sst-anova)
-  $$
+  $$ {#eq-rumus-sst-anova}
 
   sehingga $SSW$ dapat diperoleh dengan
 
-  $$ 
+  $$
   SSW = SST - SSB
-  (\#eq:rumus-ssw-anova)
-  $$ 
+  $$ {#eq-rumus-ssw-anova}
 
   $SST$ sendiri terlebih dahulu dihitung dengan persamaan
 
   $$
   SST = \sum x^2 - N\bar{x}^2
-  (\#eq:rumus-sst-detail-anova)
-  $$
+  $$ {#eq-rumus-sst-detail-anova}
 
   dengan
 
@@ -217,18 +215,16 @@ Di mana $MSB$ adalah *Mean Square Between* atau variansi antar kelompok, dan $MS
 
   1. *Menghitung $SST$*: Kuadratkan setiap skor secara individual, lalu jumlahkan seluruh hasilnya untuk mendapatkan $\sum x^2$. Selanjutnya, kuadratkan *grand mean* $\bar{x}$ dan kalikan dengan jumlah total observasi $N$. Kurangkan hasil perkalian tersebut dari $\sum x^2$ untuk mendapatkan nilai $SST$.
 
-  2. *Menghitung $SSB$*: Untuk setiap kelompok ke-$i$, hitung selisih antara rata-rata kelompok $\bar{x}_i$ dan *grand mean* $\bar{x}$, lalu kuadratkan. Kalikan deviasi yang telah dikuadratkan tersebut dengan jumlah sampel kelompok $n_i$. Jumlahkan hasil perkalian dari seluruh kelompok untuk mendapatkan nilai $SSB$ (Persamaan \@ref(eq:rumus-ssb-anova)).
+  2. *Menghitung $SSB$*: Untuk setiap kelompok ke-$i$, hitung selisih antara rata-rata kelompok $\bar{x}_i$ dan *grand mean* $\bar{x}$, lalu kuadratkan. Kalikan deviasi yang telah dikuadratkan tersebut dengan jumlah sampel kelompok $n_i$. Jumlahkan hasil perkalian dari seluruh kelompok untuk mendapatkan nilai $SSB$ (@eq-rumus-ssb-anova).
 
-  3. *Menghitung $SSW$*: Kurangkan nilai $SSB$ dari nilai $SST$. Selisih inilah yang merupakan nilai $SSW$ (Persamaan \@ref(eq:rumus-ssw-anova)).
+  3. *Menghitung $SSW$*: Kurangkan nilai $SSB$ dari nilai $SST$. Selisih inilah yang merupakan nilai $SSW$ (@eq-rumus-ssw-anova).
 
 ### Menarik Kesimpulan
 Penarikan kesimpulan dilakukan dengan membandingkan nilai statistik uji, yaitu nilai $F$ hasil perhitungan ($F_{uji}$) terhadap nilai $F_{kritis}$ dari tabel. $H_0$ akan **ditolak** apabila nilai **$F_{uji}$ lebih besar dari nilai $F_{kritis}$** atau $F_{uji} > F_{kritis}$, sementara apabila nilai **$F_{uji} < F_{kritis}$**, maka hasil pengujian **gagal menolak $H_0$**.
 
 Jika kita menggunakan pendekatan *p-value* yang digunakan di banyak perangkat lunak statistik seperti bahasa R atau SPSS, *p-value* < signifikansi ($\alpha$) berarti kita menolak $H_0$, sementara jika *p-value* > signifikansi ($\alpha$) maka kita gagal menolak $H_0$.
 
-::: rmdkasus
-### Lanjutan Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus {.unnumbered}
-
+::: {#kasus-lanjutan-studi-kasus-uji-anova-biaya .kasus title="Lanjutan Studi Kasus: Uji ANOVA Biaya Perjalanan Tiga Kampus"}
 Setelah menyatakan asumsi dan merumuskan hipotesis, langkah selanjutnya adalah menguji hipotesis tersebut dengan membandingkan $F_{kritis}$ atau $F_{tabel}$ dengan $F_{hitung}$ yang dilakukan sebagai berikut.
 
 c. **Menetapkan Wilayah Kritis dan Titik Kritis**  
@@ -236,23 +232,23 @@ c. **Menetapkan Wilayah Kritis dan Titik Kritis**
    Untuk menentukan titik kritisnya, kita menggunakan dua besaran derajat kebebasan $dfb$ dan $dfw$.
    
    $$
-   \begin{align}
+   \begin{aligned}
    dfb &= K - 1 \\
        &= 3 - 1 \\
        &= 2 \\
    dfw &= N - K \\
        &= 1.172 - 3 \\
        &= 1.169
-   \end{align}
+   \end{aligned}
    $$
    
    Oleh karena nilai $dfw$ sangat besar, kita menggunakan angka tak hingga ($\infty$).
    Dari nilai $dfb$ yang menjadi kolom dan $dfw$ yang menjadi baris, kita mendapatkan titik kritis kita sebesar 3,00.
 
 d. **Menghitung Statistik Uji** 
-   Menghitung nilai $F_{hitung}$ (persamaan \@ref(eq:rumus-f-anova)) memerlukan nilai $MSB$ dan $MSW$. Nilai $MSB$ dan $MSW$ dihitung dengan persamaan \@ref(eq:rumus-msb-anova) dan \@ref(eq:rumus-msw-anova) yang dihasilkan dari nilai $SSB$ dan $SSW$ (persamaan \@ref(eq:rumus-ssb-anova) dan \@ref(eq:rumus-ssw-anova)).
+   Menghitung nilai $F_{hitung}$ (@eq-rumus-f-anova) memerlukan nilai $MSB$ dan $MSW$. Nilai $MSB$ dan $MSW$ dihitung dengan @eq-rumus-msb-anova dan @eq-rumus-msw-anova yang dihasilkan dari nilai $SSB$ dan $SSW$ (@eq-rumus-ssb-anova dan @eq-rumus-ssw-anova).
 
-   - **Nilai Total Variasi ($SST$)**: Variansi ditelaah pada setiap individu responden untuk dikurangkan terhadap *grand mean* yang diketahui sebesar 70,29. Mengutip 5 nilai sampel pertama (diketahui berasal dari UNILA: 150, 150, 25, 25, 25), kita menghitung SST sesuai persamaan \@ref(eq:rumus-sst-anova):
+   - **Nilai Total Variasi ($SST$)**: Variansi ditelaah pada setiap individu responden untuk dikurangkan terhadap *grand mean* yang diketahui sebesar 70,29. Mengutip 5 nilai sampel pertama (diketahui berasal dari UNILA: 150, 150, 25, 25, 25), kita menghitung SST sesuai @eq-rumus-sst-anova:
 
      | $x_i$   | $x_i^2$ |
      | ------- | ------- |
@@ -264,12 +260,12 @@ d. **Menghitung Statistik Uji**
      | $\dots$ | $\dots$ |
 
      $$
-     \begin{align}
-     \sum x_i^2 &= 22.500 + 22.500 + 625 + 625 + 625 + \dots = 11.205.372 \nonumber\\
-     SST &= \sum x_i^2 - N\bar{x}^2 \nonumber\\
-     &= 11.205.372 - 1.172(70,29)^2 \nonumber\\
-     &\approx \mathbf{5.414.663} \nonumber
-     \end{align}
+     \begin{aligned}
+     \sum x_i^2 &= 22.500 + 22.500 + 625 + 625 + 625 + \dots = 11.205.372 \\
+     SST &= \sum x_i^2 - N\bar{x}^2 \\
+     &= 11.205.372 - 1.172(70,29)^2 \\
+     &\approx \mathbf{5.414.663}
+     \end{aligned}
      $$
 
    - **Nilai Variasi Antar-Kelompok ($SSB$)**: Variansi ini mengukur seberapa jauh perbedaan rata-rata tiap kampus ($\bar{x}_j$) terhadap rata-rata gabungan keseluruhannya (*grand mean*). Karena jumlah sampel kita sangat banyak, perhitungannya bisa dipersingkat. Kita cukup mencari selisih rata-rata tiap kampus dengan *grand mean*, mengkuadratkannya, lalu mengalikannya dengan jumlah sampel di kampus tersebut ($n_j$):  
@@ -281,27 +277,27 @@ d. **Menghitung Statistik Uji**
      | UBL          | 378   | 99,18       | 28,89                   | 834,63                    | **315.490,9**                |
 
      $$
-     \begin{align}
+     \begin{aligned}
      SSB &= \sum n_j(\bar{x}_j - \bar{x})^2 \\
      &= 383.408{,}6 + 5.423{,}1 + 315.490{,}9 \\
      &= \mathbf{704.322{,}6} \approx \mathbf{704.352{,}5}
-     \end{align}
+     \end{aligned}
      $$
      
    - **Nilai Variasi Dalam-Kelompok ($SSW$)**: Nilai ini mewakili variasi alami yang memang terjadi di dalam observasi masing-masing kelompok kampus. Alih-alih menghitung rumusnya dari awal satu per satu, kita bisa memanfaatkan sifat penjumlahan komponen variasi secara langsung. Kita cukup mengurangkan variasi total ($SST$) dengan variasi antar-kelompok ($SSB$):  
    
      $$
-     \begin{align}
-     SSW &= SST - SSB \nonumber\\
-         &= 5.414.663 - 704.352{,}5 \nonumber\\
-         &= \mathbf{4.710.310{,}5} \nonumber
-     \end{align}
+     \begin{aligned}
+     SSW &= SST - SSB \\
+         &= 5.414.663 - 704.352{,}5 \\
+         &= \mathbf{4.710.310{,}5}
+     \end{aligned}
      $$
 
      Nilai variasi $SSB$ dan $SSW$ yang baru saja kita dapatkan belum bisa dibandingkan secara langsung. Kita harus menstandarkannya terlebih dahulu dengan membaginya menggunakan besaran derajat kebebasannya ($df$) masing-masing untuk memperoleh nilai rata-rata kuadrat atau *Mean Square* ($MSB$ dan $MSW$). Setelah itu, barulah kita bisa mendapatkan nilai $F_{hitung}$ dari pembagian antara $MSB$ dan $MSW$:  
    
      $$
-     \begin{align}
+     \begin{aligned}
      MSB &= \frac{SSB}{dfb} \\
          &= \frac{704.352{,}5}{2} \\
          &= 352.176{,}2 \\
@@ -311,7 +307,7 @@ d. **Menghitung Statistik Uji**
      F_{hitung} &= \frac{MSB}{MSW} \\
          &= \frac{352.176{,}2}{4.029{,}3} \\
          &= \mathbf{87{,}4}
-     \end{align}
+     \end{aligned}
      $$
 
 e. **Menarik Kesimpulan**  
@@ -323,9 +319,7 @@ f. **Membahas Interpretasi**
    Secara realita di lapangan, perbedaan ini bisa menunjukkan adanya karakteristik khas dari kampus tertentu yang membuat mahasiswanya butuh biaya keseharian transportasi mobilitas lebih tinggi (misalnya terkait kepemilikan dan pilihan moda kendaraan pribadi yang lebih mahal, atau keterpencilan lokasi). Bagi instansi pemerintah dan perencana transportasi, pembuktian kesenjangan aksesibilitas ekonomi antarwilayah kampus ini dapat menjadi basis dasar analitik dalam merumuskan penyediaan infrastruktur transportasi massal, program penyediaan *bus school*, atau kebijakan tarif subsidi publik yang tepat sasaran.
 :::
 
-::: rmdexercise
-## Soal Evaluasi 17 {.unnumbered}
-
+::: {#latihan-uji-hipotesis-lebih-dua-populasi-1 .latihan}
 Sebagai bagian dari upaya peningkatan keselamatan di lingkungan  kampus, mahasiswa  ITERA  diwajibkan mematuhi peraturan berkendara, salah satunya adalah menggunakan helm saat mengendarai kendaraan bermotor, termasuk  ketika berpindah antar gedung untuk mengikuti perkuliahan.
 
 Rektorat berhipotesis bahwa tingkat kepatuhan mahasiswa terhadap peraturan berkendara, khususnya pemakaian helm, berbeda antar tingkat perkuliahan. Untuk menguji hipotesis tersebut, dilakukan survei selama 30 hari dengan memasang kamera pengawas di beberapa ttiik strategis. Plat nomor motor setiap mahasiswa didata dan dicocokkan dengan identitas mahasiswa yang terdaftar. Algoritma pengenalan plat nomor kendaraan dan pemakaian helm dari rekaman video pun dikembangkan untuk memudahkan pendataan pelanggar. Setiap pelanggar per hari dicatat dan rata-rata jumlah pelanggar dihitung untuk setiap tingkat perkuliahan. Hasil surveinya adalah sebagai berikut
