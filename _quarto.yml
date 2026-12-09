@@ -31,7 +31,7 @@ book:
     - "Husna Tiara Putri"
     - "Valendya Rilansari"
   language: id
-  repo-url: "https://github.com/abdulmubdibindar/buku-ajar-stp"  
+  repo-url: "https://github.com/pwk-itera/buku-ajar-stp"
   
   chapters:
     - index.qmd

@@ -1,6 +1,6 @@
 # BUKU AJAR STATISTIKA UNTUK PERENCANAAN
 
-Proyek ini adalah penulisan buku seperti yang disebutkan dalam [README](./README.md). Pada _branch_ `main`, buku ini masih dikembangkan menggunakan paket R Markdown/Bookdown. Akan tetapi, dalam keberjalanannya ditemukan persoalan dalam hal _rendering_. Buku ini masih "diterbitkan" menggunakan [GitHub Page](https://abdulmubdibindar.github.io/buku-ajar-stp) yang mengambil data dari direktori [`docs`](./docs/). Di sisi lain, kami juga ingin buku ini nantinya diterbitkan dalam bentuk PDF.
+Proyek ini adalah penulisan buku seperti yang disebutkan dalam [README](./README.md). Pada _branch_ `main`, buku ini masih dikembangkan menggunakan paket R Markdown/Bookdown. Akan tetapi, dalam keberjalanannya ditemukan persoalan dalam hal _rendering_. Buku ini masih "diterbitkan" menggunakan [GitHub Page](https://pwk-itera.github.io/buku-ajar-stp) yang mengambil data dari direktori [`docs`](./docs/). Di sisi lain, kami juga ingin buku ini nantinya diterbitkan dalam bentuk PDF.
 
 Persoalan _rendering_ ditemukan ketika kami me-_render_ buku ini ke dua keluaran: HTML dan PDF. Kelihatannya beberapa sintaks mengakibatkan _render_ ke PDF menjadi gagal, sebagaimana yang didokumentasikan dalam \[\[20260413-1615-render-attempt]]. Sejak hari itu, proyek buku ini diarahkan ke Quarto: HTML ke `docs/`, PDF lewat Typst (tanpa LaTeX).
 
