@@ -1,3 +1,10 @@
 # Referensi {-}
 
+::: {.content-visible when-format="html"}
 <div id="refs"></div>
+:::
+
+```{=typst}
+#set bibliography(style: "apa.csl")
+#bibliography("referensi.bib", title: none)
+```

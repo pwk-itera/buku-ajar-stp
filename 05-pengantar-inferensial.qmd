@@ -936,11 +936,10 @@ Berdasarkan teorema ini, kita dapat membagi analisis statistika inferensial menj
 ::: {#kasus-simulasi-teorema-limit-sentral .kasus title="Simulasi Teorema Limit Sentral"}
 Mari kita buktikan CLT dengan melakukan simulasi pengambilan sampel berulang. Katakanlah kita memiliki **428 mahasiswa** sebagai populasi. Kita akan mengambil 1000 kali sampel berukuran 50 orang, lalu menghitung rata-ratanya dan memplot histogramnya.
 
-Berikut adalah baris perintah untuk melakukan simulasi tersebut dalam R. Dataset yang digunakan dapat diakses pada [tautan ini](https://github.com/pwk-itera/buku-ajar-stp/blob/main/datasets/DataUtama_mhsITERA.csv).
+Simulasi tersebut dilakukan di R menggunakan dataset yang dapat diakses pada [tautan ini](https://github.com/pwk-itera/buku-ajar-stp/blob/main/datasets/DataUtama_mhsITERA.csv).
 
 ```{r}
 #| label: fig-05-inferensia-2-clt-studi-kasus-simulasi
-#| echo: true
 #| fig-cap: 'Perbandingan Distribusi Populasi (Kiri) dan Distribusi Statistiknya (Kanan)'
 #| fig-width: 10
 library(ggplot2)

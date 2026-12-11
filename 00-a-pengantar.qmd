@@ -9,3 +9,11 @@ Buku ajar ini pastinya masih jauh dari kesempurnaan. Untuk itu, kami sangat terb
 Lampung Selatan, 2025
 
 Tim Penulis
+
+```{=typst}
+#daftar-buku()
+#pagebreak(to: "odd", weak: true)
+#set page(numbering: "1")
+#counter(page).update(1)
+#fase.update("arab")
+```

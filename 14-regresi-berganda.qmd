@@ -450,7 +450,6 @@ Mari kita aplikasikan prinsip evaluasi dan seleksi *stepwise* pada *dataset* kas
 
 ```{r}
 #| label: bab14-model-penuh-evaluasi
-#| echo: true
 # Membuat model regresi dengan seluruh variabel
 model_mk_penuh <- lm(
     iku ~ jarak_taman + jarak_industri + vegetasi + zona,
@@ -463,11 +462,10 @@ summary(model_mk_penuh)
 
 Jika dicermati pada *output* model penuh, nilai *p-value* untuk variabel `jarak_industri` adalah 0,471 (jauh lebih besar dari batas kekeliruan 0,05). Hal ini berarti secara parsial variabel tersebut **tidak mencapai signifikansi statistik**. Padahal, uji keseluruhan model sangat signifikan dengan F-statistik sebesar 137,2 (*p-value* < 0,05) dan memiliki nilai *adjusted R-squared* sebesar 0,9591. Inilah dampak nyata dari multikolinearitas: model tampak sukses secara keseluruhan, namun variabel yang saling bertumpang-tindih di dalamnya menjadi gagal menunjukkan nilai prediksinya yang sebenarnya.
 
-Untuk menanggulangi penumpukan variabel redundan tersebut dan mencari model yang paling parsimoni, kita menggunakan fungsi `step()` di R sebagai implementasi mekanisme *stepwise*.
+Untuk menanggulangi penumpukan variabel redundan tersebut dan mencari model yang paling parsimoni, seleksi *stepwise* diterapkan untuk memperoleh ringkasan model berikut.
 
 ```{r}
 #| label: bab14-model-stepwise-evaluasi
-#| echo: true
 # Melakukan seleksi stepwise
 model_mk_stepwise <- step(
     model_mk_penuh,

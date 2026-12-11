@@ -23,24 +23,39 @@ source("_common.R")
 
 # Statistika untuk Perencanaan {.unnumbered}
 
-Buku ini dirancang untuk membantu mahasiswa dalam memahami konsep statistika dan penggunaan R dalam pengolahan data kuantitatif, terutama dalam perencanaan wilayah dan kota. Buku ini terdiri atas 15 bab yang terdiri atas beberapa bagian:
+```{=typst}
+#sampul()
+#sampul-dalam()
+#halaman-isbn()
+#lembar-persembahan()
+#pagebreak(to: "odd", weak: true)
+#set page(numbering: "i")
+#counter(page).update(1)
+#fase.update("romawi")
+```
 
-1. Konsep Dasar Statistika
-    1. Konsep Dasar Statistika dalam Perencanaan
-    1. Data Terstruktur
-2. Statistika Univariat
-    1. Analisis Statistik Deskriptif
-    1. Visualisasi Data Kuantitatif
-    1. Pengantar Statistik Inferensial
-    1. Estimasi Parameter
-    1. Uji Hipotesis Parameter Satu Populasi
-    1. Uji Hipotesis Parameter Dua Populasi
-    1. Uji Hipotesis Parameter Lebih dari Dua Populasi
-3. Statistika Bivariat
-    1. Korelasi Antarvariabel Nominal
-    1. Korelasi Antarvariabel Ordinal
-    1. Korelasi Antarvariabel Metrik
-    1. Regresi Linear Sederhana
-4. Statistika Multivariat
-    1. Regresi Linear Berganda
-    1. Analisis Statistik Multivariat Interdependensi
+::: {.content-visible when-format="html"}
+
+Buku ini dirancang untuk membantu mahasiswa memahami konsep, logika analisis, dan interpretasi statistika dalam pengolahan data kuantitatif, terutama untuk bidang perencanaan wilayah dan kota. Seluruh perhitungan, simulasi, dan grafik di dalam naskah diolah secara terprogram menggunakan perangkat lunak R di balik layar, sehingga pembaca dapat berfokus pada pemahaman konsep, konteks kasus perencanaan, dan pembacaan hasil analisis. Buku ini terdiri atas 15 bab yang dikelompokkan menjadi empat bagian:
+
+1. **Konsep Dasar**
+    - **Bab 1.** Konsep Dasar Statistika dalam Perencanaan
+    - **Bab 2.** Data Terstruktur
+2. **Statistika Univariat**
+    - **Bab 3.** Analisis Statistik Deskriptif
+    - **Bab 4.** Visualisasi Data Kuantitatif
+    - **Bab 5.** Pengantar Analisis Statistik Inferensial
+    - **Bab 6.** Estimasi Parameter
+    - **Bab 7.** Uji Hipotesis Parameter Satu Populasi
+    - **Bab 8.** Uji Hipotesis Parameter Dua Populasi atau Lebih
+    - **Bab 9.** Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)
+3. **Statistika Bivariat**
+    - **Bab 10.** Korelasi Antarvariabel Nominal
+    - **Bab 11.** Korelasi Antarvariabel Ordinal
+    - **Bab 12.** Korelasi Antarvariabel Metrik
+    - **Bab 13.** Kausalitas dengan Regresi Linear Sederhana
+4. **Statistika Multivariat**
+    - **Bab 14.** Kausalitas dengan Regresi Linear Berganda
+    - **Bab 15.** Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor
+
+:::

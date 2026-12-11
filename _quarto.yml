@@ -31,38 +31,52 @@ book:
     - "Husna Tiara Putri"
     - "Valendya Rilansari"
   language: id
+  cover-image: images/cover.png
+  cover-image-alt: "Sampul Buku Ajar Statistika untuk Perencanaan"
+  downloads: [pdf]
   repo-url: "https://github.com/pwk-itera/buku-ajar-stp"
-  
+  repo-branch: main
+  repo-actions: [edit, issue]
+
   chapters:
     - index.qmd
     - 00-a-pengantar.qmd
-    - 00-b-lembar-persembahan.qmd
-    - 01-konsep-dasar.qmd
-    - 02-data-terstruktur.qmd
-    - 03-statistik-deskriptif.qmd
-    - 04-visualisasi-data.qmd
-    - 05-pengantar-inferensial.qmd
-    - 06-estimasi-parameter.qmd
-    - 07-uji-hipotesis-satu-populasi.qmd
-    - 08-uji-hipotesis-dua-populasi.qmd
-    - 09-uji-hipotesis-lebih-dua-populasi.qmd
-    - 10-korelasi-nominal.qmd
-    - 11-korelasi-ordinal.qmd
-    - 12-korelasi-metrik.qmd
-    - 13-regresi-sederhana.qmd
-    - 14-regresi-berganda.qmd
-    - 15-multivariat-interdependensi.qmd
+    - part: "Konsep Dasar"
+      chapters:
+        - 01-konsep-dasar.qmd
+        - 02-data-terstruktur.qmd
+    - part: "Statistika Univariat"
+      chapters:
+        - 03-statistik-deskriptif.qmd
+        - 04-visualisasi-data.qmd
+        - 05-pengantar-inferensial.qmd
+        - 06-estimasi-parameter.qmd
+        - 07-uji-hipotesis-satu-populasi.qmd
+        - 08-uji-hipotesis-dua-populasi.qmd
+        - 09-uji-hipotesis-lebih-dua-populasi.qmd
+    - part: "Statistika Bivariat"
+      chapters:
+        - 10-korelasi-nominal.qmd
+        - 11-korelasi-ordinal.qmd
+        - 12-korelasi-metrik.qmd
+        - 13-regresi-sederhana.qmd
+    - part: "Statistika Multivariat"
+      chapters:
+        - 14-regresi-berganda.qmd
+        - 15-multivariat-interdependensi.qmd
     - 89-referensi.qmd
 
   appendices:
     - 90-lampiran-tabel-statistik.qmd
-  
+
   page-navigation: true
   page-footer:
     border: false
-    left: "Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera"
+    left: "Buku Ajar Statistika untuk Perencanaan — Tim Penulis."
+    right: "Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera."
 
 bibliography: referensi.bib
+csl: apa.csl
 
 fig-dpi: 300
 
@@ -70,7 +84,6 @@ editor_options:
   markdown:
     wrap: 80
     canonical: true
-
 
 format:
   html:
@@ -82,13 +95,24 @@ format:
     code-copy: hover
     code-annotations: hover
     toc-expand: true
-    
+
   typst:
-    toc: true
-    include-in-header: _typst/kotak-buku.typ
+    # Daftar isi, daftar tabel, dan daftar gambar disusun manual di
+    # _typst/halaman-buku.typ (dipanggil dari 00-a-pengantar.qmd).
+    toc: false
     number-sections: true
-    toc-depth: 4
     columns: 1
-    margin:
-      x: 2cm
-      y: 2.5cm
+    mainfont: "Libre Franklin"
+    codefont: "JetBrains Mono"
+    fontsize: 10pt
+    linestretch: 1.15
+    font-paths:
+      - _typst/fonts
+    include-in-header:
+      - _typst/kotak-buku.typ
+      - _typst/halaman-buku.typ
+    template-partials:
+      - _typst/typst-template.typ
+      - _typst/typst-show.typ
+      - _typst/page.typ
+      - _typst/biblio.typ
