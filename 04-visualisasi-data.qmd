@@ -600,7 +600,7 @@ Sementara itu, jika variabel numerik tersebut dikategorikan lagi berdasarkan sua
 #| out-width: '40%'
 #| fig-align: 'center'
 #| fig-cap: '*Boxplot* yang terdiri atas dua kategori objek: A dan B'
-knitr::include_graphics("figures/jenis-boxplot.png")
+knitr::include_graphics("images/jenis-boxplot.png")
 ```
 
 Setiap elemen pada boxplot memiliki makna ukuran penyebaran. Ini dijelaskan pada kasus berikut.
@@ -719,7 +719,7 @@ Grafik ini memetakan nilai variabel angka yang masuk akal bisa diurutkan, yakni 
 #| label: fig-line-plot-area-plot
 #| fig-align: 'center'
 #| fig-cap: 'Ilustrasi line plot dan area plot serta data terstruktur yang membentuknya'
-knitr::include_graphics("figures/diagram-garis-area.png")
+knitr::include_graphics("images/diagram-garis-area.png")
 ```
 
 Area plot secara prinsip sama saja dengan line plot, hanya saja ruang di bawah garisnya diisi dengan warna yang sama dengan garis. Area plot biasanya digunakan untuk data numerik dengan dimensi waktu yang terdiri atas kategori-kategori seperti yang ditunjukkan @fig-area-plot-multi.
@@ -729,7 +729,7 @@ Area plot secara prinsip sama saja dengan line plot, hanya saja ruang di bawah g
 #| out-width: '60%'
 #| fig-align: 'center'
 #| fig-cap: 'Ilustrasi area plot dengan tiga variabel'
-knitr::include_graphics("figures/area-plot-lebih-dari-1.png")
+knitr::include_graphics("images/area-plot-lebih-dari-1.png")
 ```
 
 #### Grafik Pencar *(Scatterplot)*

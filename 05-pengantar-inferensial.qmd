@@ -1241,7 +1241,7 @@ Untuk dapat menghitung probabilitas luasan di antara dua nilai *Z-score* ini, ki
 #| out-width: '60%'
 #| fig-align: 'center'
 #| fig-cap: 'Ilustrasi area b (kiri) dan c (kanan) pada distribusi normal. Area b dan c masing-masing melambangkan probabilitas nilai-nilai yang berada di luar rentang nilai yang diamati.'
-knitr::include_graphics("figures/distribusi-normal-area-bc.png")
+knitr::include_graphics("images/distribusi-normal-area-bc.png")
 ```
 
 Beberapa contoh tabel yang dapat kita gunakan adalah seperti yang disertakan dalam @healey2021statistics atau seperti yang disajikan [Stat Calculators](https://statcalculators.com/z-score-table-standard-normal-distribution/) berikut.
