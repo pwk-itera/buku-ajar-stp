@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from indeks_callout import chapter_files  # noqa: E402
 
 OUT = "_uji_render"
-SALIN = ["_quarto.yml", "callout-buku.lua", "style.css", "referensi.bib", "_tools", "_typst", "images"]
+SALIN = ["_quarto.yml", "callout-buku.lua", "style.css", "referensi.bib", "apa.csl", "_tools", "_typst", "images"]
 
 
 def png_abu(path, w=300, h=150):
@@ -73,9 +73,9 @@ def siapkan():
 
 
 def render(quarto, args, log):
-    with open(os.path.join(OUT, log), "w") as f:
+    with open(os.path.join(OUT, log), "w", encoding="utf-8", errors="replace") as f:
         code = subprocess.call([quarto, "render", *args], cwd=OUT, stdout=f, stderr=subprocess.STDOUT)
-    with open(os.path.join(OUT, log)) as f:
+    with open(os.path.join(OUT, log), encoding="utf-8", errors="replace") as f:
         masalah = [line.rstrip() for line in f if re.search(r"WARN|ERROR", line)]
     status = "OK" if code == 0 and not masalah else "GAGAL"
     print(f"{' '.join(args):45} {status}  ({len(masalah)} peringatan/galat, log: {OUT}/{log})")
