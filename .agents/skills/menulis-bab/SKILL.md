@@ -11,7 +11,7 @@ Berlaku untuk semua berkas bab `*.qmd` di akar proyek. Detail teknis ada di:
 - [references/persamaan.md](references/persamaan.md) — persamaan dan rujukannya
 - [references/tabel-grafik.md](references/tabel-grafik.md) — tabel, grafik ggplot2, gambar, angka desimal
 
-Setelah menyunting, jalankan `python _scripts/lint_buku.py <berkas>` sampai 0 galat.
+Setelah menyunting, jalankan `python _tools/lint_buku.py <berkas>` sampai 0 galat.
 
 ## Struktur bab
 

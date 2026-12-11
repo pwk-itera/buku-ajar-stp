@@ -1,0 +1,25 @@
+```{r}
+#| label: setup
+#| include: false
+source("_common.R")
+```
+
+# Judul Bab {#sec-judul-bab}
+
+::: {#capaian-judul-bab .capaian}
+Setelah mempelajari bab ini, Anda diharapkan mampu [tujuan pembelajaran bab].
+:::
+
+<!-- Tulis pengantar bab: posisi bab dalam buku dan konsep yang akan dipelajari. -->
+
+## Konsep
+
+<!-- Uraikan konsep utama bab. Kode R tidak ditampilkan (echo = FALSE global). -->
+
+::: {#kasus-judul-bab .kasus title="Judul Studi Kasus"}
+<!-- Studi kasus: data, konteks, dan pertanyaan yang dijawab dengan konsep bab. -->
+:::
+
+::: {#latihan-judul-bab .latihan}
+<!-- Soal latihan: gunakan data/contoh bab dan minta pembaca menerapkan konsep. -->
+:::

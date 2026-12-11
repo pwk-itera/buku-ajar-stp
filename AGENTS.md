@@ -1,66 +1,42 @@
-# BUKU AJAR STATISTIKA UNTUK PERENCANAAN
+# Buku Ajar Statistika untuk Perencanaan — Katalog L0
 
-Proyek ini adalah penulisan buku seperti yang disebutkan dalam [README](./README.md). Pada _branch_ `main`, buku ini masih dikembangkan menggunakan paket R Markdown/Bookdown. Akan tetapi, dalam keberjalanannya ditemukan persoalan dalam hal _rendering_. Buku ini masih "diterbitkan" menggunakan [GitHub Page](https://pwk-itera.github.io/buku-ajar-stp) yang mengambil data dari direktori [`docs`](./docs/). Di sisi lain, kami juga ingin buku ini nantinya diterbitkan dalam bentuk PDF.
+Buku ini adalah naskah *single-source* Quarto (`.qmd` per bab) untuk dua
+media: Web GitHub Pages di `docs/` dan PDF cetak ukuran UNESCO 15,5 × 23 cm
+lewat Typst, tanpa LaTeX.
 
-Persoalan _rendering_ ditemukan ketika kami me-_render_ buku ini ke dua keluaran: HTML dan PDF. Kelihatannya beberapa sintaks mengakibatkan _render_ ke PDF menjadi gagal, sebagaimana yang didokumentasikan dalam \[\[20260413-1615-render-attempt]]. Sejak hari itu, proyek buku ini diarahkan ke Quarto: HTML ke `docs/`, PDF lewat Typst (tanpa LaTeX).
+Arsitektur *umbrella*, pengecualian letak produk di akar repositori, dan
+3 Gerbang Pemeriksaan Manusia dijelaskan di [`CONTEXT.md`](CONTEXT.md).
 
-## Struktur Direktori Proyek
+## Routing
 
-* [`.agents/skills`](./.agents/skills/): skill penulisan dan render buku untuk semua agen
-* [`.claude/skills`](./.claude/skills/): skill untuk Claude Code — `icm-architecture`, plus symlink ke tiap skill di `.agents/skills` (skill baru di `.agents/skills` perlu ditautkan juga di sini)
-* [`_bookdown_files`](./_bookdown_files/): sisa hasil _rendering_ Bookdown lama
-* [`_scripts`](./_scripts/): skrip pre-render (indeks callout), linter, dan migrasi bab
-* [`_tests`](./_tests/): proyek uji kecil untuk filter callout (tanpa R)
-* [`_typst`](./_typst/): definisi tampilan PDF (kotak callout, ukuran huruf tabel)
-* [`.obsidian`](./.obsidian/): direktori untuk Obsidian mengindeks
-* [`datasets`](./datasets/): tempat saya menyimpan dataset yang digunakan dalam buku
-* [`docs`](./docs) : direktori yang di-_render_ oleh GitHub Pages (keluaran HTML Quarto)
-* [`figures`](./figures) : direktori tempat hasil _running_ kode R yang menghasilkan grafik
-* [`guides`](./guides) : direktori tempat saya menyimpan berbagai panduan secara _random_
-* [`how-to-quarto`](./how-to-quarto) : direktori tempat saya menyimpan dokumentasi tentang Quarto dari laman situs web-nya
-* [`ilustrasi`](./ilustrasi) : antrean permintaan gambar untuk model _text-to-image_ (Gemini)
-* [`images`](./images) : direktori tempat gambar statis yang dipakai bab
-* [`quarto-migration-plan`](./quarto-migration-plan) : direktori tempat saya menyimpan catatan hasil pertanyaan dari NotebookLM
+| Kebutuhan | Mulai dari |
+| --- | --- |
+| Arsitektur & alur kerja | [`CONTEXT.md`](CONTEXT.md) |
+| Peta komponen & dampak perubahan | [`map/CONTEXT.md`](map/CONTEXT.md) |
+| Menulis, merevisi, atau meninjau bab | [`workflows/01_tulis-tinjau/CONTEXT.md`](workflows/01_tulis-tinjau/CONTEXT.md), [`.agents/skills/menulis-bab/SKILL.md`](.agents/skills/menulis-bab/SKILL.md), [`.agents/skills/tinjau-bab/SKILL.md`](.agents/skills/tinjau-bab/SKILL.md) |
+| Membuat atau memasang ilustrasi | [`ilustrasi/CONTEXT.md`](ilustrasi/CONTEXT.md), [`.agents/skills/buat-ilustrasi/SKILL.md`](.agents/skills/buat-ilustrasi/SKILL.md) |
+| Render HTML/PDF, uji render, & rilis | [`workflows/03_produksi-rilis/CONTEXT.md`](workflows/03_produksi-rilis/CONTEXT.md), [`.agents/skills/render-buku/SKILL.md`](.agents/skills/render-buku/SKILL.md) |
 
-Dalam direktori akar proyek ini juga terdapat file-file setiap bab
+Produk Quarto (`*.qmd`, `_quarto.yml`, `_common.R`, `callout-buku.lua`,
+`style.css`, `referensi.bib`, `render_book.py`, `images/`, `datasets/`,
+`docs/`) tetap di akar sebagai pengecualian terdokumentasi; lapisan
+*factory* ICM berada di `_tools/`, `_templates/`, `_typst/`, `_tests/`,
+`_archive/`, `.agents/skills/`, `workflows/`, `ilustrasi/`, dan `map/`.
 
-* `index.qmd`
-* `00-a-pengantar.qmd`
-* `00-b-lembar-persembahan.qmd`
-* `01-konsep-dasar.qmd`
-* `02-data-terstruktur.qmd`
-* `03-statistik-deskriptif.qmd`
-* `04-visualisasi-data.qmd`
-* `05-pengantar-inferensial.qmd`
-* `06-estimasi-parameter.qmd` (sudah dimigrasi ke sintaks Quarto; contoh acuan)
-* `07-uji-hipotesis-satu-populasi.qmd`
-* `08-uji-hipotesis-dua-populasi.qmd`
-* `09-uji-hipotesis-lebih-dua-populasi.qmd`
-* `10-korelasi-nominal.qmd`
-* `11-korelasi-ordinal.qmd`
-* `12-korelasi-metrik.qmd`
-* `13-regresi-sederhana.qmd`
-* `14-regresi-berganda.qmd`
-* `15-multivariat-interdependensi.qmd`
-* `89-referensi.qmd`
-* `90-lampiran-tabel-statistik.qmd`
+## Ketetapan lintas media
 
-Berkas pendukung render di akar: `_quarto.yml`, `callout-buku.lua`, `_common.R`, `style.css`, `render_book.py`.
+- Kode R tidak ditampilkan: `echo = FALSE` secara global lewat `_common.R`.
+- Sitasi dan daftar pustaka memakai APA edisi ke-7 (`apa.csl`).
+- Aturan penulisan berada di `.agents/skills/`; katalog ini dan setiap
+  `CONTEXT.md` merujuk ke sana tanpa menggandakan aturan.
 
-## _Routing_
+Tiga gerbang manusia: (1) persetujuan rencana revisi bab, (2) persetujuan
+ilustrasi sebelum dipindahkan ke `images/`, dan (3) inspeksi visual Web/PDF
+sebelum commit `docs/` dan `git push`.
 
-| Jika Anda perlu...                     | Pergi ke...                        | Baca...                                       |
-| :------------------------------------- | :--------------------------------- | :-------------------------------------------- |
-| Menulis/mengedit isi bab               | Direktori _root_ proyek ini        | skill `menulis-bab`                           |
-| Meninjau bab                           | Direktori _root_ proyek ini        | skill `tinjau-bab`                            |
-| Memigrasi bab Bookdown ke Quarto       | Direktori _root_ proyek ini        | skill `migrasi-bab`                           |
-| Render HTML (`docs/`) dan PDF          | Direktori _root_ proyek ini        | skill `render-buku`                           |
-| Membuat gambar ilustrasi               | [`ilustrasi`](./ilustrasi)         | `CONTEXT.md`, skill `buat-ilustrasi`          |
-| Mempelajari isi pedoman Quarto         | [`how-to-quarto`](./how-to-quarto) | `CONTEXT.md`                                  |
-| Mengakses dataset                      | `datasets`                         | (masing-masing dataset)                       |
+## Pemeriksaan wajib sebelum commit
 
-Sebelum commit perubahan bab, jalankan `python _scripts/lint_buku.py <berkas>`.
+Jalankan dari akar repositori sebelum commit perubahan bab atau `docs/`:
 
-Yang tidak usah dibaca:
-
-- `preamble.tex` : karena proyek ini tidak bergantung lagi dengan LaTeX
+- `python _tools/lint_buku.py`
+- `python -I _tools/links.py`

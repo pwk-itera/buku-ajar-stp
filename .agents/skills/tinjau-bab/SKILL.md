@@ -10,7 +10,7 @@ Tinjauan **tidak mengedit** berkas kecuali pengguna memintanya.
 ## 1. Linter
 
 ```bash
-python _scripts/lint_buku.py <berkas.qmd>
+python _tools/lint_buku.py <berkas.qmd>
 ```
 
 Laporkan semua galat. Galat bertanda dapat diperbaiki otomatis (daftar, BOM,
