@@ -17,7 +17,7 @@ Jenis tanpa nomor (tidak masuk TOC):
 
 Rujukan @kasus-…, @latihan-…, @capaian-… dicetak sebagai label bertaut.
 Label lintas bab diambil dari _callout-index.json (dibuat oleh
-_scripts/indeks_callout.py saat pre-render); tanpa indeks, hanya rujukan di
+_tools/indeks_callout.py saat pre-render); tanpa indeks, hanya rujukan di
 dokumen yang sama yang bisa diselesaikan.
 
 HTML: diubah menjadi callout Quarto (div .callout-*), ditambah heading

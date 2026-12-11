@@ -7,7 +7,7 @@ callout, persamaan, rujukan silang, sitasi, dan kompilasi Typst. Hasil
 komputasi R tidak diperiksa -- untuk itu tetap perlu render penuh.
 
 Pemakaian (dari akar proyek):
-    python _scripts/uji_render.py [--quarto /path/ke/quarto]
+    python _tools/uji_render.py [--quarto /path/ke/quarto]
 
 Keluar dengan kode 1 bila ada render yang gagal atau ada peringatan.
 """
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from indeks_callout import chapter_files  # noqa: E402
 
 OUT = "_uji_render"
-SALIN = ["_quarto.yml", "callout-buku.lua", "style.css", "referensi.bib", "_scripts", "_typst", "images", "figures"]
+SALIN = ["_quarto.yml", "callout-buku.lua", "style.css", "referensi.bib", "_tools", "_typst", "images"]
 
 
 def png_abu(path, w=300, h=150):

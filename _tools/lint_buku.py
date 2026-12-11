@@ -1,9 +1,9 @@
 """Linter aturan penulisan buku.
 
 Pemakaian (dari akar proyek):
-    python _scripts/lint_buku.py                 # semua *.qmd di akar
-    python _scripts/lint_buku.py 06-*.qmd        # berkas tertentu
-    python _scripts/lint_buku.py --fix 06-*.qmd  # perbaiki yang mekanis
+    python _tools/lint_buku.py                 # semua *.qmd di akar
+    python _tools/lint_buku.py 06-*.qmd        # berkas tertentu
+    python _tools/lint_buku.py --fix 06-*.qmd  # perbaiki yang mekanis
 
 Galat (keluar dengan kode 1):
   daftar      butir daftar tidak didahului baris kosong            [--fix]

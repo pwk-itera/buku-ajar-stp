@@ -5,7 +5,7 @@ project:
   output-dir: _out
   pre-render:
     - salin_css.py
-    - ../../_scripts/indeks_callout.py
+    - ../../_tools/indeks_callout.py
 
 filters:
   - path: ../../callout-buku.lua
