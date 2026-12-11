@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -282,7 +283,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-visualisasi-data.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./04-visualisasi-data.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -298,8 +299,9 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -323,102 +325,140 @@ div.csl-indent {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -427,13 +467,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -474,13 +514,13 @@ div.csl-indent {
   <li><a href="#toc-buku-latihan-visualisasi-data-1" id="toc-toc-buku-latihan-visualisasi-data-1" class="nav-link" data-scroll-target="#toc-buku-latihan-visualisasi-data-1">Soal Latihan 4.1</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/04-visualisasi-data.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./04-visualisasi-data.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-bab-4-visualisasi-data-kuantitatif" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></h1>
 </div>
@@ -1214,7 +1254,7 @@ Tabel&nbsp;4.7: Tabel Frekuensi Biaya Perjalanan dalam Ribuan Rupiah (6 Interval
 <div id="fig-jenis-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-jenis-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/jenis-boxplot.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%">
+<img src="images/jenis-boxplot.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jenis-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Gambar&nbsp;4.12: <em>Boxplot</em> yang terdiri atas dua kategori objek: A dan B
@@ -1342,7 +1382,7 @@ Gambar&nbsp;4.14: Boxplot biaya perjalanan mahasiswa berdasarkan kampus
 <div id="fig-line-plot-area-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-line-plot-area-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/diagram-garis-area.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="599">
+<img src="images/diagram-garis-area.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="599">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-line-plot-area-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Gambar&nbsp;4.15: Ilustrasi line plot dan area plot serta data terstruktur yang membentuknya
@@ -1357,7 +1397,7 @@ Gambar&nbsp;4.15: Ilustrasi line plot dan area plot serta data terstruktur yang 
 <div id="fig-area-plot-multi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-area-plot-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/area-plot-lebih-dari-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+<img src="images/area-plot-lebih-dari-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-plot-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Gambar&nbsp;4.16: Ilustrasi area plot dengan tiga variabel
@@ -1733,12 +1773,12 @@ Tabel&nbsp;4.11: Metadata variabel survei mahasiswa
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-Crazyegg_2017" class="csl-entry" role="listitem">
-Crazyegg. 2017. <span>“Mastering data storytelling: 5 steps to creating persuasive charts and graphs.”</span> Dalam <em>Mastering Data Storytelling: 5 Steps to Creating Persuasive Charts and Graphs</em>. <a href="https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/">https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/</a>.
+Crazyegg. (2017). Mastering data storytelling: 5 steps to creating persuasive charts and graphs. Dalam <em>Mastering Data Storytelling: 5 Steps to Creating Persuasive Charts and Graphs</em>. <a href="https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/">https://web.archive.org/web/20240715021545/https://www.crazyegg.com/blog/data-storytelling-5-steps-charts/</a>
 </div>
 <div id="ref-wikipedia2025moire" class="csl-entry" role="listitem">
-Wikipedia contributors. 2025. <em>Moiré pattern</em>. <a href="https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482" class="uri">Https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482</a>.
+Wikipedia contributors. (2025). <em>Moiré pattern</em>. <a href="https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482" class="uri">https://en.wikipedia.org/w/index.php?title=Moir%C3%A9_pattern&amp;oldid=1305650482</a>.
 </div>
 </div>
 </section>
@@ -2213,14 +2253,14 @@ Wikipedia contributors. 2025. <em>Moiré pattern</em>. <a href="https://en.wikip
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/04-visualisasi-data.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

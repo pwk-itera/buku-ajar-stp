@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -311,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-korelasi-ordinal.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./11-korelasi-ordinal.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -327,8 +328,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -352,102 +354,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -456,13 +496,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -497,13 +537,13 @@ window.Quarto = {
   <li><a href="#toc-buku-latihan-korelasi-ordinal-1" id="toc-toc-buku-latihan-korelasi-ordinal-1" class="nav-link" data-scroll-target="#toc-buku-latihan-korelasi-ordinal-1">Soal Latihan 11.1</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/11-korelasi-ordinal.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./11-korelasi-ordinal.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-korelasi-antarvariabel-ordinal" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></h1>
 </div>
@@ -544,14 +584,14 @@ window.Quarto = {
 </section>
 <section id="sec-gamma" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="sec-gamma"><span class="header-section-number">11.1</span> Koefisien Gamma (<span class="math inline">\(\gamma\)</span>) dari Goodman dan Kruskal</h2>
-<p>Goodman and Kruskal’s <span class="math inline">\(\gamma\)</span> digunakan untuk mengukur korelasi antarvariabel ordinal, khususnya variabel yang <strong>memiliki kategori nilai yang relatif lebih sedikit</strong> (tidak lebih dari lima atau enam kategori) <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>)</span>.</p>
+<p>Goodman and Kruskal’s <span class="math inline">\(\gamma\)</span> digunakan untuk mengukur korelasi antarvariabel ordinal, khususnya variabel yang <strong>memiliki kategori nilai yang relatif lebih sedikit</strong> (tidak lebih dari lima atau enam kategori) <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>)</span>.</p>
 <p>Pengukuran koefisien Gamma dapat menjawab tiga pertanyaan dasar mengenai asosiasi bivariat pada variabel ordinal sebagai berikut:</p>
 <ol type="a">
 <li>Apakah variabel yang diuji memiliki asosiasi (saling terkait)?</li>
 <li>Seberapa kuat asosiasinya?</li>
 <li>Bagaimana arah asosiasinya? (positif atau negatif)</li>
 </ol>
-<p>Logika pengukuran koefisien korelasi <span class="math inline">\(\gamma\)</span> adalah <strong>berbasis galat (PRE)</strong> dengan menentukan seberapa besar kemampuan untuk memprediksi peringkat (atau urutan) dari nilai suatu variabel ditingkatkan dengan mengetahui peringkat nilai variabel lainnya <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Hubungan antar variabel akan disimpulkan berdasarkan <strong>kesearahan (<em>concordant</em>) dan keberlawananarahan (<em>discordant</em>)</strong> pada pasangan frekuensi-frekuensi kategori dua variabel tersebut.</p>
+<p>Logika pengukuran koefisien korelasi <span class="math inline">\(\gamma\)</span> adalah <strong>berbasis galat (PRE)</strong> dengan menentukan seberapa besar kemampuan untuk memprediksi peringkat (atau urutan) dari nilai suatu variabel ditingkatkan dengan mengetahui peringkat nilai variabel lainnya <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Hubungan antar variabel akan disimpulkan berdasarkan <strong>kesearahan (<em>concordant</em>) dan keberlawananarahan (<em>discordant</em>)</strong> pada pasangan frekuensi-frekuensi kategori dua variabel tersebut.</p>
 <p>Rumus untuk menghitung koefisien Gamma adalah sebagai berikut:</p>
 <p><span id="eq-gamma"><span class="math display">\[
 \gamma = \frac{C - D}{C + D}
@@ -1090,12 +1130,12 @@ Tingkat Kehadiran
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-devaus2014surveys" class="csl-entry" role="listitem">
-<span class="nocase">de Vaus, D.</span> 2014. <em>Surveys in Social Research</em>. 6th Edition. Routledge.
+<span class="nocase">de Vaus, D.</span> (2014). <em>Surveys in Social Research</em> (6th Edition). Routledge.
 </div>
 <div id="ref-healey2021statistics" class="csl-entry" role="listitem">
-Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+Healey, J. F. (2021). <em>Statistics: a tool for social research and data analysis</em> (Eleventh edition). Cengage.
 </div>
 </div>
 </section>
@@ -1570,14 +1610,14 @@ Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/11-korelasi-ordinal.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

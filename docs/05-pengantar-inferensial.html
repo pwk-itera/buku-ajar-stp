@@ -26,45 +26,11 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -346,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-pengantar-inferensial.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./05-pengantar-inferensial.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -362,8 +328,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -387,102 +354,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -491,13 +496,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -569,13 +574,13 @@ window.Quarto = {
   <li><a href="#toc-buku-latihan-pengantar-inferensial-6" id="toc-toc-buku-latihan-pengantar-inferensial-6" class="nav-link" data-scroll-target="#toc-buku-latihan-pengantar-inferensial-6">Soal Latihan 5.6</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/05-pengantar-inferensial.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./05-pengantar-inferensial.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-bab-5-pengantar-inferensial" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></h1>
 </div>
@@ -1119,7 +1124,7 @@ Gambar&nbsp;5.5: Ilustrasi Multi-Stage Cluster Sampling
 <section id="teknik-non-probabilitas" class="level3" data-number="5.3.2">
 <h3 data-number="5.3.2" class="anchored" data-anchor-id="teknik-non-probabilitas"><span class="header-section-number">5.3.2</span> Teknik Non-probabilitas</h3>
 <p>Jika teknik probabilitas memerlukan kerangka sampel sebagai bahan pengambilan sampel, maka teknik non-probabilitas <strong>tidak memerlukan kerangka sampel</strong>, alias kita tidak perlu membuat daftar seluruh anggota populasi terlebih dahulu untuk mengambil sampel.</p>
-<p>Penggunaan sampel nonprobabilitas biasanya dilakukan ketika peneliti tidak memiliki kerangka sampel (<em>sampling frame</em>) yang memadai, atau ketika penggunaan sampel probabilitas dianggap tidak praktis, terlalu mahal, dan memakan waktu lama. Selain itu, teknik ini sering diaplikasikan pada tahap awal penelitian eksploratori, seperti pengujian awal kuesioner (<em>pilot testing</em>) <span class="citation" data-cites="devaus2014surveys saunders2023">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>; <a href="#ref-saunders2023" role="doc-biblioref">Saunders dkk. 2023</a>)</span>.</p>
+<p>Penggunaan sampel nonprobabilitas biasanya dilakukan ketika peneliti tidak memiliki kerangka sampel (<em>sampling frame</em>) yang memadai, atau ketika penggunaan sampel probabilitas dianggap tidak praktis, terlalu mahal, dan memakan waktu lama. Selain itu, teknik ini sering diaplikasikan pada tahap awal penelitian eksploratori, seperti pengujian awal kuesioner (<em>pilot testing</em>) <span class="citation" data-cites="devaus2014surveys saunders2023">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>; <a href="#ref-saunders2023" role="doc-biblioref">Saunders dkk., 2023</a>)</span>.</p>
 <p>Berikut adalah beberapa teknik pengambilan sampel nonprobabilitas yang umum digunakan:</p>
 <ol type="1">
 <li><strong><em>Convenience</em> atau <em>Haphazard Sampling</em></strong>: Pemilihan kasus didasarkan pada kemudahan akses bagi peneliti, seperti mewawancarai orang yang kebetulan ditemui di pusat perbelanjaan atau menggunakan mahasiswa di kelas sendiri sebagai subjek penelitian.</li>
@@ -1272,10 +1277,10 @@ Tabel&nbsp;5.1: Ukuran sampel minimum berdasarkan <em>sampling error</em> pada v
 </section>
 <section id="konsep-distribusi-dalam-statistik" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="konsep-distribusi-dalam-statistik"><span class="header-section-number">5.5</span> Konsep Distribusi dalam Statistik</h2>
-<p>Dalam stastistika inferensial, kita harus menguasai konsep mengenai <strong>distribusi</strong>. Distribusi adalah penyebaran suatu nilai yang memiliki karakteristik tertentu. Di sini, tujuan kita adalah mengenali apa yang kami akan sebut dengan <strong>distribusi objek</strong> dan <strong>distribusi statistik</strong>, atau yang dalam <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span> dan <span class="citation" data-cites="ewing2020basic">Ewing dan Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span> disebut <strong>distribusi sampel</strong> dan <strong>distribusi hasil sampel</strong> (<em>sampling distribution</em>).</p>
+<p>Dalam stastistika inferensial, kita harus menguasai konsep mengenai <strong>distribusi</strong>. Distribusi adalah penyebaran suatu nilai yang memiliki karakteristik tertentu. Di sini, tujuan kita adalah mengenali apa yang kami akan sebut dengan <strong>distribusi objek</strong> dan <strong>distribusi statistik</strong>, atau yang dalam <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span> dan <span class="citation" data-cites="ewing2020basic">Ewing &amp; Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span> disebut <strong>distribusi sampel</strong> dan <strong>distribusi hasil sampel</strong> (<em>sampling distribution</em>).</p>
 <section id="model-model-distribusi-statistik" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="model-model-distribusi-statistik"><span class="header-section-number">5.5.1</span> Model-model Distribusi Statistik</h3>
-<p>Terdapat banyak jenis model distribusi dalam statistik yang sering dipakai. Beberapa jenis model statisik yang populer misalnya adalah distribusi <em>uniform</em> (seragam), distribusi binomial, distribusi Poisson, dan distribusi normal atau Gaussian <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin 2021</a>)</span>. Namun, dalam pembahasan statistika inferensial di buku ini kita hanya akan fokus pada <strong>distribusi normal</strong> dan turunannya, distribusi Student’s t, beserta distribusi binomial, distribusi F, dan distribusi <em>Chi-square</em>.</p>
+<p>Terdapat banyak jenis model distribusi dalam statistik yang sering dipakai. Beberapa jenis model statisik yang populer misalnya adalah distribusi <em>uniform</em> (seragam), distribusi binomial, distribusi Poisson, dan distribusi normal atau Gaussian <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin, 2021</a>)</span>. Namun, dalam pembahasan statistika inferensial di buku ini kita hanya akan fokus pada <strong>distribusi normal</strong> dan turunannya, distribusi Student’s t, beserta distribusi binomial, distribusi F, dan distribusi <em>Chi-square</em>.</p>
 <p>Seperti yang ditampilkan oleh <a href="#fig-ragam-distribusi" class="quarto-xref">Gambar&nbsp;<span>5.6</span></a> berikut, setiap jenis distribusi statistik mempunyai berbagai bentuknya. Bentuk-bentuk ini pada hakikatnya adalah <strong>histogram-histogram</strong> representasi sebaran nilai-nilai sekumpulan objek.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1297,7 +1302,7 @@ Gambar&nbsp;5.6: Ragam Bentuk Distribusi Statistik
 </section>
 <section id="sec-bab-5-distribusi-normal" class="level3" data-number="5.5.2">
 <h3 data-number="5.5.2" class="anchored" data-anchor-id="sec-bab-5-distribusi-normal"><span class="header-section-number">5.5.2</span> Distribusi Normal</h3>
-<p>Distribusi normal adalah salah satu jenis distribusi nilai yang memiliki karakteristik berbentuk seperti lonceng, simetris, dan membentang tanpa batas di kedua sisi sumbu horizontal <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>. Oleh karena itu, model distribusi ini juga disebut <em>bell curve</em> atau kurva lonceng <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span> (<a href="#fig-bab-5-hist-normal" class="quarto-xref">Gambar&nbsp;<span>5.7</span></a>).</p>
+<p>Distribusi normal adalah salah satu jenis distribusi nilai yang memiliki karakteristik berbentuk seperti lonceng, simetris, dan membentang tanpa batas di kedua sisi sumbu horizontal <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk., 2021</a>)</span>. Oleh karena itu, model distribusi ini juga disebut <em>bell curve</em> atau kurva lonceng <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span> (<a href="#fig-bab-5-hist-normal" class="quarto-xref">Gambar&nbsp;<span>5.7</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-bab-5-hist-normal" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -1314,7 +1319,7 @@ Gambar&nbsp;5.7: Distribusi Normal
 </div>
 <p>Dari <a href="#fig-bab-5-hist-normal" class="quarto-xref">Gambar&nbsp;<span>5.7</span></a>, kita dapat melihat bahwa distribusi normal memiliki beberapa karakteristik utama berikut:</p>
 <ol type="1">
-<li><strong>Parameter Utama:</strong> Distribusi normal ditentukan sepenuhnya oleh dua parameter: rata-rata (<em>mean</em> atau <span class="math inline">\(\mu\)</span>) dan varians (<span class="math inline">\(\sigma^2\)</span>) <span class="citation" data-cites="Chan-IntroProb">(<a href="#ref-Chan-IntroProb" role="doc-biblioref">Chan 2021a</a>)</span>. Rata-rata menentukan lokasi tengah distribusi, sedangkan varians (atau standar deviasi) menentukan lebar atau penyebaran kurva <span class="citation" data-cites="healey2021statistics Hair-Multivariate">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>; <a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>.</li>
+<li><strong>Parameter Utama:</strong> Distribusi normal ditentukan sepenuhnya oleh dua parameter: rata-rata (<em>mean</em> atau <span class="math inline">\(\mu\)</span>) dan varians (<span class="math inline">\(\sigma^2\)</span>) <span class="citation" data-cites="Chan-IntroProb">(<a href="#ref-Chan-IntroProb" role="doc-biblioref">Chan, 2021a</a>)</span>. Rata-rata menentukan lokasi tengah distribusi, sedangkan varians (atau standar deviasi) menentukan lebar atau penyebaran kurva <span class="citation" data-cites="healey2021statistics Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk., 2013</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1331,11 +1336,11 @@ Gambar&nbsp;5.8: Perbandingan Distribusi Normal dengan Rata-rata Sama namun Stan
 </div>
 </div>
 <ol start="2" type="1">
-<li><p><strong>Simetri Sempurna:</strong> Pada distribusi normal yang sempurna, nilai <em>mean</em> (rata-rata), <em>median</em> (nilai tengah), dan <em>mode</em> (nilai yang paling sering muncul) adalah identik dan berada <strong>tepat di tengah distribusi</strong> <span class="citation" data-cites="healey2021statistics devaus2014surveys">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>; <a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>)</span>.</p></li>
+<li><p><strong>Simetri Sempurna:</strong> Pada distribusi normal yang sempurna, nilai <em>mean</em> (rata-rata), <em>median</em> (nilai tengah), dan <em>mode</em> (nilai yang paling sering muncul) adalah identik dan berada <strong>tepat di tengah distribusi</strong> <span class="citation" data-cites="healey2021statistics devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p></li>
 <li><p><strong>Skewness dan Kurtosis:</strong></p>
 <ul>
-<li><p><strong>Skewness (Kemencengan):</strong> Distribusi normal memiliki nilai <em>skewness</em> 0, yang menunjukkan simetri sempurna. Jika data menumpuk di kiri, itu disebut <em>positive skew</em>, dan jika di kanan disebut <em>negative skew</em> <span class="citation" data-cites="devaus2014surveys ewing2020basic">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>; <a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p></li>
-<li><p><strong>Kurtosis (Keruncingan):</strong> Mengukur keruncingan atau kedataran puncak distribusi relatif terhadap distribusi normal. Distribusi normal memiliki nilai kurtosis 3. Distribusi yang lebih runcing disebut leptokurtik (&gt;3), dan yang lebih datar disebut platikurtik (&lt;3) <span class="citation" data-cites="Chan-IntroProb ewing2020basic">(<a href="#ref-Chan-IntroProb" role="doc-biblioref">Chan 2021a</a>; <a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p></li>
+<li><p><strong>Skewness (Kemencengan):</strong> Distribusi normal memiliki nilai <em>skewness</em> 0, yang menunjukkan simetri sempurna. Jika data menumpuk di kiri, itu disebut <em>positive skew</em>, dan jika di kanan disebut <em>negative skew</em> <span class="citation" data-cites="devaus2014surveys ewing2020basic">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>; <a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p></li>
+<li><p><strong>Kurtosis (Keruncingan):</strong> Mengukur keruncingan atau kedataran puncak distribusi relatif terhadap distribusi normal. Distribusi normal memiliki nilai kurtosis 3. Distribusi yang lebih runcing disebut leptokurtik (&gt;3), dan yang lebih datar disebut platikurtik (&lt;3) <span class="citation" data-cites="Chan-IntroProb ewing2020basic">(<a href="#ref-Chan-IntroProb" role="doc-biblioref">Chan, 2021a</a>; <a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p></li>
 </ul></li>
 </ol>
 <div class="cell">
@@ -1367,7 +1372,7 @@ Gambar&nbsp;5.10: Perbandingan Kurtosis: Normal (3) vs Platikurtik (&lt;3)
 </div>
 </div>
 <ol start="4" type="1">
-<li><p><strong>Area di Bawah Kurva (Aturan 68-95-99, Aturan Empiris):</strong> Salah satu karakteristik paling berguna adalah <strong>proporsi area di bawah kurva yang tetap</strong> berdasarkan jarak standar deviasi (SD) dari rata-rata <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>:</p>
+<li><p><strong>Area di Bawah Kurva (Aturan 68-95-99, Aturan Empiris):</strong> Salah satu karakteristik paling berguna adalah <strong>proporsi area di bawah kurva yang tetap</strong> berdasarkan jarak standar deviasi (SD) dari rata-rata <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>:</p>
 <ul>
 <li><span class="math inline">\(\pm\)</span> 1 SD mencakup sekitar 68,26% dari total kasus.</li>
 <li><span class="math inline">\(\pm\)</span> 2 SD mencakup sekitar 95,44% dari total kasus.</li>
@@ -1392,20 +1397,20 @@ Gambar&nbsp;5.11: Ilustrasi Aturan 68-95-99 (Aturan Empiris)
 </section>
 <section id="distribusi-t" class="level3" data-number="5.5.3">
 <h3 data-number="5.5.3" class="anchored" data-anchor-id="distribusi-t"><span class="header-section-number">5.5.3</span> Distribusi <span class="math inline">\(t\)</span></h3>
-<p>Selain distribusi normal, dalam statistika inferensial kita juga mengenal distribusi <span class="math inline">\(t\)</span>. Distribusi <span class="math inline">\(t\)</span> digunakan ketika kita ingin melakukan inferensi statistik pada populasi yang berukuran kecil (<span class="math inline">\(n &lt; 120\)</span>) atau ketika kita tidak mengetahui varians populasi. Distribusi ini dikembangkan oleh William Sealy Gosset pada awal abad ke-20 saat ia bekerja di pabrik bir Guinness di Dublin, di mana ia menggunakan nama samaran “Student” untuk menerbitkan temuannya <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Selain distribusi normal, dalam statistika inferensial kita juga mengenal distribusi <span class="math inline">\(t\)</span>. Distribusi <span class="math inline">\(t\)</span> digunakan ketika kita ingin melakukan inferensi statistik pada populasi yang berukuran kecil (<span class="math inline">\(n &lt; 120\)</span>) atau ketika kita tidak mengetahui varians populasi. Distribusi ini dikembangkan oleh William Sealy Gosset pada awal abad ke-20 saat ia bekerja di pabrik bir Guinness di Dublin, di mana ia menggunakan nama samaran “Student” untuk menerbitkan temuannya <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p>
 <section id="karakteristik-visual-dan-bentuk" class="level4" data-number="5.5.3.1">
 <h4 data-number="5.5.3.1" class="anchored" data-anchor-id="karakteristik-visual-dan-bentuk"><span class="header-section-number">5.5.3.1</span> Karakteristik Visual dan Bentuk</h4>
-<p>Secara visual, distribusi <span class="math inline">\(t\)</span> memiliki bentuk yang menyerupai lonceng dan simetris, mirip dengan distribusi normal standar (<span class="math inline">\(Z\)</span>) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Namun, terdapat perbedaan mendasar pada bagian ujung atau “ekor” kurvanya. Distribusi <span class="math inline">\(t\)</span> cenderung lebih datar dan memiliki ekor yang lebih “berat” atau lebih tebal dibandingkan distribusi normal <span class="citation" data-cites="chan2021introduction">(<a href="#ref-chan2021introduction" role="doc-biblioref">Chan 2021b</a>)</span>. Hal ini mencerminkan adanya ketidakpastian yang lebih besar karena penggunaan standar deviasi sampel (<span class="math inline">\(s\)</span>) sebagai estimasi dari standar deviasi populasi (<span class="math inline">\(\sigma\)</span>) yang tidak diketahui <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Secara visual, distribusi <span class="math inline">\(t\)</span> memiliki bentuk yang menyerupai lonceng dan simetris, mirip dengan distribusi normal standar (<span class="math inline">\(Z\)</span>) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Namun, terdapat perbedaan mendasar pada bagian ujung atau “ekor” kurvanya. Distribusi <span class="math inline">\(t\)</span> cenderung lebih datar dan memiliki ekor yang lebih “berat” atau lebih tebal dibandingkan distribusi normal <span class="citation" data-cites="chan2021introduction">(<a href="#ref-chan2021introduction" role="doc-biblioref">Chan, 2021b</a>)</span>. Hal ini mencerminkan adanya ketidakpastian yang lebih besar karena penggunaan standar deviasi sampel (<span class="math inline">\(s\)</span>) sebagai estimasi dari standar deviasi populasi (<span class="math inline">\(\sigma\)</span>) yang tidak diketahui <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p>
 </section>
 <section id="peran-derajat-bebas-degrees-of-freedom" class="level4" data-number="5.5.3.2">
 <h4 data-number="5.5.3.2" class="anchored" data-anchor-id="peran-derajat-bebas-degrees-of-freedom"><span class="header-section-number">5.5.3.2</span> Peran Derajat Bebas (Degrees of Freedom)</h4>
-<p>Bentuk spesifik dari kurva distribusi <span class="math inline">\(t\)</span> sangat bergantung pada konsep yang disebut derajat bebas (<em>degrees of freedom</em> atau <span class="math inline">\(df\)</span>). Derajat bebas merujuk pada jumlah nilai dalam sebuah distribusi yang bebas bervariasi setelah konstanta tertentu (seperti rata-rata) ditetapkan <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Untuk pengujian rata-rata sampel tunggal, derajat bebas dihitung dengan rumus:</p>
+<p>Bentuk spesifik dari kurva distribusi <span class="math inline">\(t\)</span> sangat bergantung pada konsep yang disebut derajat bebas (<em>degrees of freedom</em> atau <span class="math inline">\(df\)</span>). Derajat bebas merujuk pada jumlah nilai dalam sebuah distribusi yang bebas bervariasi setelah konstanta tertentu (seperti rata-rata) ditetapkan <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Untuk pengujian rata-rata sampel tunggal, derajat bebas dihitung dengan rumus:</p>
 <p><span class="math display">\[df = N - 1\]</span></p>
-<p>Di mana <span class="math inline">\(N\)</span> adalah ukuran sampel <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Semakin besar ukuran sampel (dan otomatis semakin besar derajat bebasnya), distribusi <span class="math inline">\(t\)</span> akan semakin mendekati bentuk distribusi normal standar <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Secara praktis, jika ukuran sampel melebihi 120, kedua distribusi ini dianggap identik <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Di mana <span class="math inline">\(N\)</span> adalah ukuran sampel <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Semakin besar ukuran sampel (dan otomatis semakin besar derajat bebasnya), distribusi <span class="math inline">\(t\)</span> akan semakin mendekati bentuk distribusi normal standar <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Secara praktis, jika ukuran sampel melebihi 120, kedua distribusi ini dianggap identik <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p>
 </section>
 <section id="formulasi-matematis" class="level4" data-number="5.5.3.3">
 <h4 data-number="5.5.3.3" class="anchored" data-anchor-id="formulasi-matematis"><span class="header-section-number">5.5.3.3</span> Formulasi Matematis</h4>
-<p>Dalam pengujian hipotesis, nilai <span class="math inline">\(t\)</span> yang diperoleh (t-obtained) dihitung untuk menentukan apakah perbedaan antara rata-rata sampel dan rata-rata populasi signifikan secara statistik. Persamaannya adalah sebagai berikut <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>:</p>
+<p>Dalam pengujian hipotesis, nilai <span class="math inline">\(t\)</span> yang diperoleh (t-obtained) dihitung untuk menentukan apakah perbedaan antara rata-rata sampel dan rata-rata populasi signifikan secara statistik. Persamaannya adalah sebagai berikut <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>:</p>
 <p><span class="math display">\[
 t = \frac{\bar{X} - \mu}{s / \sqrt{N - 1}}
 \]</span></p>
@@ -1414,7 +1419,7 @@ t = \frac{\bar{X} - \mu}{s / \sqrt{N - 1}}
 <li><span class="math inline">\(\bar{X}\)</span> adalah rata-rata sampel.</li>
 <li><span class="math inline">\(\mu\)</span> adalah rata-rata populasi yang dihipotesiskan.</li>
 <li><span class="math inline">\(s\)</span> adalah standar deviasi sampel.</li>
-<li><span class="math inline">\(N - 1\)</span> digunakan sebagai koreksi bias pada sampel kecil <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</li>
+<li><span class="math inline">\(N - 1\)</span> digunakan sebagai koreksi bias pada sampel kecil <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</li>
 </ul>
 </section>
 </section>
@@ -1758,41 +1763,8 @@ Gambar&nbsp;5.14: Distribusi Statistik (200 Rata-rata)
 </div>
 <div class="callout-body-container callout-body">
 <p>Mari kita buktikan CLT dengan melakukan simulasi pengambilan sampel berulang. Katakanlah kita memiliki <strong>428 mahasiswa</strong> sebagai populasi. Kita akan mengambil 1000 kali sampel berukuran 50 orang, lalu menghitung rata-ratanya dan memplot histogramnya.</p>
-<p>Berikut adalah baris perintah untuk melakukan simulasi tersebut dalam R. Dataset yang digunakan dapat diakses pada <a href="'https://github.com/abdulmubdibindar/buku-ajar-stp/blob/main/datasets/DataUtama_mhsITERA.csv'">tautan ini</a>.</p>
+<p>Simulasi tersebut dilakukan di R menggunakan dataset yang dapat diakses pada <a href="https://github.com/pwk-itera/buku-ajar-stp/blob/main/datasets/DataUtama_mhsITERA.csv">tautan ini</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gridExtra)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup Ulang Populasi Besar (N=428) untuk CLT</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>data_itera <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datasets/DataUtama_mhsITERA.csv"</span>, <span class="at">sep =</span> <span class="st">";"</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>data_populasi <span class="ot">&lt;-</span> data_itera <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">jarak =</span> jarak.km) <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(jarak))</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Hitung parameter populasi</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(data_populasi<span class="sc">$</span>jarak)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">nrow</span>(data_populasi)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Distribusi Populasi (Data Asli)</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(data_populasi, <span class="fu">aes</span>(<span class="at">x =</span> jarak)) <span class="sc">+</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"gray"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> mu, <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste0</span>(<span class="st">"Distribusi Populasi (N="</span>, N, <span class="st">")"</span>), <span class="at">x =</span> <span class="st">"Jarak (km)"</span>) <span class="sc">+</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Distribusi Statistik Sampel (Rata-rata dari 50 sampel yang diambil 1000 kali)  --&gt; SIMULASI</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">999</span>)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>means_1000 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(data_populasi<span class="sc">$</span>jarak, <span class="dv">50</span>)))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>df_means <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">means =</span> means_1000)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_means, <span class="fu">aes</span>(<span class="at">x =</span> means)) <span class="sc">+</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(means_1000), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribusi Sampling (n=50, 1000x)"</span>, <span class="at">x =</span> <span class="st">"Rata-rata Sampel"</span>) <span class="sc">+</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-05-inferensia-2-clt-studi-kasus-simulasi" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1867,7 +1839,7 @@ Gambar&nbsp;5.16: Perbandingan Distribusi Statistik dengan Ukuran Sampel Berbeda
 </section>
 <section id="menghitung-peluang-kemunculan-nilai-tertentu-dari-distribusi-statistik-yang-berbentuk-normal." class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="menghitung-peluang-kemunculan-nilai-tertentu-dari-distribusi-statistik-yang-berbentuk-normal."><span class="header-section-number">5.7</span> Menghitung Peluang Kemunculan Nilai Tertentu dari Distribusi Statistik yang Berbentuk Normal.</h2>
-<p>Pada subbab <a href="#sec-bab-5-distribusi-normal" class="quarto-xref"><span>Bagian 5.5.2</span></a>, kita telah belajar bahwa distribusi normal mempunyai aturan empiris atau aturan 68-95-99. Aturan ini berbicara tentang besar area di bawah kurva yang tetap berdasarkan jarak standar deviasi (SD) dari rata-rata <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>:</p>
+<p>Pada subbab <a href="#sec-bab-5-distribusi-normal" class="quarto-xref"><span>Bagian 5.5.2</span></a>, kita telah belajar bahwa distribusi normal mempunyai aturan empiris atau aturan 68-95-99. Aturan ini berbicara tentang besar area di bawah kurva yang tetap berdasarkan jarak standar deviasi (SD) dari rata-rata <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>:</p>
 <ul>
 <li><span class="math inline">\(\pm\)</span> 1 SD mencakup sekitar 68,26% dari total kasus.</li>
 <li><span class="math inline">\(\pm\)</span> 2 SD mencakup sekitar 95,44% dari total kasus.</li>
@@ -2097,7 +2069,7 @@ Z &amp;= \frac{\bar{x} - \mu}{SE} \\
 <div id="fig-distribusi-normal-area-bc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-distribusi-normal-area-bc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/distribusi-normal-area-bc.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+<img src="images/distribusi-normal-area-bc.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distribusi-normal-area-bc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Gambar&nbsp;5.17: Ilustrasi area b (kiri) dan c (kanan) pada distribusi normal. Area b dan c masing-masing melambangkan probabilitas nilai-nilai yang berada di luar rentang nilai yang diamati.
@@ -2237,33 +2209,33 @@ x &amp;= 50.000 + (1,64 \cdot 10.000) \\
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-chan2021introduction" class="csl-entry" role="listitem">
-Chan, Stanley H. 2021b. <em>Introduction to Probability for Data Science</em>. Michigan Publishing. <a href="https://probability4datascience.com/">https://probability4datascience.com/</a>.
+Chan, S. H. (2021b). <em>Introduction to Probability for Data Science</em>. Michigan Publishing. <a href="https://probability4datascience.com/">https://probability4datascience.com/</a>
 </div>
 <div id="ref-Chan-IntroProb" class="csl-entry" role="listitem">
-Chan, Stanley H. 2021a. <em>Introduction to Probability for Data Science</em>. Michigan Publishing.
+Chan, S. H. (2021a). <em>Introduction to Probability for Data Science</em>. Michigan Publishing.
 </div>
 <div id="ref-devaus2014surveys" class="csl-entry" role="listitem">
-<span class="nocase">de Vaus, D.</span> 2014. <em>Surveys in Social Research</em>. 6th Edition. Routledge.
+<span class="nocase">de Vaus, D.</span> (2014). <em>Surveys in Social Research</em> (6th Edition). Routledge.
 </div>
 <div id="ref-ewing2020basic" class="csl-entry" role="listitem">
-Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+Ewing, R. H., &amp; Park, K. (2020). <em>Basic quantitative research methods for urban planners</em>. Routledge.
 </div>
 <div id="ref-Hair-Multivariate" class="csl-entry" role="listitem">
-Hair, J. F., W. C. Black, B. J. Babin, dan R. E. Anderson. 2013. <em>Multivariate Data Analysis</em>. 7th Edition. Pearson Education Limited.
+Hair, J. F., Black, W. C., Babin, B. J., &amp; Anderson, R. E. (2013). <em>Multivariate Data Analysis</em> (7th Edition). Pearson Education Limited.
 </div>
 <div id="ref-healey2021statistics" class="csl-entry" role="listitem">
-Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+Healey, J. F. (2021). <em>Statistics: a tool for social research and data analysis</em> (Eleventh edition). Cengage.
 </div>
 <div id="ref-saunders2023" class="csl-entry" role="listitem">
-Saunders, M. N. K., P. Lewis, dan A. Thornhill. 2023. <em>Research methods for business students</em>. 9th Edition. Pearson.
+Saunders, M. N. K., Lewis, P., &amp; Thornhill, A. (2023). <em>Research methods for business students</em> (9th Edition). Pearson.
 </div>
 <div id="ref-ModernStatR-Home" class="csl-entry" role="listitem">
-Thulin, Måns. 2021. <em>Modern Statistics with R: From wrangling and exploring data to inference and predictive modelling</em>. Eos Chasma Press. <a href="http://www.modernstatisticswithr.com">http://www.modernstatisticswithr.com</a>.
+Thulin, M. (2021). <em>Modern Statistics with R: From wrangling and exploring data to inference and predictive modelling</em>. Eos Chasma Press. <a href="http://www.modernstatisticswithr.com">http://www.modernstatisticswithr.com</a>
 </div>
 <div id="ref-tjokropandojo2021pengantar" class="csl-entry" role="listitem">
-Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
+Tjokropandojo, D. S., Maryati, S., &amp; Faoziyah, U. (2021). <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
 </div>
 </div>
 </section>
@@ -2738,14 +2710,14 @@ Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode An
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/05-pengantar-inferensial.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

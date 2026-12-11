@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -311,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-uji-hipotesis-satu-populasi.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./07-uji-hipotesis-satu-populasi.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -327,8 +328,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -352,102 +354,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -456,13 +496,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -509,13 +549,13 @@ window.Quarto = {
   <li><a href="#toc-buku-latihan-uji-hipotesis-satu-populasi-1" id="toc-toc-buku-latihan-uji-hipotesis-satu-populasi-1" class="nav-link" data-scroll-target="#toc-buku-latihan-uji-hipotesis-satu-populasi-1">Soal Latihan 7.1</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/07-uji-hipotesis-satu-populasi.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./07-uji-hipotesis-satu-populasi.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-bab-7-uji-hipotesis-satu-populasi" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></h1>
 </div>
@@ -554,7 +594,7 @@ window.Quarto = {
 </section>
 <section id="sec-konsep-dasar-uji-hipotesis-1samp" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="sec-konsep-dasar-uji-hipotesis-1samp"><span class="header-section-number">7.1</span> Konsep Dasar Uji Hipotesis Parameter</h2>
-<p>Analisis statistika inferensial dengan uji hipotesis parameter digunakan untuk <strong>memperkirakan nilai dari parameter</strong> melalui <strong>pengujian hipotesis nilai sebuah parameter</strong> berdasarkan informasi yang diperoleh dari sampel, atau seperti yang telah kita pelajari, disebut <strong>statistik</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Hipotesis sendiri dapat dipahami sebagai <strong>dugaan awal mengenai suatu kondisi, nilai, atau keadaan parameter</strong>. Dalam metode ilmiah, hipotesis berasal dari teori, penelitian sebelumnya, atau klaim tertentu yang ingin diuji <span class="citation" data-cites="ewing2020basic healey2021statistics">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Analisis statistika inferensial dengan uji hipotesis parameter digunakan untuk <strong>memperkirakan nilai dari parameter</strong> melalui <strong>pengujian hipotesis nilai sebuah parameter</strong> berdasarkan informasi yang diperoleh dari sampel, atau seperti yang telah kita pelajari, disebut <strong>statistik</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Hipotesis sendiri dapat dipahami sebagai <strong>dugaan awal mengenai suatu kondisi, nilai, atau keadaan parameter</strong>. Dalam metode ilmiah, hipotesis berasal dari teori, penelitian sebelumnya, atau klaim tertentu yang ingin diuji <span class="citation" data-cites="ewing2020basic healey2021statistics">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p>
 <p>Melalui pengujian hipotesis, inferensi dilakukan dengan menarik kesimpulan terhadap hasil pengujian hipotesis kita berdasarkan statistik yang kita peroleh (<a href="#fig-ilustrasi-hipotesis" class="quarto-xref">Gambar&nbsp;<span>7.1</span></a>). Secara sederhana, analisis diawali dengan pertanyaan: “Apakah nilai parameter <span class="math inline">\(\mu = b\)</span>?”. Bentuk pertanyaan ini bisa kita ubah juga menjadi bentuk pernyataan, atau <strong>hipotesis</strong>, yakni “nilai parameter kita <span class="math inline">\(b\)</span> (<span class="math inline">\(\mu = b\)</span>).” Kesimpulan yang kita akan ambil nanti hanya ada di antara dua pilihan: <strong>menerima</strong> atau <strong>menolak</strong> hipotesis tersebut.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -636,7 +676,7 @@ Gambar&nbsp;7.1: Ilustrasi Alur Hubungan Parameter, Sampel, dan Inferensinya
 <section id="sec-konsep-hipotesis-kosong" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="sec-konsep-hipotesis-kosong"><span class="header-section-number">7.4.1</span> Hipotesis Kosong</h3>
 <p>Hipotesis kosong <em>(null hypothesis)</em> muncul dari prinsip ilmiah bahwa <strong>pengetahuan harus dapat dibuktikan oleh data</strong>. Konsekuensinya, peneliti tidak bisa langsung membenarkan suatu klaim atau fenomena baru secara sepihak sebelum memiliki bukti empiris (data). Oleh karena itu, prosedur yang paling logis adalah menetapkan hipotesis kosong sebagai pijakan awal; yakni sebuah kerangka netral (<em>status quo</em>) yang berasumsi bahwa dugaan baru tersebut belum terbukti dan kondisi yang ada diasumsikan tidak mengalami perubahan dari standar umumnya.</p>
-<p>Di sinilah statistik hasil pengumpulan data memainkan perannya: ia tidak digunakan untuk menyusun pernyataan hipotesis kosong itu sendiri, melainkan didatangkan belakangan sebagai <strong>alat bukti</strong> untuk menguji apakah <em>status quo</em> tersebut masih layak dipertahankan atau justru sangat lemah sehingga harus ditolak <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Di sinilah statistik hasil pengumpulan data memainkan perannya: ia tidak digunakan untuk menyusun pernyataan hipotesis kosong itu sendiri, melainkan didatangkan belakangan sebagai <strong>alat bukti</strong> untuk menguji apakah <em>status quo</em> tersebut masih layak dipertahankan atau justru sangat lemah sehingga harus ditolak <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p>
 <p>Dalam pengertian matematis, hipotesis kosong yang merupakan kondisi netral atau status quo ini dinyatakan dengan menggunakan simbol persamaan (<span class="math inline">\(=\)</span>). Oleh karena itu, penulisan hipotesis kosong selalu menggunakan simbol persamaan, misalnya <span class="math inline">\(\mu = \mu_0\)</span> atau <span class="math inline">\(P = P_0\)</span>. Secara umum, penulisan hipotesis nol adalah:</p>
 <p><span id="eq-bentuk-umum-h0"><span class="math display">\[
 H_0 : \text{parameter} = \text{nilai dugaan}
@@ -676,9 +716,9 @@ H_0 : \text{parameter} = \text{nilai dugaan}
 </section>
 <section id="sec-konsep-hipotesis-alternatif" class="level3" data-number="7.4.2">
 <h3 data-number="7.4.2" class="anchored" data-anchor-id="sec-konsep-hipotesis-alternatif"><span class="header-section-number">7.4.2</span> Hipotesis Alternatif</h3>
-<p>Sementara itu, hipotesis alternatif (<em>alternative hypothesis</em> <span class="math inline">\(H_1\)</span>) adalah <strong>klaim kita terhadap keadaan netral atau standar yang diasumsikan dalam hipotesis kosong</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Jika hipotesis kosong mewakili <em>status quo</em> bahwa “tidak ada yang terjadi”, klaim dalam hipotesis alternatif justru menantang hal tersebut dengan menyatakan bahwa “ada sesuatu yang berubah atau berdampak” sehingga perlu dibuktikan. Dengan kata lain, hipotesis alternatif menyatakan adanya <strong>perbedaan</strong> yang ingin dibuktikan peneliti.</p>
+<p>Sementara itu, hipotesis alternatif (<em>alternative hypothesis</em> <span class="math inline">\(H_1\)</span>) adalah <strong>klaim kita terhadap keadaan netral atau standar yang diasumsikan dalam hipotesis kosong</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Jika hipotesis kosong mewakili <em>status quo</em> bahwa “tidak ada yang terjadi”, klaim dalam hipotesis alternatif justru menantang hal tersebut dengan menyatakan bahwa “ada sesuatu yang berubah atau berdampak” sehingga perlu dibuktikan. Dengan kata lain, hipotesis alternatif menyatakan adanya <strong>perbedaan</strong> yang ingin dibuktikan peneliti.</p>
 <p>Hipotesis alternatif ini dapat berbentuk <strong>tidak berarah</strong>, misalnya hanya menyatakan “ada perbedaan” tanpa menyebutkan ke arah mana perbedaannya, atau <strong>berarah</strong>, yaitu menyatakan secara spesifik bahwa suatu kondisi “lebih besar”, “lebih kecil”, atau “lebih tinggi” dibandingkan standar yang ada.</p>
-<p>Secara rinci ragam bentuk hipotesis alternatif ini adalah sebagai berikut <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>:</p>
+<p>Secara rinci ragam bentuk hipotesis alternatif ini adalah sebagai berikut <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk., 2021</a>)</span>:</p>
 <ol type="1">
 <li>Kasus <strong>“tidak sama dengan” (<span class="math inline">\(\neq\)</span>)</strong> digunakan ketika dugaan hanya menyatakan “ada perbedaan”, tanpa menyebutkan lebih besar atau lebih kecil.</li>
 <li>Kasus <strong>“lebih dari” (<span class="math inline">\(&gt;\)</span>)</strong> digunakan ketika dugaan menyatakan bahwa parameter populasi lebih besar daripada nilai dugaan.</li>
@@ -783,8 +823,8 @@ H_1: \mu &gt; 80
 <p>Penentuan hasil pengujian hipotesis dilakukan dengan menggabungkan tiga besaran penting: <strong>titik kritis</strong>, <strong>wilayah kritis</strong> dan <strong>nilai <em>p</em> (<em>p-value</em>)</strong>. Seluruhnya didasarkan pada konsep perhitungan probabilitas pada distribusi statistik sebagaimana yang dijelaskan pada subbab <a href="05-pengantar-inferensial.html#sec-probabilitas-nilai-di-distribusi-statistik" class="quarto-xref"><span>Bagian 5.7.3</span></a>.</p>
 <section id="sec-titik-kritis-wilayah-kritis" class="level4" data-number="7.5.0.1">
 <h4 data-number="7.5.0.1" class="anchored" data-anchor-id="sec-titik-kritis-wilayah-kritis"><span class="header-section-number">7.5.0.1</span> Titik Kritis dan Wilayah Kritis</h4>
-<p>Sesuai konsep distribusi statistik normal, titik kritis (<em>critical value</em>) sebenarnya adalah nilai <span class="math inline">\(Z\)</span> pada distribusi statistik yang <strong>menandai batas awal dari wilayah kritis</strong> (<em>critical region</em>), sehingga disebut juga nilai <span class="math inline">\(Z_{kritis}\)</span> atau <span class="math inline">\(Z_{critical}\)</span>/<span class="math inline">\(Z_{crit}\)</span>. Wilayah kritis adalah <strong>wilayah penolakan <span class="math inline">\(H_0\)</span></strong> karena wilayah ini mencakup nilai statistik yang dianggap “tidak mungkin” ditemukan jika kita gagal menolak <span class="math inline">\(H_0\)</span> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Praktisnya, titik kritis menjadi pemisah kedua area untuk menentukan apakah <span class="math inline">\(H_0\)</span> ditolak atau gagal ditolak.</p>
-<p>Wilayah kritis ditentukan oleh dua hal: <strong>tingkat signifikansi (<span class="math inline">\(\alpha\)</span>)</strong> dan <strong>bentuk hipotesis alternatif</strong>. Secara grafis, wilayah kritis sebenarnya adalah wilayah (c) pada <a href="05-pengantar-inferensial.html#fig-distribusi-normal-area-bc" class="quarto-xref">Gambar&nbsp;<span>5.17</span></a>. Penentuan titik kritisnya dilakukan dengan memanfaatkan tabel distribusi, yaitu Tabel Z atau Tabel Distribusi Normal, seperti yang sudah dipelajari di <a href="05-pengantar-inferensial.html#sec-untuk-z-kritis" class="quarto-xref"><span>Bagian 5.7.4</span></a> untuk ukuran sampel besar, dan Tabel Distribusi t untuk ukuran sampel kecil. Untuk saat ini, dapat kita sepakati bahwa ukuran sampel besar adalah jumlah sampel lebih dari 100, sedangkan sampel dengan jumlah 100 atau kurang digolongkan sebagai sampel kecil <span class="citation" data-cites="devaus2014surveys kachigan1986statistical">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>; <a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Sesuai konsep distribusi statistik normal, titik kritis (<em>critical value</em>) sebenarnya adalah nilai <span class="math inline">\(Z\)</span> pada distribusi statistik yang <strong>menandai batas awal dari wilayah kritis</strong> (<em>critical region</em>), sehingga disebut juga nilai <span class="math inline">\(Z_{kritis}\)</span> atau <span class="math inline">\(Z_{critical}\)</span>/<span class="math inline">\(Z_{crit}\)</span>. Wilayah kritis adalah <strong>wilayah penolakan <span class="math inline">\(H_0\)</span></strong> karena wilayah ini mencakup nilai statistik yang dianggap “tidak mungkin” ditemukan jika kita gagal menolak <span class="math inline">\(H_0\)</span> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Praktisnya, titik kritis menjadi pemisah kedua area untuk menentukan apakah <span class="math inline">\(H_0\)</span> ditolak atau gagal ditolak.</p>
+<p>Wilayah kritis ditentukan oleh dua hal: <strong>tingkat signifikansi (<span class="math inline">\(\alpha\)</span>)</strong> dan <strong>bentuk hipotesis alternatif</strong>. Secara grafis, wilayah kritis sebenarnya adalah wilayah (c) pada <a href="05-pengantar-inferensial.html#fig-distribusi-normal-area-bc" class="quarto-xref">Gambar&nbsp;<span>5.17</span></a>. Penentuan titik kritisnya dilakukan dengan memanfaatkan tabel distribusi, yaitu Tabel Z atau Tabel Distribusi Normal, seperti yang sudah dipelajari di <a href="05-pengantar-inferensial.html#sec-untuk-z-kritis" class="quarto-xref"><span>Bagian 5.7.4</span></a> untuk ukuran sampel besar, dan Tabel Distribusi t untuk ukuran sampel kecil. Untuk saat ini, dapat kita sepakati bahwa ukuran sampel besar adalah jumlah sampel lebih dari 100, sedangkan sampel dengan jumlah 100 atau kurang digolongkan sebagai sampel kecil <span class="citation" data-cites="devaus2014surveys kachigan1986statistical">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>; <a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan, 1986</a>)</span>.</p>
 <p>Seperti yang telah dijelaskan, untuk menentukan wilayah kritis kita harus memperhatikan juga <strong>bentuk hipotesis alternatif yang telah dirumuskan</strong>. Inilah yang dimaksud pada subbab <a href="#sec-pentingnya-menentukan-bentuk-h1" class="quarto-xref"><span>Bagian 7.4.3</span></a>:</p>
 <ol type="a">
 <li><p><strong>Kasus tidak sama dengan (<em>two tailed</em>)</strong><br>
@@ -1151,21 +1191,21 @@ Gambar&nbsp;7.8: Perbandingan Nilai Statistik Uji dan Titik Kritis (Kasus Propor
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-devaus2014surveys" class="csl-entry" role="listitem">
-<span class="nocase">de Vaus, D.</span> 2014. <em>Surveys in Social Research</em>. 6th Edition. Routledge.
+<span class="nocase">de Vaus, D.</span> (2014). <em>Surveys in Social Research</em> (6th Edition). Routledge.
 </div>
 <div id="ref-ewing2020basic" class="csl-entry" role="listitem">
-Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+Ewing, R. H., &amp; Park, K. (2020). <em>Basic quantitative research methods for urban planners</em>. Routledge.
 </div>
 <div id="ref-healey2021statistics" class="csl-entry" role="listitem">
-Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+Healey, J. F. (2021). <em>Statistics: a tool for social research and data analysis</em> (Eleventh edition). Cengage.
 </div>
 <div id="ref-kachigan1986statistical" class="csl-entry" role="listitem">
-Kachigan, S. K. 1986. <em>Statistical Analysis, An Interdisciplinary Introduction to Univariate &amp; Multivariate Methods</em>. Radius Press.
+Kachigan, S. K. (1986). <em>Statistical Analysis, An Interdisciplinary Introduction to Univariate &amp; Multivariate Methods</em>. Radius Press.
 </div>
 <div id="ref-tjokropandojo2021pengantar" class="csl-entry" role="listitem">
-Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
+Tjokropandojo, D. S., Maryati, S., &amp; Faoziyah, U. (2021). <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
 </div>
 </div>
 </section>
@@ -1640,14 +1680,14 @@ Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode An
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/07-uji-hipotesis-satu-populasi.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

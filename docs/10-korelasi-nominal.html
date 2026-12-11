@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -315,7 +316,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -331,8 +332,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -356,102 +358,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -460,13 +500,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -514,13 +554,13 @@ window.Quarto = {
   <li><a href="#toc-buku-latihan-korelasi-nominal-1" id="toc-toc-buku-latihan-korelasi-nominal-1" class="nav-link" data-scroll-target="#toc-buku-latihan-korelasi-nominal-1">Soal Latihan 10.1</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/10-korelasi-nominal.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></h1>
 </div>
@@ -618,7 +658,7 @@ Tabel&nbsp;10.1: Contoh Analisis Univariat pada Bab-Bab Sebelumnya
 <p>Ketika kita menganalisis dua variabel secara bersamaan, kita akan berfokus pada <strong>hubungan atau asosiasi</strong> antar kedua variabel tersebut. Kita akan mempelajari mengidentifikasi hubungan/asosiasi pada sepasang variabel dan apa saja bentuk hubungan/asosiasi tersebut.</p>
 <section id="mengidentifikasi-asosiasi-sepasang-variabel-secara-empiris" class="level3" data-number="10.2.1">
 <h3 data-number="10.2.1" class="anchored" data-anchor-id="mengidentifikasi-asosiasi-sepasang-variabel-secara-empiris"><span class="header-section-number">10.2.1</span> Mengidentifikasi Asosiasi Sepasang Variabel Secara Empiris</h3>
-<p>Bagaimana mengidentifikasi adanya hubungan/asosiasi pada sepasang variabel? Kita bisa memperhatikan tiga karakteristik hubungan berikut: <strong>kekuatan</strong>, <strong>arah</strong>, dan <strong>pola</strong> hubungan. Ketiga karakteristik ini, lagi-lagi, <strong>erat kaitannya dengan tingkat pengukuran variabel</strong>. Mari kita simak ulasan berikut mengenai masing-masing karakteristik <strong>secara empiris</strong> (tampak secara langsung) <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>)</span>.</p>
+<p>Bagaimana mengidentifikasi adanya hubungan/asosiasi pada sepasang variabel? Kita bisa memperhatikan tiga karakteristik hubungan berikut: <strong>kekuatan</strong>, <strong>arah</strong>, dan <strong>pola</strong> hubungan. Ketiga karakteristik ini, lagi-lagi, <strong>erat kaitannya dengan tingkat pengukuran variabel</strong>. Mari kita simak ulasan berikut mengenai masing-masing karakteristik <strong>secara empiris</strong> (tampak secara langsung) <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>)</span>.</p>
 <section id="kekuatan-hubungan" class="level4" data-number="10.2.1.1">
 <h4 data-number="10.2.1.1" class="anchored" data-anchor-id="kekuatan-hubungan"><span class="header-section-number">10.2.1.1</span> Kekuatan Hubungan</h4>
 <p>Kekuatan hubungan mengacu pada seberapa besar <strong>besarnya perbedaan</strong> yang teramati pada distribusi nilai variabel kedua ketika kita membandingkan nilai variabel pertama. Semakin besar perbedaan tersebut, semakin kuat hubungan antar kedua variabel. Sebaliknya, semakin kecil perbedaan tersebut, semakin lemah hubungan antar kedua variabel.</p>
@@ -1096,7 +1136,7 @@ Tabel&nbsp;10.8: Dataset Beda Tingkat Pengukuran (Transformasi)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Sebagai ilustrasi klasik nan menggelitik tentang perbedaan antara korelasi dan kausalitas, mari kita telaah sebuah temuan populer yang dipublikasikan oleh Dr.&nbsp;Franz Messerli pada tahun 2012 <span class="citation" data-cites="messerli2012chocolate">(<a href="#ref-messerli2012chocolate" role="doc-biblioref">Messerli 2012</a>)</span>. Melalui observasinya, beliau menganalisis data statistik penduduk dari puluhan negara dan memplot korelasi antara <em>rata-rata konsumsi cokelat per kapita</em> (kg/tahun) dengan <em>jumlah peraih hadiah Nobel per 10 juta penduduk</em>.</p>
+<p>Sebagai ilustrasi klasik nan menggelitik tentang perbedaan antara korelasi dan kausalitas, mari kita telaah sebuah temuan populer yang dipublikasikan oleh Dr.&nbsp;Franz Messerli pada tahun 2012 <span class="citation" data-cites="messerli2012chocolate">(<a href="#ref-messerli2012chocolate" role="doc-biblioref">Messerli, 2012</a>)</span>. Melalui observasinya, beliau menganalisis data statistik penduduk dari puluhan negara dan memplot korelasi antara <em>rata-rata konsumsi cokelat per kapita</em> (kg/tahun) dengan <em>jumlah peraih hadiah Nobel per 10 juta penduduk</em>.</p>
 <p>Hasil <em>scatterplot</em>-nya secara mengejutkan menunjukkan bahwa terdapat <strong>korelasi linear positif yang sangat kuat</strong> (sangat signifikan) antara angka konsumsi cokelat sebuah negara dengan proporsi pemenang Nobel dari negara tersebut (<a href="#fig-scatterplot-cokelat-nobel" class="quarto-xref">Gambar&nbsp;<span>10.3</span></a>). Semakin tinggi tingkat konsumsi batangan cokelat penduduk negaranya, diiringi pula dengan melesatnya jumlah peraih penghargaan Nobel (di posisi teratas diduduki oleh negara Swiss dan Swedia).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1125,7 +1165,7 @@ Gambar&nbsp;10.3: Scatterplot Konsumsi Cokelat dan Peraih Nobel. Sumber: data.eu
 <p>Koefisien yang termasuk ke dalam kategori berbasis chi-kuadrat yang akan kita bahas di antaranya adalah <strong>koefisien <em>phi</em></strong> (<span class="math inline">\(\phi\)</span>), <strong>koefisien <em>Cramer’s V</em></strong> (V), dan <strong>koefisien <em>contingency</em></strong> (C). Sementara itu, koefisien yang termasuk ke dalam kategori berbasis galat (<em>error</em>) adalah <strong>koefisien <em>Lambda</em></strong> (<span class="math inline">\(\lambda\)</span>).</p>
 <section id="koefisien-korelasi-variabel-nominal-berbasis-chi-kuadrat-chi2" class="level3" data-number="10.3.1">
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="koefisien-korelasi-variabel-nominal-berbasis-chi-kuadrat-chi2"><span class="header-section-number">10.3.1</span> Koefisien Korelasi Variabel Nominal Berbasis Chi-Kuadrat (<span class="math inline">\(\chi^2\)</span>)</h3>
-<p>Chi-kuadrat (<em>chi-square</em>, dibaca “kai-square”) sebenarnya adalah adalah salah satu teknik statistik yang biasa digunakan untuk menganalisis hubungan antara dua variabel <strong>kategoris</strong> dengan menguji apakah perbedaan yang diamati dalam distribusi frekuensi suatu sampel dapat dijelaskan hanya oleh peluang acak (<em>random chance</em>), atau justru mencerminkan perbedaan yang nyata (<em>genuine differences</em>) dalam populasi <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Chi-kuadrat (<em>chi-square</em>, dibaca “kai-square”) sebenarnya adalah adalah salah satu teknik statistik yang biasa digunakan untuk menganalisis hubungan antara dua variabel <strong>kategoris</strong> dengan menguji apakah perbedaan yang diamati dalam distribusi frekuensi suatu sampel dapat dijelaskan hanya oleh peluang acak (<em>random chance</em>), atau justru mencerminkan perbedaan yang nyata (<em>genuine differences</em>) dalam populasi <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p>
 <p>Karena digunakan untuk dua variabel kategoris, Uji <em>Chi-square</em> menggunakan <strong>tabel silang</strong>, yakni tabel yang menampilkan frekuensi objek berdasarkan dua variabel. Dalam tabel silang, berbeda dengan tabel data terstruktur, <strong>baris bukan lagi objek dan kolom bukan lagi variabel</strong>. Baik baris maupun kolom <strong>memuat kategori nilai dari seluruh variabel</strong> yang dianalisis.</p>
 <p>Jumlah kategori dari variabel pertama akan menjadi <strong>jumlah baris</strong>, sementara jumlah kategori dari variabel kedua akan menjadi <strong>jumlah kolom</strong>. Dari situlah kita menyebutkan ukuran tabel silang sebagai <strong>“tabel silang <span class="math inline">\(b \times k\)</span>”</strong>, dengan <span class="math inline">\(b\)</span> adalah jumlah baris dan <span class="math inline">\(k\)</span> adalah jumlah kolom. Sebagai contoh, jika variabel pertama memiliki 3 kategori dan variabel kedua memiliki 4 kategori, maka tabel silangnya berukuran <span class="math inline">\(3 \times 4\)</span>.</p>
 <p>Sel-sel tabel akan memuat rangkuman <strong>nilai frekuensi yang diamati</strong> (<a href="#tbl-contoh-tabel-silang" class="quarto-xref">Tabel&nbsp;<span>10.9</span></a>). Dari tabel silang ini, tujuan kita adalah menganalisis <strong>frekuensi teramati</strong> (<em>observed frequency</em>) dan <strong>frekuensi yang diharapkan</strong> (<em>expected frequency</em>) untuk uji <em>Chi-square</em>. Perhatikan kasus berikut ini.</p>
@@ -1315,7 +1355,7 @@ Tabel&nbsp;10.12: Koefisien Korelasi Variabel Nominal Berbasis Chi-Kuadrat
 <li><span class="math inline">\(b\)</span> adalah jumlah baris</li>
 <li><span class="math inline">\(k\)</span> adalah jumlah kolom</li>
 </ul>
-<p>Koefisien C cenderung lebih sulit untuk diinterpretasikan dibandingkan Cramer’s V karena nilainya hampir tidak pernah menyentuh nilai maksimum 1, yang dengan kata lain <strong>tidak terstandardisasi</strong>. Oleh karena itu, Cramer’s V lebih sering digunakan dalam penelitian. Kita dapat menggunakan kriteria berikut untuk menginterpretasikan kekuatan hubungan dua variabel nominal <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span> 2014</a>)</span>.</p>
+<p>Koefisien C cenderung lebih sulit untuk diinterpretasikan dibandingkan Cramer’s V karena nilainya hampir tidak pernah menyentuh nilai maksimum 1, yang dengan kata lain <strong>tidak terstandardisasi</strong>. Oleh karena itu, Cramer’s V lebih sering digunakan dalam penelitian. Kita dapat menggunakan kriteria berikut untuk menginterpretasikan kekuatan hubungan dua variabel nominal <span class="citation" data-cites="devaus2014surveys">(<a href="#ref-devaus2014surveys" role="doc-biblioref"><span class="nocase">de Vaus</span>, 2014</a>)</span>.</p>
 <div class="cell">
 <div id="tbl-interpretasi-koefisien-nominal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1737,15 +1777,15 @@ Tipe Tempat Tinggal
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-devaus2014surveys" class="csl-entry" role="listitem">
-<span class="nocase">de Vaus, D.</span> 2014. <em>Surveys in Social Research</em>. 6th Edition. Routledge.
+<span class="nocase">de Vaus, D.</span> (2014). <em>Surveys in Social Research</em> (6th Edition). Routledge.
 </div>
 <div id="ref-ewing2020basic" class="csl-entry" role="listitem">
-Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+Ewing, R. H., &amp; Park, K. (2020). <em>Basic quantitative research methods for urban planners</em>. Routledge.
 </div>
 <div id="ref-messerli2012chocolate" class="csl-entry" role="listitem">
-Messerli, Franz H. 2012. <span>“Chocolate consumption, cognitive function, and Nobel laureates.”</span> <em>New England Journal of Medicine</em> 367 (16): 1562–64.
+Messerli, F. H. (2012). Chocolate consumption, cognitive function, and Nobel laureates. <em>New England Journal of Medicine</em>, <em>367</em>(16), 1562–1564.
 </div>
 </div>
 </section>
@@ -2220,14 +2260,14 @@ Messerli, Franz H. 2012. <span>“Chocolate consumption, cognitive function, and
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/10-korelasi-nominal.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

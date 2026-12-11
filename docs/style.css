@@ -1,37 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Epilogue:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inconsolata:wght@400;600&display=swap");
+
+:root {
+    --buku-aksen: #0f5c6e;
+    --buku-aksen-terang: #e6f2f4;
+    --buku-font-judul: "Epilogue", system-ui, -apple-system, sans-serif;
+    --buku-font-tubuh: "Baskervville", Georgia, "Times New Roman", serif;
+    --buku-font-kode: "Inconsolata", "Consolas", monospace;
+}
+
+body.quarto-dark {
+    --buku-aksen: #6ec4d8;
+    --buku-aksen-terang: #163036;
+}
+
+/* Tipografi umum (gaya r4ds / intro_access_book) */
+body {
+    font-family: var(--buku-font-tubuh);
+    font-size: 1.04rem;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6,
+.sidebar-title,
+.sidebar-section > .sidebar-item-container,
+#TOC .toc-actions,
+.callout-title-container {
+    font-family: var(--buku-font-judul);
+}
+
+h1, h2, h3 {
+    color: var(--buku-aksen);
+    letter-spacing: -0.01em;
+}
+
+code, pre, kbd, samp, .sourceCode {
+    font-family: var(--buku-font-kode);
+}
+
 p {
     text-align: justify;
 }
 
+/* Penanda kode capaian pembelajaran */
 .capaian {
     font-size: 0.85em;
-    background-color: #e3f2fd;
-    /* Biru sangat muda */
-    color: #1565c0;
-    /* Biru tua */
+    background-color: var(--buku-aksen-terang);
+    color: var(--buku-aksen);
     padding: 2px 6px;
     border-radius: 4px;
-    font-family: "Consolas", "Monaco", monospace;
-    border: 1px solid #90caf9;
-    font-weight: 500;
+    font-family: var(--buku-font-kode);
+    border: 1px solid color-mix(in srgb, var(--buku-aksen) 35%, transparent);
+    font-weight: 600;
 }
 
-/* Memaksa figur untuk bisa bersandingan */
+/* Sidebar: sampul buku & tautan bagian */
+.sidebar-cover,
+.quarto-cover-image {
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-item-section .sidebar-item-text.sidebar-link,
+.sidebar-item-section > .sidebar-item-container .menu-text {
+    font-weight: 600;
+}
+
+/* Figur bersandingan */
 .figure {
     display: inline-block;
     vertical-align: top;
     margin: 10px 1%;
-    /* Memberi jarak antar gambar */
 }
 
-/* Memastikan gambar di dalam figur mengikuti lebar yang ditentukan R */
 .figure img {
     width: 100%;
 }
 
-/* Menyesuaikan caption agar tetap di tengah */
 .caption {
     text-align: center;
     font-size: 0.9em;
+}
+
+/* Tabel responsif & dapat digulir horizontal bila lebar */
+main table {
+    font-size: 0.9em !important;
+}
+
+main .cell-output-display,
+main figure.quarto-float-tbl > div,
+main .table-responsive,
+main div:has(> table) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table th {
@@ -39,7 +100,7 @@ table th {
 }
 
 table td {
-    text-align: left !important;
+    text-align: left;
 }
 
 /* ===== Callout buku (callout-buku.lua) ===== */
@@ -49,18 +110,27 @@ section[id^="toc-buku-"] > :is(h2, h3, h4, h5, h6):first-child {
     display: none;
 }
 
-div.callout.buku-capaian { border-left-color: #00a152 !important; }
-div.callout.buku-capaian > .callout-header { background-color: #e8f5e9 !important; }
-div.callout.buku-kasus { border-left-color: #ff8f00 !important; }
-div.callout.buku-kasus > .callout-header { background-color: #fff8e1 !important; }
-div.callout.buku-latihan { border-left-color: #8e24aa !important; }
-div.callout.buku-latihan > .callout-header { background-color: #f3e5f5 !important; }
-div.callout.buku-penting { border-left-color: #d32f2f !important; }
-div.callout.buku-penting > .callout-header { background-color: #ffebee !important; }
-div.callout.buku-catatan { border-left-color: #1e88e5 !important; }
-div.callout.buku-catatan > .callout-header { background-color: #e3f2fd !important; }
+div.callout.buku-capaian { border-left-color: #007d40 !important; }
+div.callout.buku-capaian > .callout-header { background-color: #eef7f1 !important; }
+div.callout.buku-kasus { border-left-color: #b86200 !important; }
+div.callout.buku-kasus > .callout-header { background-color: #fdf6ea !important; }
+div.callout.buku-latihan { border-left-color: #6d1b85 !important; }
+div.callout.buku-latihan > .callout-header { background-color: #f6eef8 !important; }
+div.callout.buku-penting { border-left-color: #b71c1c !important; }
+div.callout.buku-penting > .callout-header { background-color: #fdf0f0 !important; }
+div.callout.buku-catatan { border-left-color: #1565c0 !important; }
+div.callout.buku-catatan > .callout-header { background-color: #eef5fc !important; }
 
-/* Ukuran huruf tabel tidak boleh melebihi teks badan */
-main table {
-    font-size: 0.9em !important;
+body.quarto-dark div.callout.buku-capaian > .callout-header { background-color: #143324 !important; }
+body.quarto-dark div.callout.buku-kasus > .callout-header { background-color: #38250b !important; }
+body.quarto-dark div.callout.buku-latihan > .callout-header { background-color: #2c1336 !important; }
+body.quarto-dark div.callout.buku-penting > .callout-header { background-color: #381414 !important; }
+body.quarto-dark div.callout.buku-catatan > .callout-header { background-color: #122842 !important; }
+
+/* Footer atribusi */
+.nav-footer {
+    font-family: var(--buku-font-judul);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    padding-top: 0.75rem;
 }

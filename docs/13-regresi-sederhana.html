@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -311,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -327,8 +328,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -352,102 +354,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -456,13 +496,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -518,13 +558,13 @@ window.Quarto = {
   <li><a href="#toc-buku-latihan-regresi-sederhana-1" id="toc-toc-buku-latihan-regresi-sederhana-1" class="nav-link" data-scroll-target="#toc-buku-latihan-regresi-sederhana-1">Soal Latihan 13.1</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/13-regresi-sederhana.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-korelasi-nominal.html">Statistika Bivariat</a></li><li class="breadcrumb-item"><a href="./13-regresi-sederhana.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-bab-13-regresi-sederhana" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></h1>
 </div>
@@ -569,7 +609,7 @@ window.Quarto = {
 <section id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="apa-yang-menentukan-sebuah-hubungan-adalah-kausalitas"><span class="header-section-number">13.1</span> Apa yang Menentukan Sebuah Hubungan adalah Kausalitas?</h2>
 <p>Pada subbab <a href="10-korelasi-nominal.html#sec-bentuk-asosiasi-sepasang-variabel" class="quarto-xref"><span>Bagian 10.2.3</span></a> kita sudah membahas dasar dari perbedaan antara korelasi dan kausalitas. Di sana ditekankan bahwa <em>“korelasi belum tentu adalah sebuah kausalitas.”</em> Jadi, apa yang menentukan sebuah hubungan antara dua variabel adalah kausalitas?</p>
-<p>Jawaban dari pertanyaan ini adalah <strong>kondisi prasyarat</strong> yang harus dipenuhi sebuah hubungan agar dapat dikatakan bersifat kausalitas <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Ada empat hal dalam kondisi prasyarat tersebut, yaitu:</p>
+<p>Jawaban dari pertanyaan ini adalah <strong>kondisi prasyarat</strong> yang harus dipenuhi sebuah hubungan agar dapat dikatakan bersifat kausalitas <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>. Ada empat hal dalam kondisi prasyarat tersebut, yaitu:</p>
 <ol type="1">
 <li><strong>Plausibilitas Konseptual</strong> (<em>Conceptual Plausibility</em>). Kondisi ini menyatakan bahwa harus ada teori atau dasar konseptual yang mendukung hubungan antara <strong>variabel yang menjadi penyebab</strong> dan <strong>variabel yang menjadi akibat</strong>. Hubungan tersebut harus <strong>masuk akal secara ilmiah</strong> dan sesuai dengan kerangka teori yang relevan.</li>
 <li><strong>Asosiasi Kuat</strong> (<em>Strong Association</em>). Hubungan pengaruh antarvariabel harus menunjukkan korelasi yang cukup kuat dan signifikan secara statistik. Semakin tinggi korelasi, semakin besar kemungkinan bahwa hubungan tersebut bersifat kausal.</li>
@@ -804,28 +844,28 @@ Gambar&nbsp;13.2: Garis Regresi Linear Sederhana untuk Jarak Taman Kota dan Inde
 <section id="uji-asumsi-klasik" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="uji-asumsi-klasik"><span class="header-section-number">13.5</span> Uji Asumsi Klasik</h2>
 <p>Saat membuat model regresi linear dari data, kita berasumsi bahwa model tersebut mampu mewakili pola hubungan yang sebenarnya dengan akurat. Untuk memastikannya, kita harus melakukan <strong>uji asumsi klasik</strong>. Uji ini merupakan tahapan pemeriksaan statistik guna memastikan bahwa persamaan regresi yang kita peroleh nantinya valid, tidak bias (tidak condong sebelah), dan dapat diandalkan sebagai alat prediksi.</p>
-<p>Apabila seluruh syarat uji ini terpenuhi, barulah model regresi kita aman untuk digunakan menarik kesimpulan. Beberapa referensi utama seperti <span class="citation" data-cites="Hair-Multivariate">Hair dkk. (<a href="#ref-Hair-Multivariate" role="doc-biblioref">2013</a>)</span>, <span class="citation" data-cites="ewing2020basic">Ewing dan Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span>, dan <span class="citation" data-cites="ModernStatR-Home">Thulin (<a href="#ref-ModernStatR-Home" role="doc-biblioref">2021</a>)</span> merangkum kelima asumsi klasik tersebut sebagai berikut:</p>
+<p>Apabila seluruh syarat uji ini terpenuhi, barulah model regresi kita aman untuk digunakan menarik kesimpulan. Beberapa referensi utama seperti <span class="citation" data-cites="Hair-Multivariate">Hair dkk. (<a href="#ref-Hair-Multivariate" role="doc-biblioref">2013</a>)</span>, <span class="citation" data-cites="ewing2020basic">Ewing &amp; Park (<a href="#ref-ewing2020basic" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="healey2021statistics">Healey (<a href="#ref-healey2021statistics" role="doc-biblioref">2021</a>)</span>, dan <span class="citation" data-cites="ModernStatR-Home">Thulin (<a href="#ref-ModernStatR-Home" role="doc-biblioref">2021</a>)</span> merangkum kelima asumsi klasik tersebut sebagai berikut:</p>
 <section id="linearitas" class="level3" data-number="13.5.1">
 <h3 data-number="13.5.1" class="anchored" data-anchor-id="linearitas"><span class="header-section-number">13.5.1</span> Linearitas</h3>
-<p>Asumsi ini mengharuskan bahwa hubungan antara variabel independen (<span class="math inline">\(X\)</span>) dan variabel dependen (<span class="math inline">\(Y\)</span>) berupa sebuah <strong>garis lurus</strong> (bersifat linear) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Apabila pola hubungan di dunia nyata ternyata melengkung tetapi kita bersikeras memaksanya menggunakan bentuk garis lurus, maka model tebakan kita akan meleset jauh dan menghasilkan simpangan kesalahan (galat/eror) yang besar <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Asumsi ini mengharuskan bahwa hubungan antara variabel independen (<span class="math inline">\(X\)</span>) dan variabel dependen (<span class="math inline">\(Y\)</span>) berupa sebuah <strong>garis lurus</strong> (bersifat linear) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Apabila pola hubungan di dunia nyata ternyata melengkung tetapi kita bersikeras memaksanya menggunakan bentuk garis lurus, maka model tebakan kita akan meleset jauh dan menghasilkan simpangan kesalahan (galat/eror) yang besar <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p>
 <p>Terpenuhinya asumsi ini dapat dicek lewat dua cara. Pertama, dengan memeriksa <strong>diagram pencar (<em>scatter plot</em>)</strong> antardata sebelum model dibuat. Kedua, dengan memeriksa bentuk grafik <strong>plot galat terhadap nilai prediksi (<em>Residuals vs Fitted plot</em>)</strong> setelah model dibuat, guna memastikan tidak ada pola melengkung pada diagram.</p>
 </section>
 <section id="normalitas-residual" class="level3" data-number="13.5.2">
 <h3 data-number="13.5.2" class="anchored" data-anchor-id="normalitas-residual"><span class="header-section-number">13.5.2</span> Normalitas Residual</h3>
-<p>Ada kesalahpahaman umum yang menyangka bahwa data mentahlah (<span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span>) yang wajib disyaratkan berdistribusi normal. Kenyataannya, yang benar-benar wajib berdistribusi normal adalah titik-titik <strong>residual</strong> atau galat dari tebakan model kita (<span class="math inline">\(\epsilon\)</span>) <span class="citation" data-cites="Hair-Multivariate healey2021statistics">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Residual ini adalah angka selisih antara nilai <span class="math inline">\(Y\)</span> di data asli dengan nilai tebakan si model. Uji normalitas residual ini sangat krusial agar pengujian hipotesis dan penentuan batas interval kita akurat, terutama apabila kita meneliti menggunakan data sampel yang jumlahnya sedikit <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Ada kesalahpahaman umum yang menyangka bahwa data mentahlah (<span class="math inline">\(X\)</span> dan <span class="math inline">\(Y\)</span>) yang wajib disyaratkan berdistribusi normal. Kenyataannya, yang benar-benar wajib berdistribusi normal adalah titik-titik <strong>residual</strong> atau galat dari tebakan model kita (<span class="math inline">\(\epsilon\)</span>) <span class="citation" data-cites="Hair-Multivariate healey2021statistics">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk., 2013</a>; <a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Residual ini adalah angka selisih antara nilai <span class="math inline">\(Y\)</span> di data asli dengan nilai tebakan si model. Uji normalitas residual ini sangat krusial agar pengujian hipotesis dan penentuan batas interval kita akurat, terutama apabila kita meneliti menggunakan data sampel yang jumlahnya sedikit <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p>
 <p>Pemenuhan asumsi ini sering kali diuji secara rupa visual dengan melihat kemiripan bentuk <strong>Histogram</strong> deretan galatnya dengan lekuk gundukan kurva normal, atau lewat kesejajaran sebaran titiknya melintasi batas diagonal pada <strong><em>Normal Q-Q Plot</em></strong>. Mengingat ukuran sampel kecil rentan mengecoh penilaian mata pembaca, pembuktian angka pasti dan objektif dengan <strong>Uji Shapiro-Wilk</strong> jadi pilihan sarana pembuktian utama yang sangat direkomendasikan karena paling terstandardisasi.</p>
 </section>
 <section id="non-multikolinearitas" class="level3" data-number="13.5.3">
 <h3 data-number="13.5.3" class="anchored" data-anchor-id="non-multikolinearitas"><span class="header-section-number">13.5.3</span> Non-Multikolinearitas</h3>
-<p>Asumsi ini secara eksklusif hanya diperiksa <strong>pada pemodelan analisis regresi linear berganda</strong>, yakni manakala pemodelan kita melibatkan <strong>lebih dari satu variabel independen</strong>. Kondisi multikolinearitas terjadi jika variabel-variabel independen tersebut saling berkorelasi terlampau kuat satu sama lain <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kalau masalah ini dibiarkan, rumus matematika model kita akan kebingungan menghitung jernih seberapa besar sumbangan efek murni dari tiap-tiap variabel independen terhadap variabel dependennya. Akibat buruknya, angka acuan penghitungan standar eror prediksinya kelak membengkak tanpa dasar yang riil <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>.</p>
+<p>Asumsi ini secara eksklusif hanya diperiksa <strong>pada pemodelan analisis regresi linear berganda</strong>, yakni manakala pemodelan kita melibatkan <strong>lebih dari satu variabel independen</strong>. Kondisi multikolinearitas terjadi jika variabel-variabel independen tersebut saling berkorelasi terlampau kuat satu sama lain <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk., 2013</a>)</span>. Kalau masalah ini dibiarkan, rumus matematika model kita akan kebingungan menghitung jernih seberapa besar sumbangan efek murni dari tiap-tiap variabel independen terhadap variabel dependennya. Akibat buruknya, angka acuan penghitungan standar eror prediksinya kelak membengkak tanpa dasar yang riil <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>.</p>
 </section>
 <section id="homoskedastisitas" class="level3" data-number="13.5.4">
 <h3 data-number="13.5.4" class="anchored" data-anchor-id="homoskedastisitas"><span class="header-section-number">13.5.4</span> Homoskedastisitas</h3>
-<p>Syarat homoskedastisitas berarti <strong>besar varians (keragaman sebaran) dari galat model harus senantiasa konstan dan seragam</strong> tanpa memedulikan seberapa besar nilai target prediksinya <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin 2021</a>)</span>. Sebaliknya, jika sebaran galatnya tidak merata—misalnya menyempit di awal namun semakin melebar bebas di akhir mirip seperti bentuk corong—maka kondisi ini dinamakan <strong>heteroskedastisitas</strong> <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Pelanggaran ini berdampak fatal karena dapat menipu nilai uji signifikansi model sehingga kesimpulan tebakannya seolah meyakinkan padahal menyesatkan.</p>
+<p>Syarat homoskedastisitas berarti <strong>besar varians (keragaman sebaran) dari galat model harus senantiasa konstan dan seragam</strong> tanpa memedulikan seberapa besar nilai target prediksinya <span class="citation" data-cites="ModernStatR-Home">(<a href="#ref-ModernStatR-Home" role="doc-biblioref">Thulin, 2021</a>)</span>. Sebaliknya, jika sebaran galatnya tidak merata—misalnya menyempit di awal namun semakin melebar bebas di akhir mirip seperti bentuk corong—maka kondisi ini dinamakan <strong>heteroskedastisitas</strong> <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk., 2013</a>)</span>. Pelanggaran ini berdampak fatal karena dapat menipu nilai uji signifikansi model sehingga kesimpulan tebakannya seolah meyakinkan padahal menyesatkan.</p>
 </section>
 <section id="non-autokorelasi" class="level3" data-number="13.5.5">
 <h3 data-number="13.5.5" class="anchored" data-anchor-id="non-autokorelasi"><span class="header-section-number">13.5.5</span> Non-Autokorelasi</h3>
-<p>Asumsi ini mengharuskan supaya galat prediksi pada suatu subjek pengamatan berdiri sendiri dan tidak saling memengaruhi nilai galat di pengamatan lainnya <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk. 2013</a>)</span>. Kondisi di mana galat saling menular (autokorelasi) umumnya sering terjadi pada <strong>data deret waktu (<em>time series</em>)</strong>, karena sebuah nilai di suatu waktu sangat bergantung erat pada nilainya di masa lalu (seperti angka tingkat inflasi bulanan atau suhu harian) <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing dan Park 2020</a>)</span>. Namun untungnya, bagi riset yang pengumpulan datanya hanya bergantung pada <strong>data silang tempat (<em>cross-section</em>)</strong>—di mana sekelompok banyak data dari subjek berbeda direkam bersamaan secara serentak—peluang pelanggaran autokorelasi ini nyaris mustahil bisa terjadi.</p>
+<p>Asumsi ini mengharuskan supaya galat prediksi pada suatu subjek pengamatan berdiri sendiri dan tidak saling memengaruhi nilai galat di pengamatan lainnya <span class="citation" data-cites="Hair-Multivariate">(<a href="#ref-Hair-Multivariate" role="doc-biblioref">Hair dkk., 2013</a>)</span>. Kondisi di mana galat saling menular (autokorelasi) umumnya sering terjadi pada <strong>data deret waktu (<em>time series</em>)</strong>, karena sebuah nilai di suatu waktu sangat bergantung erat pada nilainya di masa lalu (seperti angka tingkat inflasi bulanan atau suhu harian) <span class="citation" data-cites="ewing2020basic">(<a href="#ref-ewing2020basic" role="doc-biblioref">Ewing &amp; Park, 2020</a>)</span>. Namun untungnya, bagi riset yang pengumpulan datanya hanya bergantung pada <strong>data silang tempat (<em>cross-section</em>)</strong>—di mana sekelompok banyak data dari subjek berbeda direkam bersamaan secara serentak—peluang pelanggaran autokorelasi ini nyaris mustahil bisa terjadi.</p>
 </section>
 <section id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-uji-asumsi-klasik-untuk-hubungan-jarak">Studi Kasus 13.4: Uji Asumsi Klasik untuk Hubungan Jarak Taman dan Kualitas Udara</h3>
@@ -1454,7 +1494,7 @@ Gambar&nbsp;13.5: Diagram Pencar dengan Garis Regresi Linear untuk Jarak Taman K
 <p>Sebagaimana dijelaskan sebelumnya, model regresi merupakan hasil estimasi dari data sampel. Artinya, setiap model regresi yang diperoleh dari data sampel memiliki <strong>indikator-indikator untuk menilai kualitas model tersebut</strong>. Indikator-indikator tersebut antara lain adalah sebagai berikut.</p>
 <section id="estimasi-standar-error-standard-error-estimate" class="level3" data-number="13.7.1">
 <h3 data-number="13.7.1" class="anchored" data-anchor-id="estimasi-standar-error-standard-error-estimate"><span class="header-section-number">13.7.1</span> Estimasi Standar <em>Error</em> (<em>Standard Error Estimate</em>)</h3>
-<p>Estimasi standar <em>error</em> adalah <strong>ukuran akurasi prediksi model</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Ukuran ini merupakan standardisasi selisih antara nilai <span class="math inline">\(Y\)</span> dari data empiris dengan nilai <span class="math inline">\(\hat{Y}\)</span> dari model regresi (komponen <em>error</em> atau galat itu sendiri). Secara matematis, estimasi standar <em>error</em> dirumuskan sebagai berikut.</p>
+<p>Estimasi standar <em>error</em> adalah <strong>ukuran akurasi prediksi model</strong> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Ukuran ini merupakan standardisasi selisih antara nilai <span class="math inline">\(Y\)</span> dari data empiris dengan nilai <span class="math inline">\(\hat{Y}\)</span> dari model regresi (komponen <em>error</em> atau galat itu sendiri). Secara matematis, estimasi standar <em>error</em> dirumuskan sebagai berikut.</p>
 <p><span id="eq-rumus-standar-error-estimation"><span class="math display">\[
 s_{y \cdot x} = \sqrt{\frac{\sum_{i=1}^{n}(Y_i - \hat{Y}_i)^2}{n-2}}
 \tag{13.6}\]</span></span></p>
@@ -1502,7 +1542,7 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 <li><span class="math inline">\(\bar{Y}\)</span> adalah rata-rata nilai variabel dependen</li>
 <li><span class="math inline">\(Y_i\)</span> adalah nilai variabel dependen pada data empiris</li>
 </ul>
-<p>Nilai <span class="math inline">\(R^2\)</span> berkisar antara 0 hingga +1 (tidak ada nilai minus) dan dapat dinyatakan dalam bentuk <strong>persentase</strong>. Proporsi atau persentase ini menunjukkan berapa porsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Sementara itu, sisa dari 100% atau 1,0 adalah <strong>variasi yang tidak dapat dijelaskan oleh variabel independen</strong>. Dengan kata lain, sisa variasi tersebut dijelaskan oleh komponen galat atau variabel lain yang tidak termasuk dalam model. <strong>Semakin besar nilai <span class="math inline">\(R^2\)</span> mendekati +1, atau 100% maka semakin baik model regresi tersebut dalam menjelaskan perubahan nilai <span class="math inline">\(Y\)</span></strong>, yang menandakan kekuatan hubungan antara variabel independen dan dependen.</p>
+<p>Nilai <span class="math inline">\(R^2\)</span> berkisar antara 0 hingga +1 (tidak ada nilai minus) dan dapat dinyatakan dalam bentuk <strong>persentase</strong>. Proporsi atau persentase ini menunjukkan berapa porsi variasi pada variabel dependen yang dapat dijelaskan oleh variabel independen <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Sementara itu, sisa dari 100% atau 1,0 adalah <strong>variasi yang tidak dapat dijelaskan oleh variabel independen</strong>. Dengan kata lain, sisa variasi tersebut dijelaskan oleh komponen galat atau variabel lain yang tidak termasuk dalam model. <strong>Semakin besar nilai <span class="math inline">\(R^2\)</span> mendekati +1, atau 100% maka semakin baik model regresi tersebut dalam menjelaskan perubahan nilai <span class="math inline">\(Y\)</span></strong>, yang menandakan kekuatan hubungan antara variabel independen dan dependen.</p>
 </section>
 <section id="toc-buku-kasus-koefisien-determinasi" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="toc-buku-kasus-koefisien-determinasi">Studi Kasus 13.7: Koefisien Determinasi</h3>
@@ -1647,18 +1687,18 @@ R^2 = \frac{SS_{reg}}{SS_{tot}} = \frac{\sum{(\hat{Y}_i - \bar{Y})^2}}{\sum{(Y_i
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-ewing2020basic" class="csl-entry" role="listitem">
-Ewing, R. H., dan K. Park. 2020. <em>Basic quantitative research methods for urban planners</em>. Routledge.
+Ewing, R. H., &amp; Park, K. (2020). <em>Basic quantitative research methods for urban planners</em>. Routledge.
 </div>
 <div id="ref-Hair-Multivariate" class="csl-entry" role="listitem">
-Hair, J. F., W. C. Black, B. J. Babin, dan R. E. Anderson. 2013. <em>Multivariate Data Analysis</em>. 7th Edition. Pearson Education Limited.
+Hair, J. F., Black, W. C., Babin, B. J., &amp; Anderson, R. E. (2013). <em>Multivariate Data Analysis</em> (7th Edition). Pearson Education Limited.
 </div>
 <div id="ref-healey2021statistics" class="csl-entry" role="listitem">
-Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+Healey, J. F. (2021). <em>Statistics: a tool for social research and data analysis</em> (Eleventh edition). Cengage.
 </div>
 <div id="ref-ModernStatR-Home" class="csl-entry" role="listitem">
-Thulin, Måns. 2021. <em>Modern Statistics with R: From wrangling and exploring data to inference and predictive modelling</em>. Eos Chasma Press. <a href="http://www.modernstatisticswithr.com">http://www.modernstatisticswithr.com</a>.
+Thulin, M. (2021). <em>Modern Statistics with R: From wrangling and exploring data to inference and predictive modelling</em>. Eos Chasma Press. <a href="http://www.modernstatisticswithr.com">http://www.modernstatisticswithr.com</a>
 </div>
 </div>
 </section>
@@ -2133,14 +2173,14 @@ Thulin, Måns. 2021. <em>Modern Statistics with R: From wrangling and exploring 
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/13-regresi-sederhana.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 

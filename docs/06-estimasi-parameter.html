@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -311,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-estimasi-parameter.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./06-estimasi-parameter.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -327,8 +328,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Buku Ajar Statistika untuk Perencanaan</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/abdulmubdibindar/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/pwk-itera/buku-ajar-stp" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="./Buku-Ajar-Statistika-untuk-Perencanaan.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap"><i class="bi"></i></a>
 </div>
     </div>
@@ -352,102 +354,140 @@ window.Quarto = {
  <span class="menu-text">Pengantar</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00-b-lembar-persembahan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lembar Persembahan</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Konsep Dasar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-konsep-dasar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Statistika dalam Perencanaan</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-data-terstruktur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Terstruktur</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Univariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-statistik-deskriptif.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Analisis Statistik Deskriptif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-visualisasi-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualisasi Data Kuantitatif</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-pengantar-inferensial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pengantar Analisis Statistik Inferensial</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-estimasi-parameter.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-uji-hipotesis-satu-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Satu Populasi</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-uji-hipotesis-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Dua Populasi Atau Lebih</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-uji-hipotesis-lebih-dua-populasi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji Hipotesis Parameter Lebih dari Dua Populasi (ANOVA)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Bivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-korelasi-nominal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Nominal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-korelasi-ordinal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Ordinal</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-korelasi-metrik.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Korelasi Antarvariabel Metrik</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./13-regresi-sederhana.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Sederhana</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Statistika Multivariat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-regresi-berganda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Kausalitas dengan Regresi Linear Berganda</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-multivariat-interdependensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Analisis Statistik Multivariat Interdependensi: Analisis Komponen Prinsip dan Analisis Faktor</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./89-referensi.html" class="sidebar-item-text sidebar-link">
@@ -456,13 +496,13 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Lampiran</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alihkan bagian">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./90-lampiran-tabel-statistik.html" class="sidebar-item-text sidebar-link">
@@ -508,13 +548,13 @@ window.Quarto = {
   </ul></li>
   <li><a href="#kesimpulan-interpretasi-estimasi-parameter" id="toc-kesimpulan-interpretasi-estimasi-parameter" class="nav-link" data-scroll-target="#kesimpulan-interpretasi-estimasi-parameter"><span class="header-section-number">6.5</span> Kesimpulan: Interpretasi Estimasi Parameter</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/06-estimasi-parameter.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-statistik-deskriptif.html">Statistika Univariat</a></li><li class="breadcrumb-item"><a href="./06-estimasi-parameter.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-bab-6-estimasi-parameter" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimasi Parameter</span></span></h1>
 </div>
@@ -550,7 +590,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Estimasi parameter adalah teknik dalam statistika inferensial untuk <strong>memperkirakan nilai karakteristik populasi</strong> (parameter) <strong>berdasarkan data sampel</strong> (statistik) <span class="citation" data-cites="healey2021statistics tjokropandojo2021pengantar">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>; <a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>. Konsep dasar yang akan kita pelajari di antaranya:</p>
+<p>Estimasi parameter adalah teknik dalam statistika inferensial untuk <strong>memperkirakan nilai karakteristik populasi</strong> (parameter) <strong>berdasarkan data sampel</strong> (statistik) <span class="citation" data-cites="healey2021statistics tjokropandojo2021pengantar">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>; <a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk., 2021</a>)</span>. Konsep dasar yang akan kita pelajari di antaranya:</p>
 <ol type="1">
 <li>perbedaan antara statistik dan parameter,</li>
 <li>estimasi titik dan estimasi rentang, serta</li>
@@ -560,9 +600,9 @@ window.Quarto = {
 </section>
 <section id="statistik-vs.-parameter" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="statistik-vs.-parameter"><span class="header-section-number">6.1</span> Statistik vs.&nbsp;Parameter</h2>
-<p>Dalam statistika, kita akan sering menjumpai dua istilah penting, yaitu <strong>statistik</strong> dan <strong>parameter</strong>. Keduanya sama-sama merupakan ukuran kuantitatif yang digunakan untuk menggambarkan karakteristik data. Akan tetapi, perbedaannya terletak pada <strong>sumber datanya</strong>. Statistik diperoleh dari data <strong>sampel</strong>, sedangkan parameter adalah ukuran yang menggambarkan kondisi <strong>populasi</strong> secara keseluruhan <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>.</p>
+<p>Dalam statistika, kita akan sering menjumpai dua istilah penting, yaitu <strong>statistik</strong> dan <strong>parameter</strong>. Keduanya sama-sama merupakan ukuran kuantitatif yang digunakan untuk menggambarkan karakteristik data. Akan tetapi, perbedaannya terletak pada <strong>sumber datanya</strong>. Statistik diperoleh dari data <strong>sampel</strong>, sedangkan parameter adalah ukuran yang menggambarkan kondisi <strong>populasi</strong> secara keseluruhan <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk., 2021</a>)</span>.</p>
 <p>Karena parameter adalah ukuran untuk populasi, mengukurnya hanya bisa dilakukan dengan melibatkan seluruh populasi, yang disebut juga <strong>sensus</strong>. Karena sulit dilakukan, maka <strong>statistik digunakan untuk mengestimasi parameter</strong>.</p>
-<p>Cara menyatakan ukuran statistik dan parameter, yakni menggunakan simbol-simbol matematis <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>, disajikan dalam tabel berikut.</p>
+<p>Cara menyatakan ukuran statistik dan parameter, yakni menggunakan simbol-simbol matematis <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>, disajikan dalam tabel berikut.</p>
 <div class="cell">
 <div id="tbl-simbol-statistik-parameter" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -643,10 +683,10 @@ Tabel&nbsp;6.1: Simbol-simbol yang Digunakan Untuk Statistik dan Parameter
 </section>
 <section id="estimasi-titik-vs.-estimasi-rentang" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="estimasi-titik-vs.-estimasi-rentang"><span class="header-section-number">6.2</span> Estimasi Titik vs.&nbsp;Estimasi Rentang</h2>
-<p>Karena kita jarang mengetahui nilai parameter dan lebih sering bisa memperoleh statistik, maka nilai parameter kita perkirakan dari nilai statistik. Proses menghasilkan perkiraan ini disebut <strong>estimasi</strong>. Estimasi berarti <strong>memperkirakan nilai parameter</strong> (populasi) berdasarkan <strong>hasil perhitungan statistik</strong> (sampel). Terdapat dua jenis estimasi yang umum digunakan, yaitu <strong>estimasi titik</strong> dan <strong>estimasi rentang</strong> <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk. 2021</a>)</span>.</p>
+<p>Karena kita jarang mengetahui nilai parameter dan lebih sering bisa memperoleh statistik, maka nilai parameter kita perkirakan dari nilai statistik. Proses menghasilkan perkiraan ini disebut <strong>estimasi</strong>. Estimasi berarti <strong>memperkirakan nilai parameter</strong> (populasi) berdasarkan <strong>hasil perhitungan statistik</strong> (sampel). Terdapat dua jenis estimasi yang umum digunakan, yaitu <strong>estimasi titik</strong> dan <strong>estimasi rentang</strong> <span class="citation" data-cites="tjokropandojo2021pengantar">(<a href="#ref-tjokropandojo2021pengantar" role="doc-biblioref">Tjokropandojo dkk., 2021</a>)</span>.</p>
 <section id="estimasi-titik" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="estimasi-titik"><span class="header-section-number">6.2.1</span> Estimasi Titik</h3>
-<p>Estimasi titik (<em>point estimate</em>) adalah estimasi nilai suatu parameter hanya dengan <strong>satu angka tunggal saja</strong>. Angka ini dihasilkan dari statistik sampel yang kita kumpulkan <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Estimasi titik (<em>point estimate</em>) adalah estimasi nilai suatu parameter hanya dengan <strong>satu angka tunggal saja</strong>. Angka ini dihasilkan dari statistik sampel yang kita kumpulkan <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan, 1986</a>)</span>.</p>
 <p>Ciri utama estimasi titik adalah ia hanya terdiri dari satu nilai tunggal. Karena hanya memiliki satu nilai saja, kemungkinan kesalahannya sangat besar, karena sangat mungkin nilai tersebut berbeda jauh dari parameter yang sebenarnya.</p>
 </section>
 <section id="toc-buku-kasus-keterbatasan-estimasi-titik" class="level3 unnumbered">
@@ -685,7 +725,7 @@ Gambar&nbsp;6.1: Ilustrasi Estimasi Titik Usia Mahasiswa
 </section>
 <section id="estimasi-rentang" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="estimasi-rentang"><span class="header-section-number">6.2.2</span> Estimasi Rentang</h3>
-<p>Berbeda dari estimasi titik, estimasi rentang (<em>interval estimate</em>) menetapkan parameter populasi dalam sebuah rentang nilai. Rentang inilah yang disebut interval kepercayaan (<em>confidence interval</em>), yang memuat nilai parameter populasi yang sebenarnya. Dengan demikian, kita bisa menebak parameter yang sebenarnya dengan kemungkinan yang lebih besar <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
+<p>Berbeda dari estimasi titik, estimasi rentang (<em>interval estimate</em>) menetapkan parameter populasi dalam sebuah rentang nilai. Rentang inilah yang disebut interval kepercayaan (<em>confidence interval</em>), yang memuat nilai parameter populasi yang sebenarnya. Dengan demikian, kita bisa menebak parameter yang sebenarnya dengan kemungkinan yang lebih besar <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan, 1986</a>)</span>.</p>
 <p>Rentang kepercayaan dibentuk dari dua nilai batas, yaitu batas bawah (<em>lower limit</em>) dan batas atas (<em>upper limit</em>). Batas bawah dan batas atas ini diperoleh dari pengurangan dan penambahan margin kesalahan (<em>margin of error</em>) dari estimasi titik yang kita hitung dari sampel.</p>
 </section>
 <section id="toc-buku-kasus-keuntungan-estimasi-rentang" class="level3 unnumbered">
@@ -725,7 +765,7 @@ Gambar&nbsp;6.2: Ilustrasi Estimasi Rentang Usia Mahasiswa
 </section>
 <section id="konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="konsep-perhitungan-rentang-kepercayaan-sebagai-estimasi-rentang"><span class="header-section-number">6.3</span> Konsep Perhitungan Rentang Kepercayaan Sebagai Estimasi Rentang</h2>
-<p><strong>Rentang kepercayaan</strong> atau <strong>interval kepercayaan</strong> <em>(confidence interval)</em> adalah bentuk estimasi rentang dalam statistika inferensial yang merupakan <strong>estimasi titik</strong> (<span class="math inline">\(\bar{x}\)</span> atau <span class="math inline">\(\hat{p}\)</span>) <strong>yang kita kurangkan dan tambahkan dengan</strong> <strong><em>margin of error</em></strong> (MoE) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Jadi, rumus dasar untuk rentang kepercayaan adalah berikut.</p>
+<p><strong>Rentang kepercayaan</strong> atau <strong>interval kepercayaan</strong> <em>(confidence interval)</em> adalah bentuk estimasi rentang dalam statistika inferensial yang merupakan <strong>estimasi titik</strong> (<span class="math inline">\(\bar{x}\)</span> atau <span class="math inline">\(\hat{p}\)</span>) <strong>yang kita kurangkan dan tambahkan dengan</strong> <strong><em>margin of error</em></strong> (MoE) <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Jadi, rumus dasar untuk rentang kepercayaan adalah berikut.</p>
 <p><span id="eq-confidence-interval"><span class="math display">\[
 c.i. = \text{estimasi titik} \pm MoE
 \tag{6.1}\]</span></span></p>
@@ -756,8 +796,8 @@ Gambar&nbsp;6.3: Ilustrasi Nilai Kritis Z pada Distribusi Normal, contoh <span c
 <p>Rentang kepercayaan dihitung untuk dua jenis parameter: <strong>rata-rata</strong> (<span class="math inline">\(\mu\)</span>) dan <strong>proporsi</strong> (<span class="math inline">\(P\)</span>).</p>
 <section id="perhitungan-rentang-kepercayaan-rata-rata" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="perhitungan-rentang-kepercayaan-rata-rata"><span class="header-section-number">6.3.1</span> Perhitungan Rentang Kepercayaan Rata-rata</h3>
-<p>Rata-rata adalah parameter untuk variabel numerik. Estimasi parameter rata-rata berarti kita memperkirakan nilai rata-rata populasi berdasarkan nilai rata-rata yang diperoleh dari sampel <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>.</p>
-<p>Dari sampel ini diperoleh sebuah nilai rata-rata (<span class="math inline">\(\bar{x}\)</span>) yang berfungsi sebagai estimasi titik. Estimasi titik ini kita tambah dan kurangkan dengan MoE agar menjadi rentang <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>.</p>
+<p>Rata-rata adalah parameter untuk variabel numerik. Estimasi parameter rata-rata berarti kita memperkirakan nilai rata-rata populasi berdasarkan nilai rata-rata yang diperoleh dari sampel <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan, 1986</a>)</span>.</p>
+<p>Dari sampel ini diperoleh sebuah nilai rata-rata (<span class="math inline">\(\bar{x}\)</span>) yang berfungsi sebagai estimasi titik. Estimasi titik ini kita tambah dan kurangkan dengan MoE agar menjadi rentang <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>.</p>
 <p>Rumus S.E. untuk rata-rata ditunjukkan oleh <a href="05-pengantar-inferensial.html#eq-konsep-se-pake-sd" class="quarto-xref">Persamaan&nbsp;<span>5.3</span></a>, maka, berdasarkan <a href="#eq-margin-of-error" class="quarto-xref">Persamaan&nbsp;<span>6.2</span></a>, MoE untuk interval rata-rata adalah:</p>
 <p><span id="eq-ci-mean"><span class="math display">\[
 MoE = Z_{\alpha/2} \times \frac{s}{\sqrt{n}}
@@ -933,11 +973,11 @@ Gambar&nbsp;6.6: Interval Kepercayaan 95% Rata-rata Jarak Tempat Tinggal per Jen
 </section>
 <section id="perhitungan-rentang-kepercayaan-proporsi" class="level3" data-number="6.3.2">
 <h3 data-number="6.3.2" class="anchored" data-anchor-id="perhitungan-rentang-kepercayaan-proporsi"><span class="header-section-number">6.3.2</span> Perhitungan Rentang Kepercayaan Proporsi</h3>
-<p>Perhitungan rentang kepercayaan proporsi hanya berbeda pada rumus S.E.-nya <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan 1986</a>)</span>. S.E.untuk distribusi statistik sampel proporsi dihitung dengan rumus berikut.</p>
+<p>Perhitungan rentang kepercayaan proporsi hanya berbeda pada rumus S.E.-nya <span class="citation" data-cites="kachigan1986statistical">(<a href="#ref-kachigan1986statistical" role="doc-biblioref">Kachigan, 1986</a>)</span>. S.E.untuk distribusi statistik sampel proporsi dihitung dengan rumus berikut.</p>
 <p><span id="eq-se-proporsi"><span class="math display">\[
 \text{S.E.} = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
 \tag{6.6}\]</span></span></p>
-<p>dengan keterangan: <span class="math inline">\(\hat{p}\)</span> adalah proporsi sampel dan <span class="math inline">\(n\)</span> ukuran sampel <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Maka, rumus rentang kepercayaan untuk statistik proporsi adalah:</p>
+<p>dengan keterangan: <span class="math inline">\(\hat{p}\)</span> adalah proporsi sampel dan <span class="math inline">\(n\)</span> ukuran sampel <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Maka, rumus rentang kepercayaan untuk statistik proporsi adalah:</p>
 <p><span id="eq-confidence-interval-proportion-verbose"><span class="math display">\[
 c.i. = \hat{p} \pm Z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
 \tag{6.7}\]</span></span></p>
@@ -1112,7 +1152,7 @@ Gambar&nbsp;6.9: Interval Kepercayaan 91% Proporsi Mahasiswa per Jenis Hunian
 <section id="sec-tingkat-kepercayaan" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="sec-tingkat-kepercayaan"><span class="header-section-number">6.4</span> Lebih Dalam tentang Tingkat Kepercayaan (<em>Confidence Level</em>)</h2>
 <p>Tingkat kepercayaan menentukan nilai kritis <span class="math inline">\(Z_{\alpha/2}\)</span> dalam perhitungan rentang kepercayaan. Apa sebenarnya yang dinyatakan oleh angka ini, dan bagaimana pengaruhnya terhadap rentang yang dihasilkan?</p>
-<p>Sebelum lebih lanjut, kita harus sadar bahwa <strong>tingkat kepercayaan (<em>confidence level</em>, CL) berbeda dengan rentang kepercayaan (<em>confidence interval</em>)</strong>. Jika rentang kepercayaan adalah hasil berupa interval nilai yang memperkirakan posisi parameter populasi, maka tingkat kepercayaan adalah <strong>ukuran seberapa yakin kita terhadap interval tersebut</strong> <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>.</p>
+<p>Sebelum lebih lanjut, kita harus sadar bahwa <strong>tingkat kepercayaan (<em>confidence level</em>, CL) berbeda dengan rentang kepercayaan (<em>confidence interval</em>)</strong>. Jika rentang kepercayaan adalah hasil berupa interval nilai yang memperkirakan posisi parameter populasi, maka tingkat kepercayaan adalah <strong>ukuran seberapa yakin kita terhadap interval tersebut</strong> <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase &amp; Bown, 2000</a>)</span>.</p>
 <p>Apa yang kita yakini? Yang kita yakini adalah <strong>dimuatnya nilai parameter dalam interval yang kita hasilkan</strong>. Keyakinan ini dinyatakan dalam bentuk <strong>probabilitas</strong> yang merupakan angka persentase atau proporsi. Misalnya pada kasus rata-rata jarak tempat tinggal mahasiswa yang mengekos sendiri. Tingkat kepercayaan 95% (0,95) bermakna <strong>dari 100 sampel yang mungkin diambil, sebanyak 95% sampel akan memuat nilai parameter</strong>. Dalam kasus ini, rentang 4,47 km hingga 5,09 km adalah <strong>satu dari sekian banyak rentang yang mungkin</strong> dihasilkan sampel; dengan prosedur yang sama, <strong>95% dari rentang-rentang itu akan mencakup nilai parameter sebenarnya</strong>.</p>
 <p>Banyak orang salah dalam menginterpretasikan angka tingkat kepercayaan.</p>
 <div class="buku-callout">
@@ -1131,7 +1171,7 @@ Gambar&nbsp;6.9: Interval Kepercayaan 91% Proporsi Mahasiswa per Jenis Hunian
 </div>
 </div>
 </div>
-<p>Satu lagi besaran yang berpengaruh terhadap perhitungan rentang kepercayaan dalam statistika inferensial adalah <strong>tingkat kesalahan</strong> atau <strong>signifikansi</strong>. Dalam literatur statistika berbahasa Inggris, istilah ini disebut juga <strong><em>error term</em></strong> atau <strong><em>significance level</em></strong>, atau <strong><em>significance</em></strong> saja <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>. Karena dalam statistika proses estimasi selalu melibatkan sampel yang pengambilannya tidak pernah pasti, pasti akan terdapat peluang kesalahan. Peluang kesalahan inilah yang menjadi pengertian dari tingkat kesalahan atau signifikansi tersebut. Peluang kesalahan dilambangkan dengan <span class="math inline">\(\alpha\)</span> (/alfa/).</p>
+<p>Satu lagi besaran yang berpengaruh terhadap perhitungan rentang kepercayaan dalam statistika inferensial adalah <strong>tingkat kesalahan</strong> atau <strong>signifikansi</strong>. Dalam literatur statistika berbahasa Inggris, istilah ini disebut juga <strong><em>error term</em></strong> atau <strong><em>significance level</em></strong>, atau <strong><em>significance</em></strong> saja <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase &amp; Bown, 2000</a>)</span>. Karena dalam statistika proses estimasi selalu melibatkan sampel yang pengambilannya tidak pernah pasti, pasti akan terdapat peluang kesalahan. Peluang kesalahan inilah yang menjadi pengertian dari tingkat kesalahan atau signifikansi tersebut. Peluang kesalahan dilambangkan dengan <span class="math inline">\(\alpha\)</span> (/alfa/).</p>
 <p>Dengan demikian, secara matematis, tingkat kepercayaan dituliskan sebagai <span class="math inline">\(1-\alpha\)</span>. Apabila <span class="math inline">\(\alpha = 0,05\)</span>, maka tingkat kepercayaan adalah <span class="math inline">\(1-0,05 = 0,95\)</span> atau 95%. Ini artinya, kita dapat mengatakan bahwa 95% dari 100 kali sampel yang diambil akan menghasilkan interval yang mencakup nilai parameter, sedangkan 5% sisanya tidak.</p>
 <p>Adapun nilai <span class="math inline">\(\alpha\)</span> yang umum digunakan dalam penelitian adalah 0,10 (10%), 0,05 (5%), dan 0,01 (1%), tergantung seberapa besar tingkat keyakinan yang dikehendaki peneliti.</p>
 <p>Bagaimana kaitan antara tingkat kepercayaan dengan rentang kepercayaan yang dihasilkan?</p>
@@ -1163,7 +1203,7 @@ Gambar&nbsp;6.10: Ilustrasi Pengaruh Nilai Tingkat Kepercayaan Terhadap Ukuran R
 </div>
 </div>
 </div>
-<p>Garis hitam putus-putus pada posisi 165 menggambarkan estimasi titik, yaitu satu nilai hasil dari sampel <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase dan Bown 2000</a>)</span>. Garis horisontal biru, hijau, dan ungu menggambarkan interval kepercayaan dengan tingkat kepercayaan yang berbeda. Pada tingkat kepercayaan 90% (biru), intervalnya sempit, yakni 164,65-165,35 cm. Pada tingkat kepercayaan 95% (hijau), intervalnya sedikit lebih lebar, yaitu 164,58-165,42 cm. Sementara pada tingkat kepercayaan 99% (ungu), interval semakin melebar menjadi 164,45-165,55 cm. Dari sini terlihat bahwa semakin tinggi tingkat kepercayaan, semakin lebar rentang yang dihasilkan.</p>
+<p>Garis hitam putus-putus pada posisi 165 menggambarkan estimasi titik, yaitu satu nilai hasil dari sampel <span class="citation" data-cites="chase2000general">(<a href="#ref-chase2000general" role="doc-biblioref">Chase &amp; Bown, 2000</a>)</span>. Garis horisontal biru, hijau, dan ungu menggambarkan interval kepercayaan dengan tingkat kepercayaan yang berbeda. Pada tingkat kepercayaan 90% (biru), intervalnya sempit, yakni 164,65-165,35 cm. Pada tingkat kepercayaan 95% (hijau), intervalnya sedikit lebih lebar, yaitu 164,58-165,42 cm. Sementara pada tingkat kepercayaan 99% (ungu), interval semakin melebar menjadi 164,45-165,55 cm. Dari sini terlihat bahwa semakin tinggi tingkat kepercayaan, semakin lebar rentang yang dihasilkan.</p>
 <p><strong>Interpretasi</strong>: menaikkan tingkat kepercayaan artinya memperbesar cakupan area probabilitas pada kurva distribusi statistik (ingat aturan empiris pada <a href="05-pengantar-inferensial.html#fig-bab-5-aturan-689599" class="quarto-xref">Gambar&nbsp;<span>5.11</span></a>). Cakupan area probabilitas yang semakin besar berarti menambah cakupan nilai Z di distribusi tersebut.</p>
 <p>Karena nilai Z mencerminkan nilai statistik yang salah satunya adalah parameter yang kita perkirakan, tingkat kepercayaan yang lebih besar memperlebar rentang perkiraan kita sehingga nilai parameter dapat tercakup dan “tertangkap” di dalam rentang perkiraan kita.</p>
 </div>
@@ -1173,24 +1213,24 @@ Gambar&nbsp;6.10: Ilustrasi Pengaruh Nilai Tingkat Kepercayaan Terhadap Ukuran R
 </section>
 <section id="kesimpulan-interpretasi-estimasi-parameter" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="kesimpulan-interpretasi-estimasi-parameter"><span class="header-section-number">6.5</span> Kesimpulan: Interpretasi Estimasi Parameter</h2>
-<p>Interpretasi estimasi parameter berfokus pada pemahaman hasil berupa <strong>rentang kepercayaan</strong> atau <em>confidence interval</em> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey 2021</a>)</span>. Rentang ini menunjukkan <strong>nilai-nilai yang mungkin menjadi parameter populasi</strong>, berdasarkan data sampel yang diperoleh. Rentang kepercayaan tidak memberikan jawaban pasti mengenai nilai parameter, melainkan memberikan batas bawah dan batas atas yang menjadi perkiraan parameter tersebut dengan tingkat keyakinan tertentu.</p>
+<p>Interpretasi estimasi parameter berfokus pada pemahaman hasil berupa <strong>rentang kepercayaan</strong> atau <em>confidence interval</em> <span class="citation" data-cites="healey2021statistics">(<a href="#ref-healey2021statistics" role="doc-biblioref">Healey, 2021</a>)</span>. Rentang ini menunjukkan <strong>nilai-nilai yang mungkin menjadi parameter populasi</strong>, berdasarkan data sampel yang diperoleh. Rentang kepercayaan tidak memberikan jawaban pasti mengenai nilai parameter, melainkan memberikan batas bawah dan batas atas yang menjadi perkiraan parameter tersebut dengan tingkat keyakinan tertentu.</p>
 <p>Lebar rentang estimasi dapat menjadi indikator kualitas estimasi. Rentang yang sempit menandakan estimasi yang lebih presisi, yang biasanya terjadi karena ukuran sampel cukup besar atau error yang relatif kecil. Sebaliknya, rentang yang lebar menunjukkan tingkat ketidakpastian yang lebih besar, sering kali disebabkan oleh ukuran sampel yang terlalu kecil atau variasi data yang tinggi. Sehingga, pemilihan jumlah sampel dan pengendalian error sangat memengaruhi kualitas estimasi.</p>
 <p>Konsep tingkat kepercayaan membantu menjelaskan ketidakpastian dalam estimasi. Misalnya, pada tingkat kepercayaan 95% berarti ada kemungkinan 95 dari 100 sampel yang diambil akan menghasilkan interval yang mencakup parameter populasi sebenarnya. Sebaliknya, 5 dari 100 sampel (atau 5%) akan menghasilkan interval yang tidak mencakup parameter tersebut. Jika hasil sampel berbeda dari dugaan populasi, maka perbedaan itu dapat dijelaskan sebagai bagian dari kemungkinan error yang sudah diperhitungkan dalam tingkat kepercayaan.</p>
 <p>Pada akhirnya, hasil estimasi parameter bukanlah angka yang mutlak, melainkan perkiraan yang disertai dengan tingkat kepastian tertentu. Interval kepercayaan memberikan ruang toleransi bagi ketidakpastian yang muncul dari proses pengambilan sampel, sekaligus menjadi alat bantu dalam pengambilan keputusan berbasis data.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-chase2000general" class="csl-entry" role="listitem">
-Chase, W., dan F. Bown. 2000. <em>General Statistics</em>. 4th Edition. John Wiley &amp; Sons.
+Chase, W., &amp; Bown, F. (2000). <em>General Statistics</em> (4th Edition). John Wiley &amp; Sons.
 </div>
 <div id="ref-healey2021statistics" class="csl-entry" role="listitem">
-Healey, J. F. 2021. <em>Statistics: a tool for social research and data analysis</em>. Eleventh edition. Cengage.
+Healey, J. F. (2021). <em>Statistics: a tool for social research and data analysis</em> (Eleventh edition). Cengage.
 </div>
 <div id="ref-kachigan1986statistical" class="csl-entry" role="listitem">
-Kachigan, S. K. 1986. <em>Statistical Analysis, An Interdisciplinary Introduction to Univariate &amp; Multivariate Methods</em>. Radius Press.
+Kachigan, S. K. (1986). <em>Statistical Analysis, An Interdisciplinary Introduction to Univariate &amp; Multivariate Methods</em>. Radius Press.
 </div>
 <div id="ref-tjokropandojo2021pengantar" class="csl-entry" role="listitem">
-Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
+Tjokropandojo, D. S., Maryati, S., &amp; Faoziyah, U. (2021). <em>Pengantar Metode Analisis Perencanaan</em>. ITB Press.
 </div>
 </div>
 </section>
@@ -1664,14 +1704,14 @@ Tjokropandojo, D. S., S. Maryati, dan U. Faoziyah. 2021. <em>Pengantar Metode An
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan, Institut Teknologi Sumatera</p>
+<p>Buku Ajar Statistika untuk Perencanaan — Tim Penulis.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pwk-itera/buku-ajar-stp/edit/main/06-estimasi-parameter.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pwk-itera/buku-ajar-stp/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>Program Studi Perencanaan Wilayah dan Kota, FTIK, Institut Teknologi Sumatera.</p>
+</div>
   </div>
 </footer>
 
