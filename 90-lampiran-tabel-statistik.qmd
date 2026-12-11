@@ -2,6 +2,61 @@
 #| label: setup
 #| include: false
 source("_common.R")
+
+# Helper untuk merender data.frame menjadi tabel Typst yang rapat pada kertas UNESCO
+to_typst_table <- function(df, font_size = "7pt", inset = "(x: 3pt, y: 2pt)",
+                           super_header = NULL, col_widths = NULL) {
+  esc <- function(x) {
+    x <- as.character(x)
+    x <- gsub("\\\\", "\\\\\\\\", x)
+    x <- gsub("\\[", "\\\\[", x)
+    x <- gsub("\\]", "\\\\]", x)
+    x <- gsub("#", "\\\\#", x)
+    x
+  }
+  ncols <- ncol(df)
+  cols_spec <- if (is.null(col_widths)) {
+    paste0("(", paste(rep("auto", ncols), collapse = ", "), ")")
+  } else {
+    paste0("(", paste(col_widths, collapse = ", "), ")")
+  }
+  hdr_cells <- paste0("[*", esc(colnames(df)), "*]", collapse = ", ")
+  super_row <- ""
+  if (!is.null(super_header)) {
+    sh_parts <- vapply(seq_along(super_header), function(i) {
+      lbl <- names(super_header)[i]
+      span <- super_header[[i]]
+      if (span == 1 && trimws(lbl) == "") {
+        "[]"
+      } else {
+        sprintf("table.cell(colspan: %d)[*%s*]", span, esc(lbl))
+      }
+    }, character(1))
+    super_row <- paste0(paste(sh_parts, collapse = ", "), ",\n    ")
+  }
+  rows_typ <- apply(df, 1, function(r) {
+    cells <- vapply(seq_along(r), function(j) {
+      val <- esc(r[j])
+      if (j == 1) sprintf("[*%s*]", val) else sprintf("[%s]", val)
+    }, character(1))
+    paste(cells, collapse = ", ")
+  })
+  paste0(
+    "#{\n",
+    "  set text(size: ", font_size, ")\n",
+    "  set table(inset: ", inset, ", stroke: (x, y) => if y == 0 { (bottom: 0.8pt + black, top: 0.8pt + black) } else { (bottom: 0.25pt + luma(210)) })\n",
+    "  table(\n",
+    "    columns: ", cols_spec, ",\n",
+    "    align: center,\n",
+    "    fill: (_, y) => if y > 0 and calc.odd(y) { luma(248) },\n",
+    "    table.header(\n",
+    "      ", super_row, hdr_cells, "\n",
+    "    ),\n",
+    "    ", paste(rows_typ, collapse = ",\n    "), "\n",
+    "  )\n",
+    "}\n"
+  )
+}
 ```
 
 # Tabel Statistik {#sec-tabel-statistik}
@@ -85,26 +140,32 @@ tbl_z <- cbind(
 if (knitr::is_html_output()) {
   tbl_z |>
     kbl(
-      align    = c("c", rep("c", length(z_cols))),
-      escape   = FALSE,
-      booktabs = TRUE
+      align = c("c", rep("c", length(z_cols))),
+      escape = FALSE
     ) |>
     kable_styling(
-      full_width        = FALSE,
-      bootstrap_options = c("striped", "hover", "condensed"),
-      latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover")
+      full_width = FALSE,
+      bootstrap_options = c("striped", "hover", "condensed")
     ) |>
     add_header_above(
       c(" " = 1, "Desimal kedua nilai z" = length(z_cols))
     ) |>
     column_spec(1, bold = TRUE) |>
     scroll_box(width = "100%", height = "450px")
+} else {
+  knitr::asis_output(paste0(
+    "\n\n```{=typst}\n",
+    to_typst_table(
+      tbl_z,
+      font_size = "6.8pt",
+      inset = "(x: 2.5pt, y: 2pt)",
+      super_header = c(" " = 1, "Desimal kedua nilai z" = length(z_cols)),
+      col_widths = rep("1fr", ncol(tbl_z))
+    ),
+    "```\n\n"
+  ))
 }
-
-tbl_z
 ```
-
-\FloatBarrier
 
 ## Tabel Distribusi $t$ *Student* (Satu Arah) {.unnumbered #sec-tabel-t-satu-arah}
 
@@ -189,24 +250,30 @@ tbl_t1 <- cbind(`df` = lbl, tbl_t1)
 if (knitr::is_html_output()) {
   tbl_t1 |>
     kbl(
-      align    = c("c", rep("c", length(alpha_1t))),
-      escape   = FALSE,
-      booktabs = TRUE
+      align = c("c", rep("c", length(alpha_1t))),
+      escape = FALSE
     ) |>
     kable_styling(
-      full_width        = FALSE,
-      bootstrap_options = c("striped", "hover", "condensed"),
-      latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover")
+      full_width = FALSE,
+      bootstrap_options = c("striped", "hover", "condensed")
     ) |>
     add_header_above(c(" " = 1, "Tingkat Signifikansi $\\alpha$" = length(alpha_1t)), escape = FALSE) |>
     column_spec(1, bold = TRUE) |>
     scroll_box(width = "100%", height = "450px")
+} else {
+  knitr::asis_output(paste0(
+    "\n\n```{=typst}\n",
+    to_typst_table(
+      tbl_t1,
+      font_size = "7pt",
+      inset = "(x: 3pt, y: 2pt)",
+      super_header = c(" " = 1, "Tingkat Signifikansi α" = length(alpha_1t)),
+      col_widths = c("0.8fr", rep("1fr", length(alpha_1t)))
+    ),
+    "```\n\n"
+  ))
 }
-
-tbl_t1
 ```
-
-\FloatBarrier
 
 ## Tabel Distribusi $t$ *Student* (Dua Arah) {.unnumbered #sec-tabel-t-dua-arah}
 
@@ -303,24 +370,30 @@ tbl_t2 <- cbind(`df` = lbl, tbl_t2)
 if (knitr::is_html_output()) {
   tbl_t2 |>
     kbl(
-      align    = c("c", rep("c", length(alpha_2t))),
-      escape   = FALSE,
-      booktabs = TRUE
+      align = c("c", rep("c", length(alpha_2t))),
+      escape = FALSE
     ) |>
     kable_styling(
-      full_width        = FALSE,
-      bootstrap_options = c("striped", "hover", "condensed"),
-      latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover")
+      full_width = FALSE,
+      bootstrap_options = c("striped", "hover", "condensed")
     ) |>
     add_header_above(c(" " = 1, "Tingkat Signifikansi $\\alpha$" = length(alpha_2t)), escape = FALSE) |>
     column_spec(1, bold = TRUE) |>
     scroll_box(width = "100%", height = "450px")
+} else {
+  knitr::asis_output(paste0(
+    "\n\n```{=typst}\n",
+    to_typst_table(
+      tbl_t2,
+      font_size = "7pt",
+      inset = "(x: 3pt, y: 2pt)",
+      super_header = c(" " = 1, "Tingkat Signifikansi α" = length(alpha_2t)),
+      col_widths = c("0.8fr", rep("1fr", length(alpha_2t)))
+    ),
+    "```\n\n"
+  ))
 }
-
-tbl_t2
 ```
-
-\FloatBarrier
 
 ## Tabel Distribusi F ($\alpha = 10\%$) {.unnumbered #sec-tabel-f-10}
 
@@ -403,25 +476,54 @@ tbl_f10 <- cbind(`dfw` = lbl, tbl_f10)
 if (knitr::is_html_output()) {
   tbl_f10 |>
     kbl(
-      align    = c("c", rep("c", length(dfb_vals))),
-      escape   = FALSE,
-      booktabs = TRUE
+      align = c("c", rep("c", length(dfb_vals))),
+      escape = FALSE
     ) |>
     kable_styling(
-      full_width        = FALSE,
+      full_width = FALSE,
       bootstrap_options = c("striped", "hover", "condensed"),
-      latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover"),
-      font_size         = 10
+      font_size = 10
     ) |>
     add_header_above(c(" " = 1, "dfb" = length(dfb_vals))) |>
     column_spec(1, bold = TRUE) |>
     scroll_box(width = "100%", height = "450px")
+} else {
+  p1 <- tbl_f10[, c(1, 2:18)]
+  t1 <- to_typst_table(p1, font_size = "5.8pt", inset = "(x: 1.8pt, y: 1.4pt)",
+                       super_header = c(" " = 1, "dfb (1–17)" = 17),
+                       col_widths = rep("1fr", ncol(p1)))
+  knitr::asis_output(paste0(
+    "\n\n```{=typst}\n",
+    "#rotate(-90deg, reflow: true)[\n",
+    "  #box(width: 17.0cm)[\n",
+    t1,
+    "  ]\n",
+    "]\n",
+    "```\n\n"
+  ))
 }
-
-tbl_f10
 ```
 
-\FloatBarrier
+::: {.content-visible when-format="typst"}
+```{r}
+#| label: tbl-distribusi-f-10persen-b2
+#| tbl-cap: 'Tabel Distribusi F pada Tingkat Signifikansi $\alpha = 10\%$ (Bagian 2: dfb 18–∞)'
+p2 <- tbl_f10[, c(1, 19:35)]
+t2 <- to_typst_table(p2, font_size = "5.8pt", inset = "(x: 1.8pt, y: 1.4pt)",
+                     super_header = c(" " = 1, "dfb (18–∞)" = 17),
+                     col_widths = rep("1fr", ncol(p2)))
+
+knitr::asis_output(paste0(
+  "\n\n```{=typst}\n",
+  "#rotate(-90deg, reflow: true)[\n",
+  "  #box(width: 17.0cm)[\n",
+  t2,
+  "  ]\n",
+  "]\n",
+  "```\n\n"
+))
+```
+:::
 
 ## Tabel Distribusi F ($\alpha = 5\%$) {.unnumbered #sec-tabel-f-5}
 
@@ -504,20 +606,51 @@ tbl_f05 <- cbind(`dfw` = lbl, tbl_f05)
 if (knitr::is_html_output()) {
   tbl_f05 |>
     kbl(
-      align    = c("c", rep("c", length(dfb_vals))),
-      escape   = FALSE,
-      booktabs = TRUE
+      align = c("c", rep("c", length(dfb_vals))),
+      escape = FALSE
     ) |>
     kable_styling(
-      full_width        = FALSE,
+      full_width = FALSE,
       bootstrap_options = c("striped", "hover", "condensed"),
-      latex_options = if (knitr::is_latex_output()) "HOLD_position" else c("striped", "hover"),
-      font_size         = 10
+      font_size = 10
     ) |>
     add_header_above(c(" " = 1, "dfb" = length(dfb_vals))) |>
     column_spec(1, bold = TRUE) |>
     scroll_box(width = "100%", height = "450px")
+} else {
+  p1 <- tbl_f05[, c(1, 2:18)]
+  t1 <- to_typst_table(p1, font_size = "5.8pt", inset = "(x: 1.8pt, y: 1.4pt)",
+                       super_header = c(" " = 1, "dfb (1–17)" = 17),
+                       col_widths = rep("1fr", ncol(p1)))
+  knitr::asis_output(paste0(
+    "\n\n```{=typst}\n",
+    "#rotate(-90deg, reflow: true)[\n",
+    "  #box(width: 17.0cm)[\n",
+    t1,
+    "  ]\n",
+    "]\n",
+    "```\n\n"
+  ))
 }
-
-tbl_f05
 ```
+
+::: {.content-visible when-format="typst"}
+```{r}
+#| label: tbl-distribusi-f-5persen-lampiran-b2
+#| tbl-cap: 'Tabel Distribusi F pada Tingkat Signifikansi $\alpha = 5\%$ (Bagian 2: dfb 18–∞)'
+p2 <- tbl_f05[, c(1, 19:35)]
+t2 <- to_typst_table(p2, font_size = "5.8pt", inset = "(x: 1.8pt, y: 1.4pt)",
+                     super_header = c(" " = 1, "dfb (18–∞)" = 17),
+                     col_widths = rep("1fr", ncol(p2)))
+
+knitr::asis_output(paste0(
+  "\n\n```{=typst}\n",
+  "#rotate(-90deg, reflow: true)[\n",
+  "  #box(width: 17.0cm)[\n",
+  t2,
+  "  ]\n",
+  "]\n",
+  "```\n\n"
+))
+```
+:::

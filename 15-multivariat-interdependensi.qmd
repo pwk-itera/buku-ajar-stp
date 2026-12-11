@@ -208,6 +208,7 @@ Dilihat dari tingkat pengukurannya, seluruh variabel yang akan kita analisis ada
 
 ```{r}
 #| label: fig-grafik-scatterplot-cfd
+#| dev: png
 #| fig-align: 'center'
 #| fig-cap: 'Grafik Analisis CFD'
 pairs.panels(dataCFDMetric,
@@ -255,6 +256,8 @@ Analisis *scatter-plot* antara *residual* (galat model vs data) dengan *model* (
 
 ```{r}
 #| label: fig-grafik-residual-fitted
+#| dev: png
+#| dpi: 150
 #| fig-width: 15
 #| fig-height: 23
 #| fig-align: 'center'
@@ -299,6 +302,7 @@ dataCFDMetric_Log <- dataCFDMetric |>
 
 ```{r}
 #| label: fig-grafik-scatterplot-cfd-transform
+#| dev: png
 #| fig-align: 'center'
 #| fig-cap: 'Grafik Scatterplot Matrix CFD Pasca-Transformasi Logaritma'
 pairs.panels(dataCFDMetric_Log,

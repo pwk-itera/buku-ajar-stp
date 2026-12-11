@@ -62,63 +62,135 @@ Berikut adalah beberapa contoh kesalahan umum dalam struktur data dan perbaikann
 
 **Kesalahan-1: Header Baris Bersarang**
 
+Header baris `Provinsi` menyisipkan baris pengelompokan di tengah tabel sehingga melanggar prinsip satu observasi per baris.
+
 - **Data Tidak Rapi**
-  
-  ```{r}
-  #| label: bab-2-kesalahan-1
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-1-recreate.jpg")
-  ```
+
+  | | Kabupaten | Jumlah |
+  |---|---|---|
+  | **Provinsi X** | | |
+  | | Kabupaten 1 | xxxx |
+  | | Kabupaten 2 | xxxx |
+  | **Provinsi Y** | | |
+  | | Kabupaten 3 | xxxx |
 
 - **Data Rapi**
-  
-  ```{r}
-  #| label: bab-2-perbaikan-1
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-perbaikan-1-recreate.jpg")
-  ```
+
+  | Provinsi | Kabupaten | Jumlah |
+  |---|---|---|
+  | Provinsi X | Kabupaten 1 | xxxx |
+  | Provinsi X | Kabupaten 2 | xxxx |
+  | Provinsi Y | Kabupaten 3 | xxxx |
 
 **Kesalahan-2: Struktur Kompleks**
 
+Struktur *header* bertingkat menggabungkan beberapa kategori dalam satu kolom dan membingungkan pembaca maupun perangkat lunak statistik.
+
 - **Data Tidak Rapi**
-  
-  ```{r}
-  #| label: bab-2-kesalahan-2
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-2-recreate.jpg")
-  ```
+
+```{r}
+#| label: bab-2-kesalahan-2-tbl
+#| output: asis
+library(knitr)
+library(kableExtra)
+
+df_kompleks <- data.frame(
+  Provinsi = c("DI Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Jambi", "Sumatera Selatan", "Bengkulu", "Lampung"),
+  RuteA = c(206, 206, 456, 567, 345, 206, 111, 206),
+  RuteB = c(1954, 1954, 901, 567, 678, 202, 901, 901),
+  TotalAK = c(0, 0, 901, 890, 678, 222, 901, 890),
+  Laki = c(135, 135, 123, 345, 234, 222, 222, 123),
+  Perempuan = c(2001, 456, 567, 678, 0, 333, 333, 333),
+  Anak = c(0, 0, 0, 0, 0, 444, 444, 444),
+  TotalP = c(135, 456, 890, 234, 111, 555, 555, 555),
+  Event = c(2001, 901, 678, 234, 222, 666, 666, 666),
+  Proyek = c(0, 0, 0, 0, 333, 777, 777, 777),
+  Anggota = c(78, 78, 234, 111, 444, 888, 888, 888)
+)
+
+if (knitr::is_html_output()) {
+  t_kompleks <- kbl(
+    df_kompleks,
+    col.names = c("Provinsi", "Rute A", "Rute B", "Total", "Laki-laki", "Perempuan", "Anak-anak", "Total", "Event", "Proyek", "Anggota"),
+    align = c("l", rep("c", 10))
+  ) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = TRUE,
+      font_size = 11
+    ) |>
+    add_header_above(c(" " = 1, "Angkutan Kota" = 3, "Penumpang" = 4, "Community Active" = 3)) |>
+    add_header_above(c(" " = 1, "Angkutan Kota / Penumpang / Community Active" = 10)) |>
+    scroll_box(width = "100%")
+  cat(as.character(t_kompleks))
+} else {
+  rows_typ <- apply(df_kompleks, 1, function(r) {
+    paste(sprintf("[%s]", r), collapse = ", ")
+  })
+  cat(paste0(
+    "\n\n```{=typst}\n",
+    "#{\n",
+    "  set text(size: 5.8pt)\n",
+    "  set table(inset: (x: 1.5pt, y: 2pt), stroke: (x, y) => if y <= 2 { (bottom: 0.6pt + black) } else { (bottom: 0.25pt + luma(200)) })\n",
+    "  table(\n",
+    "    columns: (1.5fr, 0.7fr, 0.7fr, 0.7fr, 0.8fr, 1.1fr, 0.8fr, 0.7fr, 0.7fr, 0.8fr, 0.9fr),\n",
+    "    align: (left, center, center, center, center, center, center, center, center, center, center),\n",
+    "    table.header(\n",
+    "      [], table.cell(colspan: 10)[*Angkutan Kota / Penumpang / Community Active*],\n",
+    "      [], table.cell(colspan: 3)[*Angkutan Kota*], table.cell(colspan: 4)[*Penumpang*], table.cell(colspan: 3)[*Community Active*],\n",
+    "      [*Provinsi*], [*Rute A*], [*Rute B*], [*Total*], [*Laki-laki*], [*Perempuan*], [*Anak-anak*], [*Total*], [*Event*], [*Proyek*], [*Anggota*],\n",
+    "    ),\n",
+    "    ", paste(rows_typ, collapse = ",\n    "), "\n",
+    "  )\n",
+    "}\n",
+    "```\n\n"
+  ))
+}
+```
 
 - **Data Rapi**
-  
-  ```{r}
-  #| label: bab-2-perbaikan-2
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-perbaikan-2-recreate.png")
-  ```
+
+  Setiap kolom hanya merepresentasikan satu variabel tunggal dan setiap baris mewakili satu observasi provinsi.
+
+  | Provinsi | Angkutan Kota - Rute A | Angkutan Kota - Rute B | ... |
+  |---|---:|---:|:---:|
+  | Aceh | 206 | 1954 | ... |
+  | Sumatera Utara | 206 | 1954 | ... |
+  | ... | ... | ... | ... |
 
 **Kesalahan-3: Format Tidak Konsisten**
 
+Format data tidak konsisten pada kapitalisasi (`Laki-laki` vs `laki-laki`), singkatan (`P` vs `pr`), sel kosong `(kosong)`, serta penyertaan teks dalam kolom numerik (`21 tahun`, `'21.'`).
+
 - **Data Tidak Rapi**
-  
-  ```{r}
-  #| label: bab-2-kesalahan-3
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-kesalahan-3-recreate.jpg")
-  ```
+
+  | Jenis Kelamin | Umur |
+  |---|---|
+  | Laki-laki | 20 |
+  | *laki-laki* | 21 |
+  | Perempuan | *(kosong)* |
+  | Perempuan | 21 |
+  | *P* | *21 tahun* |
+  | Perempuan | 21 |
+  | Laki-laki | *(kosong)* |
+  | Laki-laki | 20 |
+  | *pr* | 22 |
+  | Perempuan | *'21.'* |
 
 - **Data Rapi**
-  
-  ```{r}
-  #| label: bab-2-perbaikan-3
-  #| out-width: '60%'
-  #| fig-align: 'center'
-knitr::include_graphics("images/bab-2-perbaikan-3-recreate.jpg")
-  ```
+
+  | Jenis Kelamin | Umur |
+  |---|---|
+  | Laki-laki | 20 |
+  | Laki-laki | 21 |
+  | Perempuan | 21 |
+  | Perempuan | 21 |
+  | Perempuan | 21 |
+  | Perempuan | 21 |
+  | Laki-laki | 20 |
+  | Laki-laki | 20 |
+  | Perempuan | 22 |
+  | Perempuan | 21 |
 
 :::
 
