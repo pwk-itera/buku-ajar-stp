@@ -5,7 +5,7 @@ commit `docs/` dan `git push`.
 
 ## Inputs
 
-- Working (this run): `_quarto.yml`, `index.qmd`, `style.css`, `callout-buku.lua`, `_typst/kotak-buku.typ`, `images/`, `datasets/`
+- Working (this run): `_quarto.yml`, `index.qmd`, `style.css`, `callout-buku.lua`, `apa.csl`, `_typst/kotak-buku.typ`, `_typst/halaman-buku.typ`, `_typst/page.typ`, `_typst/typst-template.typ`, `_typst/typst-show.typ`, `_typst/biblio.typ`, `_typst/fonts/`, `images/`, `datasets/`
 - Reference (every run): `.agents/skills/render-buku/SKILL.md`, `map/CONTEXT.md`, `render_book.py`
 
 ## Process
