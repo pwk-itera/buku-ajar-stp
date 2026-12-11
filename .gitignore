@@ -1,9 +1,15 @@
 .Rproj.user
 .Rhistory
 .RData
+.RDataTmp
 .Ruserdata
 notebooklm/
 prompts
+how-to-quarto/
+_render.log
+
+# Catatan pribadi dan meta
+_archive/*
 
 **/*.quarto_ipynb
 
